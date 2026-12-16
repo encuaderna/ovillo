@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ovillo · Crochet desde cero</title>
+<style>
+  :root{
+    --fondo:#F7EFE4; --papel:#FFFBF5; --tinta:#33241B; --suave:#65503F;
+    --terracota:#A9492A; --terracota-osc:#82361C; --terracota-claro:#F3DCCF;
+    --salvia:#5F7353; --salvia-claro:#E4EADC; --ocre:#94661A; --ocre-claro:#F5E6C8;
+    --rosa-claro:#F6E1DA; --borde:#DCCAB6; --aviso:#FDF1D8; --aviso-borde:#B98A2E;
+    --radio:14px; --sombra:0 2px 0 rgba(80,50,30,.08), 0 6px 18px rgba(80,50,30,.06);
+  }
+  *{box-sizing:border-box}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html{font-size:19px}
+  body{margin:0;color:var(--tinta);line-height:1.55;
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    background-color:var(--fondo);
+    background-image:radial-gradient(rgba(169,73,42,.07) 1px, transparent 1.2px);
+    background-size:14px 14px}
+  /* cabecera */
+  header{position:sticky;top:0;z-index:10;background:var(--papel);border-bottom:3px solid var(--terracota);
+    box-shadow:0 2px 10px rgba(80,50,30,.08);padding:.45rem .8rem .55rem}
+  .marca{display:flex;align-items:center;gap:.5rem;margin:0 0 .4rem}
+  .marca svg{width:34px;height:34px;flex:none}
+  .marca b{font-size:1.35rem;color:var(--terracota-osc);letter-spacing:.02em}
+  .marca span{color:var(--suave);font-size:.9rem;font-style:italic}
+  nav{display:flex;flex-wrap:wrap;gap:.35rem}
+  nav button{font:inherit;font-size:.98rem;min-height:46px;padding:.35rem .85rem;border:2px solid var(--borde);
+    background:var(--papel);color:var(--tinta);border-radius:999px;cursor:pointer}
+  nav button:hover{border-color:var(--terracota)}
+  nav button[aria-current="page"]{background:var(--terracota);border-color:var(--terracota);color:#fff;font-weight:bold}
+  main{max-width:920px;margin:0 auto;padding:1rem 1rem 3rem}
+  h1,h2,h3{line-height:1.2;font-weight:bold}
+  h1{font-size:2rem;margin:.6rem 0 .8rem;color:var(--terracota-osc)}
+  h2{font-size:1.4rem;color:var(--terracota-osc);margin:0 0 .5rem}
+  h3{font-size:1.1rem;margin:1rem 0 .3rem}
+  .tarjeta{background:var(--papel);border:1px solid var(--borde);border-radius:var(--radio);padding:1.1rem 1.2rem;margin:0 0 1.1rem;box-shadow:var(--sombra)}
+  .tarjeta.salvia{border-top:6px solid var(--salvia)} .tarjeta.ocre{border-top:6px solid var(--ocre)}
+  .tarjeta.terra{border-top:6px solid var(--terracota)} .tarjeta.rosa{border-top:6px solid #C98A78}
+  label{display:block;font-weight:bold;margin:.75rem 0 .2rem}
+  .ayuda{font-weight:normal;color:var(--suave);font-size:.88rem;display:block}
+  input,select,textarea{font:inherit;font-size:1.02rem;width:100%;max-width:24rem;min-height:48px;padding:.45rem .65rem;
+    border:2px solid #A89380;border-radius:10px;background:#fff;color:var(--tinta)}
+  textarea{max-width:100%;min-height:80px;resize:vertical}
+  input.ancho{max-width:100%}
+  :focus-visible{outline:4px solid #E0A100;outline-offset:2px}
+  .fila{display:flex;flex-wrap:wrap;gap:0 1.2rem}
+  .fila > div{flex:1 1 13rem}
+  .btn{font:inherit;font-size:1.02rem;min-height:52px;padding:.5rem 1.2rem;border-radius:12px;cursor:pointer;
+    background:var(--terracota);color:#fff;border:2px solid var(--terracota);font-weight:bold;margin:.8rem .5rem 0 0}
+  .btn:hover{background:var(--terracota-osc)}
+  .btn.sec{background:var(--papel);color:var(--terracota-osc)}
+  .btn.sec:hover{background:var(--terracota-claro)}
+  .btn.chico{min-height:44px;font-size:.95rem;padding:.3rem .8rem;margin:.4rem .3rem 0 0}
+  .btn.peligro{background:var(--papel);color:#8B1E1E;border-color:#8B1E1E}
+  .resultado{background:var(--terracota-claro);border-left:6px solid var(--terracota);padding:.8rem 1rem;margin-top:1rem;border-radius:10px}
+  .resultado:empty{display:none}
+  .grande{font-size:1.6rem;font-weight:bold;margin:.2rem 0}
+  .aviso{background:var(--aviso);border:2px solid var(--aviso-borde);padding:.6rem .8rem;border-radius:10px;margin-top:.6rem}
+  .control{background:var(--salvia-claro);border-left:5px solid var(--salvia);padding:.45rem .7rem;border-radius:8px;margin:.4rem 0 0;font-size:.95rem}
+  table{border-collapse:collapse;width:100%;margin-top:.5rem;background:#fff}
+  th,td{border:1px solid var(--borde);padding:.45rem .55rem;text-align:left;vertical-align:top}
+  th{background:var(--ocre-claro)}
+  .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+  .chips button{font:inherit;min-height:46px;padding:.35rem .85rem;border-radius:999px;border:2px solid var(--salvia);
+    background:var(--papel);color:var(--tinta);cursor:pointer;font-size:.97rem}
+  .chips button[aria-pressed="true"]{background:var(--salvia);color:#fff;font-weight:bold}
+  details.tarjeta > summary{cursor:pointer;min-height:48px;padding:.2rem 0;list-style-position:outside}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+  .ficha{background:var(--papel);border:1px solid var(--borde);border-radius:var(--radio);box-shadow:var(--sombra);
+    padding:1rem;display:flex;flex-direction:column;gap:.3rem}
+  .ficha .motivo{height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .ficha h3{margin:.3rem 0 0}
+  .ficha p{margin:0;color:var(--suave);font-size:.93rem}
+  .etiqueta{display:inline-block;font-size:.8rem;padding:.05rem .5rem;border-radius:999px;background:var(--ocre-claro);color:#5C3F0E;margin-right:.3rem}
+  .vuelta{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px dashed var(--borde)}
+  .vuelta input[type=checkbox]{width:32px;height:32px;min-height:32px;flex:none;margin-top:.1rem;accent-color:var(--salvia)}
+  .vuelta.hecha .texto{color:var(--suave);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+  .vuelta .rec{font-weight:bold;color:var(--terracota-osc);white-space:nowrap}
+  .ancla{background:var(--ocre-claro);border:2px solid var(--ocre);border-radius:10px;padding:.6rem .9rem;font-weight:bold}
+  .simbolos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem}
+  .simbolo{display:flex;gap:.6rem;align-items:center;background:#fff;border:1px solid var(--borde);border-radius:10px;padding:.5rem}
+  .simbolo svg{width:44px;height:44px;flex:none;color:var(--terracota-osc)}
+  .simbolo small{color:var(--suave);display:block}
+  .paleta{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+  .paleta button{font:inherit;min-height:48px;min-width:48px;border:2px solid var(--borde);background:#fff;border-radius:10px;cursor:pointer;
+    display:flex;align-items:center;gap:.25rem;padding:.2rem .5rem;color:var(--tinta)}
+  .paleta svg{width:28px;height:28px;color:var(--terracota-osc)}
+  .ref{padding:.55rem 0;border-bottom:1px dashed var(--borde)}
+  .ref:last-child{border-bottom:0}
+  .ref b{display:block}
+  .ref small{color:var(--suave);display:block}
+  .consulta{background:var(--salvia-claro);border:1px solid #B9C6AE;border-radius:12px;padding:.7rem 1rem;margin-top:1rem}
+  .consulta h3{margin-top:0;color:var(--salvia)}
+  .consulta ul{margin:.3rem 0;padding-left:1.2rem}
+  .filaeditor{border:1px solid var(--borde);border-radius:12px;padding:.6rem .8rem;margin:.6rem 0;background:#fff}
+  .filaeditor .info{font-size:.92rem;margin-top:.3rem}
+  .hero{background:var(--papel);border-radius:22px;padding:1.4rem 1.4rem 1.2rem;border:1px solid var(--borde);box-shadow:var(--sombra);
+    display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+  .hero svg{width:120px;height:120px;flex:none}
+  .hero h1{margin-top:0}
+  a{color:var(--terracota-osc)}
+  .contador{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;justify-content:center;
+    background:var(--papel);border:2px solid var(--terracota);border-radius:16px;padding:.5rem .7rem;margin-top:1rem;box-shadow:0 -4px 14px rgba(80,50,30,.12)}
+  .contador span{font-weight:bold;color:var(--terracota-osc)}
+  .contador output{font-size:2.2rem;font-weight:bold;min-width:3.5rem;text-align:center}
+  .contador button{font:inherit;font-weight:bold;min-height:56px;min-width:64px;border-radius:12px;border:2px solid var(--terracota);background:var(--papel);color:var(--terracota-osc);cursor:pointer;font-size:1.2rem}
+  .contador button.mas{background:var(--terracota);color:#fff;min-width:110px;font-size:1.5rem}
+  .contador button.cero{font-size:.9rem;min-width:auto;padding:0 .7rem}
+  @media (max-width:700px){
+    nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.3rem}
+    nav button{flex:none}
+    .marca{margin-bottom:.25rem}
+  }
+  [hidden]{display:none!important}
+  @media print{
+    @page{margin:15mm}
+    html{font-size:12pt}
+    body{background:#fff}
+    header,.no-print,.btn,.consulta{display:none!important}
+    main{padding:0;max-width:none}
+    .tarjeta,.ficha{box-shadow:none;border:1px solid #bbb;break-inside:avoid}
+    .vuelta{break-inside:avoid}
+    .vuelta input[type=checkbox]{width:16px;height:16px;min-height:16px}
+    .vuelta.hecha .texto{text-decoration:none;color:#000}
+  }
+</style>
+</head>
+<body>
+<header>
+  <p class="marca">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#A9492A"/><path d="M8 14c8 2 16 8 22 18M6 21c10 0 18 6 21 14M12 8c6 6 12 14 14 24M24 5c-2 8 0 18 4 26" stroke="#F7EFE4" stroke-width="1.8" fill="none"/><path d="M34 30c3 3 5 4 6 4" stroke="#A9492A" stroke-width="2" fill="none"/></svg>
+    <b>Ovillo</b> <span>crochet desde cero</span>
+  </p>
+  <nav aria-label="Secciones">
+    <button data-ir="inicio">Inicio</button>
+    <button data-ir="calculadoras">Calculadoras</button>
+    <button data-ir="patrones">Patrones</button>
+    <button data-ir="freeform">Freeform</button>
+    <button data-ir="diagramas">Diagramas</button>
+    <button data-ir="mis">Mis patrones</button>
+    <button data-ir="lanas">Mis lanas</button>
+    <button data-ir="referencias">Referencias</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ INICIO ============ -->
+<section id="inicio" class="pagina">
+  <div class="hero">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="62" r="44" fill="#A9492A"/>
+      <path d="M24 48c22 4 46 22 62 50M18 66c26 0 48 14 58 36M34 26c16 16 32 40 38 72M62 18c-6 24 0 52 12 80M86 26c-10 18-12 40-6 66" stroke="#F7EFE4" stroke-width="3" fill="none"/>
+      <path d="M100 92c8 6 14 10 18 10" stroke="#A9492A" stroke-width="3" fill="none"/>
+      <path d="M96 8 L70 70" stroke="#5F7353" stroke-width="5" stroke-linecap="round"/><path d="M70 70 q-4 6 2 7" stroke="#5F7353" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div style="flex:1 1 16rem">
+      <h1>Teje sin perder la cuenta.</h1>
+      <p>Lee un patrón, calcula la lana que necesitas y diseña los tuyos. Las cuentas se adaptan a tu tensión, tu lana y tu talla. Funciona sin internet; lo que guardas queda en este dispositivo.</p>
+      <button class="btn" data-ir="calculadoras">Empezar por las calculadoras</button>
+      <button class="btn sec" data-ir="patrones">Ver patrones</button>
+    </div>
+  </div>
+  <div id="retomar" style="margin-top:1.1rem"></div>
+  <div class="tarjeta salvia">
+    <h2>Si estás empezando</h2>
+    <p>Teje un cuadradito de muestra de 10 × 10 cm, cuenta puntos y vueltas, y anótalos en «Mi muestra» (en Calculadoras). Todas las calculadoras parten de ahí. Después guárdalo como tu primer patrón en «Mis patrones».</p>
+  </div>
+</section>
+
+<section id="calculadoras" class="pagina" hidden>
+  <h1>Calculadoras</h1>
+
+  <details class="tarjeta terra" id="muestraCaja" open>
+    <summary><h2 style="display:inline">Mi muestra</h2> <span class="ayuda" style="display:inline">(tocar para abrir o cerrar)</span>
+      <span class="muestra-resumen" id="muestraResumen" style="display:block"></span></summary>
+    <div class="fila">
+      <div><label for="m_pts">Puntos en 10 cm <span class="ayuda">contados a lo ancho</span></label><input id="m_pts" inputmode="decimal"></div>
+      <div><label for="m_vtas">Vueltas en 10 cm <span class="ayuda">contadas a lo alto</span></label><input id="m_vtas" inputmode="decimal"></div>
+    </div>
+    <div class="fila">
+      <div><label for="m_punto">Punto de la muestra</label>
+        <select id="m_punto">
+          <option value="pb">Punto bajo (US sc · UK dc)</option>
+          <option value="mpa">Medio punto alto (US hdc · UK htr)</option>
+          <option value="pa">Punto alto (US dc · UK tr)</option>
+        </select></div>
+      <div><label for="m_grosor">Grosor de la lana</label>
+        <select id="m_grosor">
+          <option value="1">1 · Super fine / fingering (gancho 2,25–3,25 mm)</option>
+          <option value="2">2 · Fine / sport (3,25–3,75 mm)</option>
+          <option value="3">3 · Light / DK (3,75–4,5 mm)</option>
+          <option value="4" selected>4 · Medium / worsted / aran (4,5–5,5 mm)</option>
+          <option value="5">5 · Bulky / chunky (5,5–8 mm)</option>
+          <option value="6">6 · Super bulky (8 mm o más)</option>
+        </select></div>
+    </div>
+    <div class="fila">
+      <div><label for="m_gancho">Gancho (mm)</label><input id="m_gancho" inputmode="decimal"></div>
+      <div><label for="m_peso">Peso de la muestra 10 × 10 (g) <span class="ayuda">opcional; mejora el cálculo de lana</span></label><input id="m_peso" inputmode="decimal"></div>
+    </div>
+    <div class="fila">
+      <div><label for="m_govillo">Gramos por ovillo</label><input id="m_govillo" inputmode="decimal"></div>
+      <div><label for="m_movillo">Metros por ovillo <span class="ayuda">opcional</span></label><input id="m_movillo" inputmode="decimal"></div>
+    </div>
+    <button class="btn" id="guardarMuestra">Guardar mi muestra</button>
+    <div class="resultado" id="muestraMsg" role="status"></div>
+  </details>
+
+  <div class="chips" role="group" aria-label="Elegir calculadora">
+    <button data-calc="c_lana" aria-pressed="true">1 · Lana necesaria</button>
+    <button data-calc="c_medidas" aria-pressed="false">2 · Puntos, vueltas y medidas</button>
+    <button data-calc="c_talla" aria-pressed="false">3 · Adaptar a otra talla</button>
+    <button data-calc="c_tension" aria-pressed="false">4 · Adaptar a otra lana o tensión</button>
+  </div>
+
+  <!-- 1 Lana -->
+  <div class="tarjeta terra calc" id="c_lana">
+    <h2>1 · Lana necesaria</h2>
+    <label for="l_forma">Forma de la pieza</label>
+    <select id="l_forma">
+      <option value="rect">Rectángulo (manta, bufanda, cuadrado)</option>
+      <option value="circ">Círculo plano (posavasos, alfombra)</option>
+      <option value="tubo">Tubo (gorro, snood, manga)</option>
+      <option value="esfera">Esfera (cabeza o cuerpo de amigurumi)</option>
+    </select>
+    <div class="fila" id="l_campos"></div>
+    <div class="fila">
+      <div><label for="l_piezas">Cantidad de piezas iguales</label><input id="l_piezas" inputmode="numeric" value="1"></div>
+      <div><label for="l_margen">Margen de seguridad (%)</label><input id="l_margen" inputmode="numeric" value="10"></div>
+    </div>
+    <button class="btn" id="l_calc">Calcular lana</button>
+    <div class="resultado" id="l_res" role="status"></div>
+  </div>
+
+  <!-- 2 Medidas -->
+  <div class="tarjeta terra calc" id="c_medidas" hidden>
+    <h2>2 · Puntos, vueltas y medidas</h2>
+    <label for="d_sentido">Qué quieres saber</label>
+    <select id="d_sentido">
+      <option value="cm2pts">Tengo centímetros → quiero puntos y vueltas</option>
+      <option value="pts2cm">Tengo puntos y vueltas → quiero centímetros</option>
+    </select>
+    <div class="fila">
+      <div><label for="d_a" id="d_a_lbl">Ancho (cm)</label><input id="d_a" inputmode="decimal"></div>
+      <div><label for="d_b" id="d_b_lbl">Alto (cm)</label><input id="d_b" inputmode="decimal"></div>
+    </div>
+    <div class="fila">
+      <div><label for="d_mult">Múltiplo del dibujo <span class="ayuda">opcional; ej. 4 si el punto se repite cada 4</span></label><input id="d_mult" inputmode="numeric"></div>
+      <div><label for="d_extra">Puntos extra <span class="ayuda">opcional; ej. «múltiplo de 4 + 1» → 1</span></label><input id="d_extra" inputmode="numeric"></div>
+    </div>
+    <button class="btn" id="d_calc">Calcular</button>
+    <div class="resultado" id="d_res" role="status"></div>
+  </div>
+
+  <!-- 3 Talla -->
+  <div class="tarjeta terra calc" id="c_talla" hidden>
+    <h2>3 · Adaptar a otra talla</h2>
+    <p>Para una prenda o pieza cuyo patrón trae una medida y quieres otra. Usa tu muestra para convertir los centímetros.</p>
+    <div class="fila">
+      <div><label for="t_orig">Medida del patrón (cm) <span class="ayuda">ej. contorno de pecho de la talla escrita</span></label><input id="t_orig" inputmode="decimal"></div>
+      <div><label for="t_nueva">Medida que quieres (cm)</label><input id="t_nueva" inputmode="decimal"></div>
+    </div>
+    <label for="t_lista">Recuentos de puntos del patrón <span class="ayuda">separados por coma, ej. 88, 96, 104</span></label>
+    <input id="t_lista" style="max-width:100%">
+    <div class="fila">
+      <div><label for="t_mult">Múltiplo del dibujo</label><input id="t_mult" inputmode="numeric" value="1"></div>
+      <div><label for="t_extra">Puntos extra</label><input id="t_extra" inputmode="numeric" value="0"></div>
+    </div>
+    <button class="btn" id="t_calc">Recalcular</button>
+    <div class="resultado" id="t_res" role="status"></div>
+  </div>
+
+  <!-- 4 Tensión -->
+  <div class="tarjeta terra calc" id="c_tension" hidden>
+    <h2>4 · Adaptar a otra lana o tensión</h2>
+    <p>Cuando tu muestra no coincide con la del patrón. Se compara con «Mi muestra».</p>
+    <div class="fila">
+      <div><label for="g_pts">Puntos en 10 cm del patrón</label><input id="g_pts" inputmode="decimal"></div>
+      <div><label for="g_vtas">Vueltas en 10 cm del patrón</label><input id="g_vtas" inputmode="decimal"></div>
+    </div>
+    <label for="g_lpts">Recuentos de puntos del patrón <span class="ayuda">separados por coma; incluye la cadeneta de base si la hay</span></label>
+    <input id="g_lpts" style="max-width:100%">
+    <label for="g_lvtas">Vueltas del patrón <span class="ayuda">opcional, separadas por coma, ej. 40 (cuerpo), 12 (puño)</span></label>
+    <input id="g_lvtas" style="max-width:100%">
+    <div class="fila">
+      <div><label for="g_mult">Múltiplo del dibujo</label><input id="g_mult" inputmode="numeric" value="1"></div>
+      <div><label for="g_extra">Puntos extra</label><input id="g_extra" inputmode="numeric" value="0"></div>
+    </div>
+    <button class="btn" id="g_calc">Adaptar</button>
+    <div class="resultado" id="g_res" role="status"></div>
+  </div>
+</section>
+
+
+<!-- ============ PATRONES ============ -->
+<section id="patrones" class="pagina" hidden>
+  <h1>Patrones</h1>
+  <p>Siete patrones paso a paso. Marca cada vuelta al terminarla: la app recuerda dónde quedaste.</p>
+  <div class="chips" role="group" aria-label="Filtrar por tipo" id="filtroTipos"></div>
+  <div class="rejilla" id="listaBiblioteca"></div>
+</section>
+
+<!-- ============ VISTA DE UN PATRÓN ============ -->
+<section id="vista" class="pagina" hidden>
+  <button class="btn sec no-print" id="volver">← Volver</button>
+  <div id="vistaCuerpo"></div>
+  <div class="contador no-print" id="contadorBarra" aria-label="Contador">
+    <span>Contador</span>
+    <button data-cont="-" aria-label="Restar uno">−1</button>
+    <output id="contadorNum" aria-live="polite">0</output>
+    <button data-cont="+" class="mas" aria-label="Sumar uno">+1</button>
+    <button data-cont="0" class="cero">Poner en 0</button>
+  </div>
+</section>
+
+<!-- ============ FREEFORM ============ -->
+<section id="freeform" class="pagina" hidden>
+  <h1>Freeform</h1>
+  <p>Crochet de forma libre: piezas pequeñas (scrumbles) que crecen en cualquier dirección y se unen. No hay errores, solo decisiones.</p>
+  <div class="chips" role="group" aria-label="Temas de freeform" id="ffChips"></div>
+  <div id="ffCuerpo"></div>
+</section>
+
+<!-- ============ DIAGRAMAS ============ -->
+<section id="diagramas" class="pagina" hidden>
+  <h1>Diagramas</h1>
+  <div class="tarjeta ocre">
+    <h2>Lector de vueltas</h2>
+    <p>Toca los símbolos o escribe la vuelta con abreviaturas en español o en inglés. Ejemplos: <code>3 cad, 2 pa, 2 cad, [3 pa, 2 cad] x3, pd</code> · <code>(2 sc, inc) x6</code></p>
+    <label for="lec_region">Idioma del patrón</label>
+    <select id="lec_region">
+      <option value="es">Español</option>
+      <option value="us">Inglés de EE. UU. (US)</option>
+      <option value="uk">Inglés del Reino Unido (UK)</option>
+      <option value="auto">Inglés, no sé si es US o UK</option>
+    </select>
+    <div class="paleta" id="paleta" aria-label="Insertar símbolo"></div>
+    <label for="lec_texto">Vuelta</label>
+    <textarea id="lec_texto"></textarea>
+    <button class="btn" id="lec_traducir">Traducir y contar</button>
+    <button class="btn sec" id="lec_borrar">Borrar</button>
+    <div class="resultado" id="lec_res" role="status"></div>
+  </div>
+  <div class="tarjeta ocre">
+    <h2>Diccionario de 16 símbolos</h2>
+    <div class="aviso">En inglés, <strong>dc</strong> es punto alto en EE. UU. y punto bajo en el Reino Unido. Si el patrón usa <strong>sc</strong> o <strong>hdc</strong>, es US; si usa <strong>htr</strong> o <strong>dtr</strong> y no aparece sc, es UK.</div>
+    <div class="simbolos" id="diccionario" style="margin-top:.8rem"></div>
+  </div>
+  <div id="consultaDiagramas"></div>
+</section>
+
+<!-- ============ MIS PATRONES ============ -->
+<section id="mis" class="pagina" hidden>
+  <h1>Mis patrones</h1>
+  <div id="misLista">
+    <button class="btn" id="nuevoPatron">+ Nuevo patrón</button>
+    <div class="rejilla" id="misTarjetas" style="margin-top:1rem"></div>
+    <div class="tarjeta rosa" style="margin-top:1.2rem">
+      <h2>Copia de seguridad</h2>
+      <p>Tus patrones, lanas y bitácora están guardados en este navegador. Descarga una copia de vez en cuando y guárdala en tu computador o en la nube. También sirve para pasar los patrones a otro dispositivo.</p>
+      <button class="btn" id="exportar">Descargar todos mis patrones</button>
+      <label class="btn sec" for="importar" style="display:inline-block">Cargar una copia</label>
+      <input type="file" id="importar" accept=".json,application/json" hidden>
+      <div class="resultado" id="copiaMsg" role="status"></div>
+    </div>
+  </div>
+  <div id="editor" hidden></div>
+</section>
+
+<!-- ============ MIS LANAS ============ -->
+<section id="lanas" class="pagina" hidden>
+  <h1>Mis lanas</h1>
+  <p>Lo que tienes en el taller. La calculadora de lana te dice si te alcanza.</p>
+  <div id="lanasResumen"></div>
+  <button class="btn" id="nuevaLana">+ Agregar lana</button>
+  <div class="tarjeta rosa" id="lanaForm" hidden style="margin-top:1rem"></div>
+  <div class="rejilla" id="lanasLista" style="margin-top:1rem"></div>
+</section>
+
+<!-- ============ REFERENCIAS ============ -->
+<section id="referencias" class="pagina" hidden>
+  <h1>Referencias</h1>
+  <p>Tus libros, cursos de Domestika, materiales del taller y tableros de Pinterest, ordenados por tema. Elige el tema en que te trabaste.</p>
+  <div class="chips" role="group" aria-label="Elegir tema" id="filtroRefs"></div>
+  <div id="listaRefs"></div>
+  <p class="ayuda">Los capítulos vienen de los índices publicados por editoriales y librerías (16-dic-2026). Donde no hay índice, el tema se asignó según la descripción del libro. Los enlaces a Domestika y Pinterest requieren internet.</p>
+</section>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const num = v => { if (v == null) return NaN; v = String(v).trim().replace(",", "."); return v === "" ? NaN : Number(v); };
+const fmt = (n, d = 1) => Number.isFinite(n) ? n.toLocaleString("es-CL", {maximumFractionDigits: d}) : "–";
+const lista = s => String(s || "").split(/[;,\s]+/).map(x => num(x)).filter(Number.isFinite);
+const ALM = "ovillo.muestra.v1";
+
+/* ---------- muestra ---------- */
+const CAMPOS = ["pts", "vtas", "punto", "grosor", "gancho", "peso", "govillo", "movillo"];
+const NOMBRE_PUNTO = {pb: "punto bajo", mpa: "medio punto alto", pa: "punto alto"};
+function leerMuestra() {
+  const m = {}; CAMPOS.forEach(k => m[k] = $("m_" + k).value); return m;
+}
+function cargarMuestra() {
+  let m = null; try { m = JSON.parse(localStorage.getItem(ALM)); } catch (e) {}
+  if (m) { CAMPOS.forEach(k => { if (m[k] != null) $("m_" + k).value = m[k]; }); $("muestraCaja").open = false; }
+  resumenMuestra();
+}
+function resumenMuestra() {
+  const m = leerMuestra();
+  $("muestraResumen").textContent = (num(m.pts) > 0 && num(m.vtas) > 0)
+    ? `Usando: ${fmt(num(m.pts))} puntos × ${fmt(num(m.vtas))} vueltas en 10 cm, ${NOMBRE_PUNTO[m.punto]}, lana grosor ${m.grosor}.`
+    : "Aún no hay muestra guardada. Teje 10 × 10 cm y cuenta.";
+}
+$("guardarMuestra").addEventListener("click", () => {
+  const m = leerMuestra();
+  if (!(num(m.pts) > 0 && num(m.vtas) > 0)) { $("muestraMsg").textContent = "Faltan puntos y vueltas en 10 cm."; return; }
+  try { localStorage.setItem(ALM, JSON.stringify(m)); $("muestraMsg").textContent = "Muestra guardada en este dispositivo."; }
+  catch (e) { $("muestraMsg").textContent = "No se pudo guardar (el navegador bloquea el almacenamiento). Los cálculos funcionan igual mientras la página esté abierta."; }
+  resumenMuestra();
+});
+function muestraOk(salida) {
+  const m = leerMuestra();
+  if (num(m.pts) > 0 && num(m.vtas) > 0) return {...m, p: num(m.pts) / 10, v: num(m.vtas) / 10};
+  $(salida).innerHTML = "<p>Primero completa <strong>Mi muestra</strong> (puntos y vueltas en 10 cm), arriba.</p>";
+  return null;
+}
+function redondeaMult(x, mult, extra) {
+  mult = Math.max(1, Math.round(num(mult) || 1)); extra = Math.round(num(extra) || 0);
+  const k = Math.max(1, Math.round((x - extra) / mult));
+  return k * mult + extra;
+}
+
+/* ---------- 1 lana ---------- */
+// Estimación de gramos por 100 cm² en punto bajo, según grosor (valores aproximados, no verificados con tu lana).
+const G100_PB = {1: 3.5, 2: 4.5, 3: 5.5, 4: 7, 5: 10, 6: 14};
+const FACTOR_PUNTO = {pb: 1, mpa: 0.88, pa: 0.78};
+const CAMPOS_FORMA = {
+  rect: [["ancho", "Ancho (cm)"], ["alto", "Alto (cm)"]],
+  circ: [["diam", "Diámetro (cm)"]],
+  tubo: [["circ", "Contorno (cm)"], ["alto", "Alto (cm)"], ["tapa", "¿Con tapa cerrada? (1 = sí, 0 = no)", "1"]],
+  esfera: [["diam", "Diámetro (cm)"]]
+};
+function pintarCamposForma() {
+  $("l_campos").innerHTML = CAMPOS_FORMA[$("l_forma").value].map(([k, t, v]) =>
+    `<div><label for="lf_${k}">${t}</label><input id="lf_${k}" inputmode="decimal" value="${v || ""}"></div>`).join("");
+}
+$("l_forma").addEventListener("change", pintarCamposForma);
+$("l_calc").addEventListener("click", () => {
+  const m = leerMuestra(), f = $("l_forma").value, g = k => num(($("lf_" + k) || {}).value);
+  let area = NaN, desc = "";
+  if (f === "rect") { area = g("ancho") * g("alto"); desc = "rectángulo"; }
+  if (f === "circ") { area = Math.PI * (g("diam") / 2) ** 2; desc = "círculo"; }
+  if (f === "tubo") { const c = g("circ"); area = c * g("alto") + (g("tapa") ? Math.PI * (c / (2 * Math.PI)) ** 2 : 0); desc = "tubo"; }
+  if (f === "esfera") { area = 4 * Math.PI * (g("diam") / 2) ** 2; desc = "esfera"; }
+  const piezas = Math.max(1, Math.round(num($("l_piezas").value) || 1));
+  const margen = Math.max(0, num($("l_margen").value) || 0);
+  if (!(area > 0)) { $("l_res").innerHTML = "<p>Completa las medidas de la pieza.</p>"; return; }
+  let g100, origen;
+  if (num(m.peso) > 0) { g100 = num(m.peso); origen = "el peso de tu muestra"; }
+  else { g100 = G100_PB[m.grosor] * FACTOR_PUNTO[m.punto]; origen = `una estimación para lana grosor ${m.grosor} en ${NOMBRE_PUNTO[m.punto]} (no verificada con tu lana)`; }
+  const gramos = area * piezas / 100 * g100 * (1 + margen / 100);
+  let html = `<p class="grande">${fmt(gramos, 0)} g</p><p>Superficie: ${fmt(area * piezas, 0)} cm² (${piezas} × ${desc}). Calculado con ${origen}, más ${fmt(margen, 0)} % de margen.</p>`;
+  const go = num(m.govillo), mo = num(m.movillo);
+  if (go > 0) {
+    html += `<p><strong>${Math.ceil(gramos / go)} ovillos</strong> de ${fmt(go, 0)} g.`;
+    if (mo > 0) html += ` Unos ${fmt(gramos / go * mo, 0)} m de hilo.`;
+    html += `</p>`;
+  } else html += `<p>Anota los gramos por ovillo en «Mi muestra» para saber cuántos comprar.</p>`;
+  if (!(num(m.peso) > 0)) html += `<div class="aviso">Para un cálculo más fiable, pesa tu muestra de 10 × 10 cm en una pesa de cocina y anótalo en «Mi muestra».</div>`;
+  if (f === "esfera") html += `<div class="aviso">El amigurumi se teje apretado: suele gastar más que una pieza plana. Considera un margen de 20 %.</div>`;
+  $("l_res").innerHTML = html;
+});
+
+/* ---------- 2 medidas ---------- */
+const CAD_VUELTA = {pb: 1, mpa: 2, pa: 3};
+function etiquetasMedidas() {
+  const a = $("d_sentido").value === "cm2pts";
+  $("d_a_lbl").textContent = a ? "Ancho (cm)" : "Puntos";
+  $("d_b_lbl").textContent = a ? "Alto (cm)" : "Vueltas";
+  $("d_res").innerHTML = "";
+}
+$("d_sentido").addEventListener("change", etiquetasMedidas);
+$("d_calc").addEventListener("click", () => {
+  const m = muestraOk("d_res"); if (!m) return;
+  const a = num($("d_a").value), b = num($("d_b").value), mult = $("d_mult").value, extra = $("d_extra").value;
+  let html = "";
+  if ($("d_sentido").value === "cm2pts") {
+    if (a > 0) {
+      const exacto = a * m.p, pts = (num(mult) > 1 || num(extra) > 0) ? redondeaMult(exacto, mult, extra) : Math.round(exacto);
+      html += `<p class="grande">${pts} puntos</p><p>Exacto: ${fmt(exacto)}. Con ${pts} puntos mide ${fmt(pts / m.p)} cm.</p>`;
+      html += `<p>Cadeneta de base: <strong>${pts + CAD_VUELTA[m.punto]} cadenas</strong> (${pts} + ${CAD_VUELTA[m.punto]} de giro para ${NOMBRE_PUNTO[m.punto]}). Revisa lo que indique tu patrón: algunos cuentan la cadena de giro como punto.</p>`;
+    }
+    if (b > 0) { const v = Math.round(b * m.v); html += `<p class="grande">${v} vueltas</p><p>Exacto: ${fmt(b * m.v)}. Con ${v} vueltas mide ${fmt(v / m.v)} cm.</p>`; }
+  } else {
+    if (a > 0) html += `<p class="grande">${fmt(a / m.p)} cm de ancho</p><p>${fmt(a, 0)} puntos con tu muestra.</p>`;
+    if (b > 0) html += `<p class="grande">${fmt(b / m.v)} cm de alto</p><p>${fmt(b, 0)} vueltas con tu muestra.</p>`;
+  }
+  $("d_res").innerHTML = html || "<p>Escribe al menos un valor.</p>";
+});
+
+/* ---------- 3 talla ---------- */
+$("t_calc").addEventListener("click", () => {
+  const m = muestraOk("t_res"); if (!m) return;
+  const o = num($("t_orig").value), n = num($("t_nueva").value), l = lista($("t_lista").value);
+  if (!(o > 0 && n > 0) || !l.length) { $("t_res").innerHTML = "<p>Completa las dos medidas y al menos un recuento.</p>"; return; }
+  const r = n / o, mult = $("t_mult").value, extra = $("t_extra").value;
+  let html = `<p>Cambio de tamaño: × ${fmt(r, 3)} (${fmt((r - 1) * 100, 0)} %).</p>
+    <table><thead><tr><th>Patrón</th><th>Exacto</th><th>Nuevo</th><th>Diferencia</th><th>Equivale a</th></tr></thead><tbody>`;
+  l.forEach(x => {
+    const e = x * r, nu = redondeaMult(e, mult, extra), d = nu - x;
+    html += `<tr><td>${fmt(x, 0)}</td><td>${fmt(e)}</td><td><strong>${nu}</strong></td><td>${d > 0 ? "+" : ""}${d}</td><td>${d > 0 ? "+" : ""}${fmt(d / m.p)} cm</td></tr>`;
+  });
+  html += `</tbody></table>`;
+  html += `<div class="aviso">Si el patrón aumenta entre dos recuentos, reparte la nueva diferencia en la misma cantidad de vueltas que indica el patrón. El largo (vueltas) se adapta aparte con la calculadora 2.</div>`;
+  if (num(mult) > 1) html += `<p>Redondeado al múltiplo de ${num(mult)}${num(extra) ? " + " + num(extra) : ""} para que el dibujo cuadre.</p>`;
+  $("t_res").innerHTML = html;
+});
+
+/* ---------- 4 tensión ---------- */
+$("g_calc").addEventListener("click", () => {
+  const m = muestraOk("g_res"); if (!m) return;
+  const gp = num($("g_pts").value) / 10, gv = num($("g_vtas").value) / 10;
+  const lp = lista($("g_lpts").value), lv = lista($("g_lvtas").value), mult = $("g_mult").value, extra = $("g_extra").value;
+  if (!(gp > 0) || !lp.length) { $("g_res").innerHTML = "<p>Completa los puntos en 10 cm del patrón y al menos un recuento.</p>"; return; }
+  const rp = m.p / gp;
+  let html = "";
+  const dif = (rp - 1) * 100;
+  if (Math.abs(dif) < 3) html += `<p>Tu muestra coincide con la del patrón (diferencia ${fmt(dif, 0)} %). Puedes seguirlo tal cual.</p>`;
+  else {
+    html += `<p>Tu tensión tiene <strong>${fmt(Math.abs(dif), 0)} % ${dif > 0 ? "más" : "menos"} puntos</strong> por centímetro que el patrón: tu tejido queda ${dif > 0 ? "más apretado (pieza más chica)" : "más suelto (pieza más grande)"}.</p>`;
+    html += `<p>Opción A: cambia de gancho, ${dif > 0 ? "uno más grueso" : "uno más fino"} (prueba 0,5 mm) y teje otra muestra.<br>Opción B: usa los recuentos adaptados de abajo.</p>`;
+  }
+  html += `<table><thead><tr><th>Puntos del patrón</th><th>Mide en el patrón</th><th>Si lo tejes tal cual</th><th>Adaptado a tu muestra</th></tr></thead><tbody>`;
+  lp.forEach(x => {
+    const nu = redondeaMult(x * rp, mult, extra);
+    html += `<tr><td>${fmt(x, 0)}</td><td>${fmt(x / gp)} cm</td><td>${fmt(x / m.p)} cm</td><td><strong>${nu}</strong> puntos</td></tr>`;
+  });
+  html += `</tbody></table>`;
+  if (lv.length) {
+    if (!(gv > 0)) html += `<p>Para adaptar las vueltas, anota las vueltas en 10 cm del patrón.</p>`;
+    else {
+      const rv = m.v / gv;
+      html += `<table><thead><tr><th>Vueltas del patrón</th><th>Mide en el patrón</th><th>Si lo tejes tal cual</th><th>Adaptado a tu muestra</th></tr></thead><tbody>`;
+      lv.forEach(x => html += `<tr><td>${fmt(x, 0)}</td><td>${fmt(x / gv)} cm</td><td>${fmt(x / m.v)} cm</td><td><strong>${Math.max(1, Math.round(x * rv))}</strong> vueltas</td></tr>`);
+      html += `</tbody></table>`;
+    }
+  }
+  if (Math.abs(dif) >= 10) html += `<div class="aviso">La diferencia es grande. Si el patrón tiene aumentos repartidos (por ejemplo, un círculo o un amigurumi), conviene cambiar de lana o de gancho en vez de recalcular: los aumentos fijos del patrón no se escalan bien. Si un círculo se curva hacia arriba le faltan aumentos; si hace olas, le sobran.</div>`;
+  $("g_res").innerHTML = html;
+});
+
+
+/* ---------- datos: patrones de la biblioteca ---------- */
+const ABREV_BASE = "cad = cadeneta · pd = punto deslizado · pb = punto bajo · mpa = medio punto alto · pa = punto alto · aum = 2 puntos en el mismo punto · dism = 2 puntos cerrados juntos";
+const BIBLIOTECA = [
+{
+  id: "lib-granny", lib: true, refs: ["granny","basico"], nombre: "Cuadrado granny clásico", tipo: "Mantas y accesorios",
+  nivel: "Principiante", tecnica: "Modular", forma: "libre", medidas: "Unos 10 × 10 cm con 4 vueltas (depende de tu tensión)",
+  hilo: "Grosor 3 (DK) o 4, algodón o acrílico. Unos 15 g (estimación). Uno o varios colores.",
+  gancho: "4 mm", extras: "Aguja lanera, tijeras.",
+  muestra: {texto: "No es crítica: sirve cualquier tensión pareja."},
+  inicio: "Anillo mágico (o 4 cad cerradas en anillo con pd).",
+  vueltas: [
+    {titulo: "Vuelta 1", texto: "3 cad (cuentan como 1 pa), 2 pa en el anillo, 2 cad. [3 pa en el anillo, 2 cad] ×3. Cierra con pd en la 3ª cad del inicio.", recuento: 12, control: "Tira de la hebra para cerrar el anillo. Debes ver 4 grupos de 3 pa."},
+    {titulo: "Vuelta 2", texto: "pd hasta el primer espacio de esquina. En ese espacio: 3 cad, 2 pa, 2 cad, 3 pa. 1 cad. [En la siguiente esquina: 3 pa, 2 cad, 3 pa; 1 cad] ×3. pd en la 3ª cad.", recuento: 24},
+    {titulo: "Vuelta 3", texto: "pd hasta la esquina. Esquina: 3 cad, 2 pa, 2 cad, 3 pa. 1 cad, 3 pa en el espacio de 1 cad del lado, 1 cad. [Esquina (3 pa, 2 cad, 3 pa), 1 cad, 3 pa en el espacio del lado, 1 cad] ×3. pd en la 3ª cad.", recuento: 36, control: "Cada vuelta suma 12 pa: un grupo más por lado."},
+    {titulo: "Vuelta 4", texto: "Igual que la vuelta 3, con 2 grupos de 3 pa en cada lado (uno en cada espacio de 1 cad).", recuento: 48, control: "Si el cuadrado hace olas, revisa que entre grupos haya solo 1 cad. Si se curva, revisa las 2 cad de las esquinas."}
+  ],
+  acabados: "Corta dejando 15 cm, cierra con la aguja lanera y esconde las hebras. Fija con alfileres a 10 × 10 cm, humedece y deja secar (bloqueo).",
+  variacion: "Color: cambia de color en cada vuelta, empezando en otra esquina. Textura: teje la vuelta 4 solo por la hebra trasera."
+},
+{
+  id: "lib-amigurumi", lib: true, refs: ["amigurumi"], nombre: "Esfera de amigurumi (base para cabezas)", tipo: "Amigurumi",
+  nivel: "Principiante", tecnica: "Crochet en espiral", forma: "amigurumi", medidas: "Unos 5–6 cm de diámetro (no verificado; depende del hilo y el gancho)",
+  hilo: "Algodón grosor 3 (DK). Unos 10 g (estimación).",
+  gancho: "2,5–3 mm (más fino que lo que indica la etiqueta, para que no se vea el relleno)", extras: "Relleno de fibra, marcador de puntos, aguja lanera.",
+  muestra: {texto: "No es crítica. El tejido debe quedar apretado, sin huecos."},
+  inicio: "Anillo mágico. Se teje en espiral: no cierres las vueltas con pd. Pon un marcador en el primer punto de cada vuelta.",
+  vueltas: [
+    {titulo: "Vuelta 1", texto: "6 pb en el anillo.", recuento: 6, control: "Cierra el anillo tirando de la hebra. Coloca el marcador."},
+    {titulo: "Vuelta 2", texto: "aum ×6.", recuento: 12},
+    {titulo: "Vuelta 3", texto: "(1 pb, aum) ×6.", recuento: 18},
+    {titulo: "Vuelta 4", texto: "(2 pb, aum) ×6.", recuento: 24},
+    {titulo: "Vuelta 5", texto: "(3 pb, aum) ×6.", recuento: 30, control: "Cuenta 30 antes de seguir. La pieza debe parecer un plato poco hondo."},
+    {titulo: "Vueltas 6 a 10", texto: "30 pb en cada vuelta (5 vueltas).", recuento: 30, control: "Sin aumentos el tejido sube y forma la esfera: es lo esperado."},
+    {titulo: "Vuelta 11", texto: "(3 pb, dism) ×6.", recuento: 24},
+    {titulo: "Vuelta 12", texto: "(2 pb, dism) ×6.", recuento: 18, control: "Rellena ahora, antes de que la abertura se achique. Rellena firme."},
+    {titulo: "Vuelta 13", texto: "(1 pb, dism) ×6.", recuento: 12},
+    {titulo: "Vuelta 14", texto: "dism ×6.", recuento: 6}
+  ],
+  acabados: "Corta dejando 20 cm. Con la aguja lanera pasa la hebra por la hebra delantera de los 6 puntos, tira para cerrar y esconde la hebra dentro de la esfera.",
+  variacion: "Forma: haz 8 vueltas rectas en vez de 5 para un huevo, o 3 para una forma achatada. Superficie: borda una cara o una línea con otro color."
+},
+{
+  id: "lib-gorro", lib: true, refs: ["prendas","tension"], nombre: "Gorro en punto alto desde la coronilla", tipo: "Prendas de ropa",
+  nivel: "Principiante", tecnica: "Crochet en redondo", forma: "libre", medidas: "Contorno de cabeza adulta 54–58 cm; alto unos 22 cm",
+  hilo: "Grosor 4 (worsted), lana o acrílico. Unos 100 g (estimación; confírmalo con la calculadora 1, forma tubo de 56 × 22 cm con tapa).",
+  gancho: "5,5 mm", extras: "Marcador de puntos, aguja lanera, cinta métrica.",
+  muestra: {pts: 13, vtas: 7, punto: "pa", texto: "Si tu muestra es otra, adapta con la calculadora 4."},
+  inicio: "Anillo mágico. Cada vuelta empieza con 3 cad que cuentan como 1 pa y se cierra con pd en la 3ª cad.",
+  vueltas: [
+    {titulo: "Vuelta 1", texto: "3 cad, 11 pa en el anillo, pd.", recuento: 12},
+    {titulo: "Vuelta 2", texto: "3 cad, 1 pa en la misma base, 2 pa en cada punto, pd.", recuento: 24},
+    {titulo: "Vuelta 3", texto: "3 cad, 2 pa en el siguiente; [1 pa, 2 pa en el siguiente] ×11, pd.", recuento: 36},
+    {titulo: "Vuelta 4", texto: "(2 pa, 2 pa en el siguiente) ×12, contando las 3 cad como el primer pa; pd.", recuento: 48},
+    {titulo: "Vuelta 5", texto: "(3 pa, 2 pa en el siguiente) ×12; pd.", recuento: 60},
+    {titulo: "Vuelta 6", texto: "(4 pa, 2 pa en el siguiente) ×12; pd.", recuento: 72, control: "Mide el diámetro del círculo: debe dar 17–18 cm. Si es menor, haz una vuelta más: (5 pa, 2 pa en el siguiente) ×12 = 84. Si es mayor, deshaz esta vuelta. Si el círculo hace olas, sobran aumentos; si se curva, faltan."},
+    {titulo: "Vueltas 7 hasta 20 cm de alto", texto: "3 cad, 1 pa en cada punto, pd. Mide desde la coronilla.", recuento: 72, control: "Sin aumentos el tejido baja y forma el gorro: es lo esperado. Pruébatelo a la mitad."},
+    {titulo: "Borde (2 vueltas)", texto: "1 cad, 1 pb en cada punto, pd. Repite una vez.", recuento: 72}
+  ],
+  acabados: "Corta, esconde las hebras con la aguja lanera.",
+  variacion: "Textura: en el borde alterna relieve delantero y relieve trasero para un elástico. Color: borde en otro color."
+},
+{
+  id: "lib-snood", lib: true, refs: ["prendas","hogar"], nombre: "Snood (cuello cerrado)", tipo: "Mantas y accesorios",
+  nivel: "Principiante", tecnica: "Crochet en redondo", forma: "filas", medidas: "Contorno 60 cm; alto 25 cm",
+  hilo: "Grosor 5 (bulky). Unos 150 g (estimación; confírmalo con la calculadora 1, forma tubo 60 × 25 cm sin tapa).",
+  gancho: "6 mm", extras: "Marcador de puntos, aguja lanera.",
+  muestra: {pts: 10, vtas: 8, punto: "mpa", texto: "Con otra muestra, calcula los puntos de 60 cm con la calculadora 2."},
+  inicio: "60 cad. Deja la cadeneta sobre la mesa sin giros y únela en anillo con pd en la primera cad.",
+  vueltas: [
+    {titulo: "Vuelta 1", texto: "2 cad (no cuentan), 1 mpa en cada cad, pd en el primer mpa.", recuento: 60, control: "Revisa que la cadeneta no se haya torcido: si se torció, deshaz y vuelve a unir."},
+    {titulo: "Vueltas 2 a 5", texto: "2 cad (no cuentan), 1 mpa en cada punto, pd en el primer mpa.", recuento: 60, control: "Mide el contorno: debe pasar holgado por la cabeza."},
+    {titulo: "Vueltas 6 a 20", texto: "Igual que la anterior hasta 25 cm de alto.", recuento: 60}
+  ],
+  acabados: "En cada borde, 1 vuelta de pd para dar firmeza. Esconde las hebras.",
+  variacion: "Textura: teje las vueltas pares solo por la hebra trasera (franjas en relieve). Color: alterna dos colores cada 2 vueltas."
+},
+{
+  id: "lib-manta", lib: true, refs: ["hogar","color"], nombre: "Manta de franjas en punto alto", tipo: "Mantas y accesorios",
+  nivel: "Principiante", tecnica: "Crochet en filas", forma: "filas", medidas: "75 × 90 cm (manta de bebé o de sillón)",
+  hilo: "Grosor 4 (worsted), acrílico o mezcla. Unos 400–450 g (estimación con la calculadora 1, sin verificar). 3 colores.",
+  gancho: "5,5 mm", extras: "Aguja lanera, marcador de puntos.",
+  muestra: {pts: 13, vtas: 7, punto: "pa", texto: ""},
+  inicio: "99 cad.",
+  vueltas: [
+    {titulo: "Fila 1", texto: "1 pa en la 4ª cad desde el gancho (las 3 cad saltadas cuentan como 1 pa), 1 pa en cada cad hasta el final.", recuento: 97, control: "Cuenta 97. Pon un marcador cada 20 puntos para contar más rápido."},
+    {titulo: "Filas 2 a 6", texto: "3 cad (cuentan como 1 pa), gira. 1 pa en cada pa; el último en la 3ª cad del giro anterior.", recuento: 97, control: "Si el borde se estrecha, te falta el último punto (el de la cadena de giro)."},
+    {titulo: "Filas 7 a 63", texto: "Igual. Cambia de color cada 6 filas: haz el último punto de la fila con el color nuevo.", recuento: 97, control: "Cuenta 97 cada 5 filas. La manta debe medir 90 cm."},
+    {titulo: "Borde", texto: "1 vuelta de pb alrededor de toda la manta, con 3 pb en cada esquina; en los lados, 2 pb por cada fila de pa.", recuento: null}
+  ],
+  acabados: "Esconde las hebras de cada cambio de color por el revés. Lava y deja secar en plano.",
+  variacion: "Escala: haz primero una muestra de 20 × 20 cm con las mismas franjas como posavasos o tapa de cuaderno. Color: elige las franjas a partir de una foto tuya."
+},
+{
+  id: "lib-top", lib: true, refs: ["prendas","tension"], nombre: "Top de dos rectángulos", tipo: "Prendas de ropa",
+  nivel: "Principiante +", tecnica: "Crochet en filas y montaje", forma: "filas", medidas: "Para contorno de pecho 90 cm: 2 paneles de 48 × 45 cm",
+  hilo: "Algodón grosor 3 (DK). Unos 250 g (estimación, sin verificar).",
+  gancho: "4 mm", extras: "Aguja lanera, alfileres, cinta métrica.",
+  muestra: {pts: 16, vtas: 12, punto: "mpa", texto: "Para otra talla usa la calculadora 3: medida del patrón 48 cm, medida nueva (tu contorno + 6) ÷ 2."},
+  inicio: "Panel delantero: 79 cad.",
+  vueltas: [
+    {titulo: "Fila 1", texto: "1 mpa en la 3ª cad desde el gancho (las 2 cad saltadas no cuentan), 1 mpa en cada cad.", recuento: 77},
+    {titulo: "Filas 2 a 10", texto: "2 cad (no cuentan), gira, 1 mpa en cada punto.", recuento: 77, control: "Mide el ancho: debe dar 48 cm. Si no, ajusta con la calculadora 4 antes de seguir."},
+    {titulo: "Filas 11 a 54", texto: "Igual hasta 45 cm de alto.", recuento: 77},
+    {titulo: "Panel trasero", texto: "Igual que el delantero.", recuento: 77},
+    {titulo: "Tirantes (2)", texto: "Cadeneta de 35 cm medida sin estirar; luego 1 pb en cada cad.", recuento: null, control: "Prueba el largo con los paneles prendidos con alfileres antes de coser."}
+  ],
+  acabados: "Cose los costados desde abajo, dejando 18 cm abiertos arriba para la sisa. Cose los tirantes a 6 cm de cada costado. Haz 1 vuelta de pb en el borde de abajo y en el de arriba.",
+  variacion: "Textura: en las filas 50 a 52 teje [1 mpa, 1 cad, salta 1] para una franja calada. Soporte: el mismo rectángulo, más chico, sirve de funda de libro."
+},
+{
+  id: "lib-freeform", lib: true, refs: ["freeform","voz"], nombre: "Scrumble de freeform", tipo: "Estilo freeform",
+  nivel: "Principiante", tecnica: "Freeform", forma: "libre", medidas: "Unos 10–12 cm, forma irregular",
+  hilo: "Restos de 3 o más hilos de grosor parecido (o no: mezclar grosores es parte del juego).",
+  gancho: "4–5 mm", extras: "Aguja lanera, una libreta para anotar decisiones.",
+  muestra: {texto: "No aplica."},
+  inicio: "Anillo mágico con el hilo 1.",
+  vueltas: [
+    {titulo: "Paso 1 · Centro", texto: "3 cad (cuentan como 1 pa), 11 pa en el anillo, pd.", recuento: 12},
+    {titulo: "Paso 2 · Medio borde", texto: "Solo en 6 puntos del borde: 2 pb en cada uno. Gira.", recuento: 12},
+    {titulo: "Paso 3 · Relieve", texto: "Con el hilo 2: [1 puff, 1 pb] ×6 sobre los 12 pb.", recuento: 12, control: "Pausa: mira la pieza. ¿Hacia dónde quieres que crezca?"},
+    {titulo: "Paso 4 · Relleno", texto: "Con el hilo 3, por el borde que quedó libre: 2 pb, 2 mpa, 3 pa, 2 mpa, 2 pb, para nivelar alturas.", recuento: 11},
+    {titulo: "Paso 5 · Borde", texto: "Punto cangrejo (pb hacia atrás, de izquierda a derecha) en una parte del borde.", recuento: null},
+    {titulo: "Paso 6 · Registro", texto: "Anota en la bitácora (sección Freeform) qué decisión sentiste propia: color, relieve o forma.", recuento: null}
+  ],
+  acabados: "Esconde las hebras. Plancha al vapor sin apoyar la plancha para aplanar.",
+  variacion: "Escala: haz 3 scrumbles y únelos con relleno de alturas. Soporte: cóselo en la tapa de un cuaderno o una caja."
+}
+];
+
+/* ---------- datos: 16 símbolos ---------- */
+// svg: dibujo simple en 40×40. us / uk: abreviaturas. alias: todo lo que acepta el lector.
+const SIMB = [
+  {id: "cad", es: "Cadeneta", ab: "cad", us: "ch", uk: "ch", prod: 0, usa: 0, cad: 1, svg: '<ellipse cx="20" cy="20" rx="12" ry="7" fill="none" stroke="currentColor" stroke-width="3"/>'},
+  {id: "pd", es: "Punto deslizado", ab: "pd", us: "sl st", uk: "ss", prod: 0, usa: 1, svg: '<circle cx="20" cy="20" r="6" fill="currentColor"/>'},
+  {id: "pb", es: "Punto bajo", ab: "pb", us: "sc", uk: "dc", prod: 1, usa: 1, svg: '<path d="M11 11 L29 29 M29 11 L11 29" stroke="currentColor" stroke-width="3"/>'},
+  {id: "mpa", es: "Medio punto alto", ab: "mpa", us: "hdc", uk: "htr", prod: 1, usa: 1, svg: '<path d="M20 34 V8 M12 8 H28" stroke="currentColor" stroke-width="3" fill="none"/>'},
+  {id: "pa", es: "Punto alto", ab: "pa", us: "dc", uk: "tr", prod: 1, usa: 1, svg: '<path d="M20 36 V6 M12 6 H28 M15 24 L25 18" stroke="currentColor" stroke-width="3" fill="none"/>'},
+  {id: "pad", es: "Punto alto doble", ab: "pad", us: "tr", uk: "dtr", prod: 1, usa: 1, svg: '<path d="M20 37 V4 M12 4 H28 M15 26 L25 20 M15 18 L25 12" stroke="currentColor" stroke-width="3" fill="none"/>'},
+  {id: "aum", es: "Aumento (2 pb en el mismo punto)", ab: "aum", us: "sc inc", uk: "dc inc", prod: 2, usa: 1, svg: '<path d="M20 36 L9 10 M20 36 L31 10 M5 14 L13 6 M13 14 L5 6 M27 14 L35 6 M35 14 L27 6" stroke="currentColor" stroke-width="2.5" fill="none"/>'},
+  {id: "dism", es: "Disminución (2 pb juntos)", ab: "dism", us: "sc2tog", uk: "dc2tog", prod: 1, usa: 2, svg: '<path d="M9 34 L20 8 M31 34 L20 8 M16 6 L24 14 M24 6 L16 14" stroke="currentColor" stroke-width="2.5" fill="none"/>'},
+  {id: "dismpa", es: "Disminución de punto alto (2 pa juntos)", ab: "dism pa", us: "dc2tog", uk: "tr2tog", prod: 1, usa: 2, svg: '<path d="M9 36 L20 6 M31 36 L20 6 M14 6 H26 M10 26 L17 22 M23 22 L30 26" stroke="currentColor" stroke-width="2.5" fill="none"/>'},
+  {id: "am", es: "Anillo mágico", ab: "am", us: "mr", uk: "mr", prod: 0, usa: 0, svg: '<circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 3"/>'},
+  {id: "ht", es: "Por la hebra trasera", ab: "ht", us: "BLO", uk: "BLO", prod: 0, usa: 0, mod: true, svg: '<path d="M8 28 Q20 8 32 28" stroke="currentColor" stroke-width="3" fill="none"/>'},
+  {id: "hd", es: "Por la hebra delantera", ab: "hd", us: "FLO", uk: "FLO", prod: 0, usa: 0, mod: true, svg: '<path d="M8 12 Q20 32 32 12" stroke="currentColor" stroke-width="3" fill="none"/>'},
+  {id: "rpa", es: "Punto alto en relieve delantero", ab: "rpa", us: "FPdc", uk: "FPtr", prod: 1, usa: 1, svg: '<path d="M20 30 V6 M12 6 H28 M15 22 L25 16 M14 34 Q20 28 26 34" stroke="currentColor" stroke-width="3" fill="none"/>'},
+  {id: "puff", es: "Punto puff", ab: "puff", us: "puff", uk: "puff", prod: 1, usa: 1, svg: '<ellipse cx="20" cy="20" rx="7" ry="14" fill="none" stroke="currentColor" stroke-width="3"/>'},
+  {id: "pop", es: "Punto piña (popcorn)", ab: "piña", us: "pc", uk: "pc", prod: 1, usa: 1, svg: '<path d="M20 36 L12 10 M20 36 L20 8 M20 36 L28 10" stroke="currentColor" stroke-width="2.5" fill="none"/><ellipse cx="20" cy="9" rx="10" ry="4" fill="none" stroke="currentColor" stroke-width="2.5"/>'},
+  {id: "cangrejo", es: "Punto cangrejo (pb hacia atrás)", ab: "cangrejo", us: "rev sc", uk: "rev dc", prod: 1, usa: 1, svg: '<path d="M11 11 L29 29 M29 11 L11 29" stroke="currentColor" stroke-width="3"/><path d="M33 34 H8 M13 30 L8 34 L13 38" stroke="currentColor" stroke-width="2" fill="none"/>'}
+];
+const SIMB_ID = Object.fromEntries(SIMB.map(s => [s.id, s]));
+// Alias comunes (sin ambigüedad). dc/tr/htr/dtr dependen de US/UK y se resuelven aparte.
+const ALIAS = {
+  "cad": "cad", "c": "cad", "ch": "cad", "cadeneta": "cad", "cadenetas": "cad", "cadenas": "cad", "cadena": "cad",
+  "pd": "pd", "pr": "pd", "slst": "pd", "ss": "pd", "deslizado": "pd",
+  "pb": "pb", "mp": "pb", "sc": "pb",
+  "mpa": "mpa", "mv": "mpa", "hdc": "mpa",
+  "pa": "pa", "v": "pa",
+  "pad": "pad", "dv": "pad",
+  "aum": "aum", "inc": "aum", "scinc": "aum",
+  "dism": "dism", "dec": "dism", "scdostog": "dism", "invdec": "dism",
+  "dismpa": "dismpa",
+  "am": "am", "mr": "am",
+  "ht": "ht", "blo": "ht", "hd": "hd", "flo": "hd",
+  "rpa": "rpa", "fpdc": "rpa", "fptr": "rpa",
+  "puff": "puff", "piña": "pop", "pina": "pop", "pc": "pop", "popcorn": "pop",
+  "cangrejo": "cangrejo", "revsc": "cangrejo", "crab": "cangrejo"
+};
+// Términos que cambian según US o UK.
+const ALIAS_US = {"dc": "pa", "tr": "pad", "htr": "mpa", "dtr": null, "dcdostog": "dismpa", "trdostog": "dismpa", "dcinc": null, "revdc": "cangrejo"};
+const ALIAS_UK = {"dc": "pb", "tr": "pa", "htr": "mpa", "dtr": "pad", "dcdostog": "dism", "trdostog": "dismpa", "dcinc": "aum", "revdc": "cangrejo"};
+
+/* ---------- datos: referencias de Andrea ---------- */
+const TEMAS = {
+  basico: "Puntos básicos", leer: "Leer patrones y símbolos", tension: "Tensión y muestra", granny: "Granny y motivos",
+  amigurumi: "Amigurumi y escultórico", prendas: "Prendas", hogar: "Mantas y hogar", freeform: "Freeform",
+  filet: "Filet", pictorico: "Pictórico (tapestry, C2C, intarsia)", color: "Color", alambre: "Alambre y joyería", voz: "Voz propia y arte textil"
+};
+const DOM = id => `https://www.domestika.org/es/courses/${id}/course`;
+const REFS = [
+  // Libros
+  {g: "Libros", t: "Essential Handbook of Crochet Stitches", d: "Barnden · más de 200 puntos con foto, instrucciones y gráfico de símbolos", temas: ["basico", "leer", "freeform", "filet", "granny", "pictorico"], caps: {basico: "Técnicas básicas y materiales; puntos básicos", leer: "Cómo usar el libro y gráficos de símbolos; selector de puntos", freeform: "Puntos con textura: racimos, puff, bobbles, relieve y spike", filet: "Malla y filet", granny: "Cuadrados (motivos)", pictorico: "Puntos multicolor"}, nota: "Secciones según la descripción de la editorial; confírmalas en tu ejemplar."},
+  {g: "Libros", t: "The Crochet Workbook", d: "Cosh y Walters · Kindle · te gustó su estilo y claridad · cap. 1: qué es el crochet, el gancho y el hilo; al final, abreviaturas y términos", temas: ["basico", "freeform", "leer"], nota: "Índice completo no disponible en fuentes públicas."},
+  {g: "Libros", t: "The Crochet Answer Book", d: "Eckman · Kindle · 11 capítulos de preguntas y respuestas: elegir hilo, aumentos y disminuciones, tensión, puntos, broomstick, cables", temas: ["leer", "tension", "basico", "prendas"], nota: "Índice completo no disponible en fuentes públicas."},
+  {g: "Libros", t: "Curso básico de crochet", d: "DK", temas: ["basico", "leer"]},
+  {g: "Libros", t: "Secretos del crochet", d: "Leyzina", temas: ["basico"]},
+  {g: "Libros", t: "Freeformations", d: "Dowde · diseño y proyectos en palillos y crochet", temas: ["freeform", "voz", "color", "prendas"], caps: {freeform: "Fragments; Motifs; Special extras; Background fabrics; Putting it all together; Crochet stitch collection", voz: "Elements and principles of design; Freeform design concepts; Decisions, decisions; Shapes to contemplate", color: "Colour", prendas: "Proyectos: Retro vest, Then and Now mini cape, sombreros, bufandas, bolsos"}},
+  {g: "Libros", t: "Filet Crochet", d: "Kettelle (Dover) · introducción, materiales y términos; más de 50 proyectos con gráfico: tapetes, manteles, piezas de bebé", temas: ["filet", "pictorico"]},
+  {g: "Libros", t: "Mezcla & combina Granny squares", d: "Baraja de motivos", temas: ["granny", "color"]},
+  {g: "Libros", t: "Interacting with Color", d: "Horstman · 8 lecciones de la Interacción del color de Albers, con ejercicios de recortar y pegar", temas: ["color", "voz"], nota: "La lista de las 8 lecciones no está publicada."},
+  {g: "Libros", t: "Abstract Textiles", d: "Kelly · color, forma y patrón en arte textil", temas: ["voz", "color", "freeform"], caps: {voz: "Cap. 1 De la naturaleza a la abstracción; cap. 5 Capturar el sentido; cap. 6 Juego y proceso", color: "Cap. 2 Formas y color: influencias de mediados de siglo; cap. 3 Patrón de superficie y técnica mixta", freeform: "Cap. 4 Seguir la línea; cap. 6 Juego y proceso"}},
+  {g: "Libros", t: "The Textile Artist's Studio Handbook", d: "Popovic y Ruck · taller textil en casa y 7 técnicas", temas: ["voz", "basico", "hogar"], caps: {voz: "Parte 1: armar un taller textil en casa; galería", basico: "Cap. 2 Fibras (prueba de combustión para identificarlas); cap. 4 Hilado, palillos y crochet: panorama del crochet", hogar: "Cap. 4 Proyecto: puf tejido a crochet"}},
+  {g: "Libros", t: "Tejido, bordado y telar", d: "Fontana · técnica mixta", temas: ["voz"]},
+  // Domestika
+  {g: "Cursos Domestika", t: "Técnicas básicas de tejido y crochet", d: "Binge Knitting · sin iniciar", url: DOM("396-knitting-and-crochet-basic-techniques"), temas: ["basico"]},
+  {g: "Cursos Domestika", t: "Diseños boho en crochet", d: "Sonja (Ratschebutsch) · vas en la unidad 3 de 5", url: DOM("3691-boho-vibe-with-crochet-designs"), temas: ["granny", "hogar", "color"]},
+  {g: "Cursos Domestika", t: "Crochet intarsia: crea tu propio tapiz", d: "Flor Samoilenco · sin iniciar", url: DOM("1729-intarsia-crochet-craft-your-own-tapestry"), temas: ["pictorico", "color"]},
+  {g: "Cursos Domestika", t: "Técnicas de crochet para animales y vida marina", d: "Marianne Seiman · sin iniciar", url: DOM("3013-crochet-techniques-for-sea-life-and-animals"), temas: ["amigurumi"]},
+  {g: "Cursos Domestika", t: "Amigurumi de animales en crochet para principiantes", d: "Joanna Kienmeyer · sin iniciar", url: "https://www.domestika.org/es/my_courses", temas: ["amigurumi"]},
+  {g: "Cursos Domestika", t: "Upcycling con crochet para principiantes", d: "Emma Friedlander-Collins · sin iniciar", url: DOM("1076-upcycling-with-crochet-for-beginners"), temas: ["freeform", "hogar"]},
+  {g: "Cursos Domestika", t: "Joyería en crochet con alambre", d: "Yoola (Yael) Falk · sin iniciar", url: DOM("5092-crochet-wire-jewelry"), temas: ["alambre"]},
+  {g: "Cursos Domestika", t: "Especialización en Arte Textil y Técnicas Contemporáneas de Tapiz", d: "Varios docentes · 1.ª unidad completa", url: DOM("5840-specialization-in-textile-art-and-contemporary-tapestry-techniques"), temas: ["voz"]},
+  {g: "Cursos Domestika", t: "Specialization in Crochet Garments", d: "En tu lista «Por comprar» · no comprado", temas: ["prendas"]},
+  // Materiales del taller
+  {g: "Materiales del taller", t: "25 esquemas de puntadas de ganchillo", d: "PDF, 23 p. · archivos del proyecto: pdf_consulta", temas: ["basico", "leer"]},
+  {g: "Materiales del taller", t: "Diccionario US/UK, grosores y plantilla de patrón", d: "Archivos del proyecto: crochet/diccionario-US-UK-y-plantilla-patron.md", temas: ["leer", "tension"]},
+  {g: "Materiales del taller", t: "PDF del curso de crochet de Domestika", d: "Abreviaturas, colores, granny squares, bolsa Sunshine · pdf_consulta/crochet_domestika", temas: ["granny", "color", "leer"]},
+  {g: "Materiales del taller", t: "Manual Freeform Crochet", d: "PDF, 3 p. · pdf_consulta", temas: ["freeform"]},
+  {g: "Materiales del taller", t: "Revista Arrecife Hiperbólico", d: "PDF, 24 p. · crochet y geometría: aumentos que hacen olas a propósito", temas: ["freeform", "voz"]},
+  {g: "Materiales del taller", t: "Tus patrones: ojo tapestry y pintura C2C", d: "Archivos del proyecto: crochet/patrones", temas: ["pictorico", "color"]},
+  {g: "Materiales del taller", t: "Tu patrón: Venus de Willendorf", d: "Archivos del proyecto: crochet/patrones/venus-willendorf", temas: ["amigurumi", "voz"]},
+  // Pinterest (tablero Lanas e hilos, enlaces dados por Andrea el 16-dic-2026)
+  {g: "Pinterest · Lanas e hilos", t: "Crochet · Técnica y puntos", url: encodeURI("https://cl.pinterest.com/andreaentalca/lanas-e-hilos/crochet-técnica-y-puntos/"), temas: ["basico", "leer"]},
+  {g: "Pinterest · Lanas e hilos", t: "Crochet · Libre (freeform)", url: encodeURI("https://cl.pinterest.com/andreaentalca/lanas-e-hilos/crochet-libre-freeform/"), temas: ["freeform", "voz"]},
+  {g: "Pinterest · Lanas e hilos", t: "Crochet · Escultórico y experimental", url: encodeURI("https://cl.pinterest.com/andreaentalca/lanas-e-hilos/crochet-escultórico-y-experimental/"), temas: ["amigurumi", "voz", "freeform"]},
+  {g: "Pinterest · Lanas e hilos", t: "Crochet · Prendas y accesorios", url: encodeURI("https://cl.pinterest.com/andreaentalca/lanas-e-hilos/crochet-prendas-y-accesorios/"), temas: ["prendas"]},
+  {g: "Pinterest · Lanas e hilos", t: "Crochet · Hogar y decoración", url: encodeURI("https://cl.pinterest.com/andreaentalca/lanas-e-hilos/crochet-hogar-y-decoración/"), temas: ["hogar"]},
+  {g: "Pinterest · Lanas e hilos", t: "Crochet · Flores y motivos", url: encodeURI("https://cl.pinterest.com/andreaentalca/lanas-e-hilos/crochet-flores-y-motivos/"), temas: ["granny"]},
+  {g: "Pinterest · Lanas e hilos", t: "Crochet · Pictórico", url: encodeURI("https://cl.pinterest.com/andreaentalca/lanas-e-hilos/crochet-pictórico/"), temas: ["pictorico", "color"]},
+  {g: "Pinterest · Lanas e hilos", t: "Crochet · Filet", url: encodeURI("https://cl.pinterest.com/andreaentalca/lanas-e-hilos/crochet-filet/"), temas: ["filet"]},
+  {g: "Pinterest · Lanas e hilos", t: "Crochet · Alambre", url: encodeURI("https://cl.pinterest.com/andreaentalca/lanas-e-hilos/crochet-alambre/"), temas: ["alambre"]},
+  {g: "Pinterest · Lanas e hilos", t: "Referentes · Arte e inspiración", url: encodeURI("https://cl.pinterest.com/andreaentalca/lanas-e-hilos/referentes-arte-e-inspiración/"), temas: ["voz", "color"]},
+  {g: "Pinterest · Lanas e hilos", t: "Arte textil · Técnica mixta", url: encodeURI("https://cl.pinterest.com/andreaentalca/lanas-e-hilos/arte-textil-técnica-mixta/"), temas: ["voz"]},
+  {g: "Pinterest · Lanas e hilos", t: "Arte textil · Enmarcado y montaje", url: encodeURI("https://cl.pinterest.com/andreaentalca/lanas-e-hilos/arte-textil-enmarcado-y-montaje/"), temas: ["voz", "pictorico"]},
+  {g: "Pinterest · Lanas e hilos", t: "Recursos · Libros", url: encodeURI("https://cl.pinterest.com/andreaentalca/lanas-e-hilos/recursos-libros/"), temas: ["voz", "basico"]}
+];
+const ORDEN_GRUPOS = ["Libros", "Cursos Domestika", "Materiales del taller", "Pinterest · Lanas e hilos"];
+
+/* ---------- utilidades ---------- */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+const K_PAT = "ovillo.patrones.v1";
+const misPatrones = () => LS.get(K_PAT, []);
+const guardarMis = a => LS.set(K_PAT, a);
+const progreso = id => LS.get("ovillo.progreso." + id, []);
+const guardarProgreso = (id, a) => LS.set("ovillo.progreso." + id, a);
+const buscarPatron = id => BIBLIOTECA.find(p => p.id === id) || misPatrones().find(p => p.id === id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const svg = (cuerpo, vb = "0 0 40 40") => `<svg viewBox="${vb}" aria-hidden="true">${cuerpo}</svg>`;
+const nuevoId = () => "mio-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+/* ---------- navegación ---------- */
+function ir(p, marca) {
+  document.querySelectorAll(".pagina").forEach(s => s.hidden = s.id !== p);
+  const m = marca || p;
+  document.querySelectorAll("nav button").forEach(b => b.dataset.ir === m ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  if (p !== "vista") LS.set("ovillo.pagina", p);
+  if (p === "inicio") pintarRetomar();
+  if (p === "mis") { $("editor").hidden = true; $("misLista").hidden = false; pintarMis(); }
+  if (p === "patrones") pintarBiblioteca();
+  if (p === "freeform") pintarFreeform();
+  if (p === "lanas") { $("lanaForm").hidden = true; pintarLanas(); }
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ir],[data-abrir],[data-refs]");
+  if (!b) return;
+  if (b.dataset.ir) ir(b.dataset.ir);
+  else if (b.dataset.abrir) abrir(b.dataset.abrir);
+  else if (b.dataset.refs) { temaRef = b.dataset.refs; pintarRefs(); ir("referencias"); }
+});
+document.querySelectorAll("[data-calc]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-calc]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll(".calc").forEach(c => c.hidden = c.id !== b.dataset.calc);
+}));
+
+/* ---------- referencias ---------- */
+function refHtml(r, corto, temas) {
+  const t = r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${esc(r.t)}</a>` : esc(r.t);
+  const ts = temas ? (Array.isArray(temas) ? temas : [temas]) : [];
+  const cap = r.caps ? ts.filter(k => r.caps[k]).map(k => r.caps[k]).join("; ") : "";
+  if (corto) return `${t}${cap ? ` · <strong>${esc(cap)}</strong>` : ""} <small>(${esc(r.g)}${!cap && r.d ? " · " + esc(r.d) : ""})</small>`;
+  const todos = r.caps && !cap ? Object.entries(r.caps).map(([k, v]) => `${TEMAS[k]}: ${v}`).join(" · ") : "";
+  return `<b>${t}</b>${r.d ? `<small>${esc(r.d)}</small>` : ""}${cap ? `<small><strong>Dónde mirar:</strong> ${esc(cap)}</small>` : ""}${todos ? `<small><strong>Dónde mirar:</strong> ${esc(todos)}</small>` : ""}${r.nota ? `<small><em>${esc(r.nota)}</em></small>` : ""}`;
+}
+function cajaConsulta(temas) {
+  if (!temas || !temas.length) return "";
+  const items = REFS.filter(r => r.temas.some(t => temas.includes(t)));
+  const sel = [];
+  ORDEN_GRUPOS.forEach(g => items.filter(r => r.g === g).sort((a, b) => (b.caps && temas.some(t => b.caps[t]) ? 1 : 0) - (a.caps && temas.some(t => a.caps[t]) ? 1 : 0)).slice(0, 2).forEach(r => sel.push(r)));
+  return `<div class="consulta"><h3>Si te trabas, consulta</h3><ul>${sel.map(r => `<li>${refHtml(r, true, temas)}</li>`).join("")}</ul>
+    ${temas.map(t => `<button class="btn chico sec" data-refs="${t}">Todo sobre ${esc(TEMAS[t])}</button>`).join("")}</div>`;
+}
+let temaRef = "todos";
+function pintarRefs() {
+  $("filtroRefs").innerHTML = [["todos", "Todos"], ...Object.entries(TEMAS)].map(([k, t]) =>
+    `<button data-tema="${k}" aria-pressed="${k === temaRef}">${esc(t)}</button>`).join("");
+  const items = REFS.filter(r => temaRef === "todos" || r.temas.includes(temaRef));
+  $("listaRefs").innerHTML = ORDEN_GRUPOS.map(g => {
+    const de = items.filter(r => r.g === g);
+    if (!de.length) return "";
+    return `<div class="tarjeta salvia"><h2>${esc(g)}</h2>${de.map(r => `<div class="ref">${refHtml(r, false, temaRef === "todos" ? null : temaRef)}<small>${r.temas.map(t => TEMAS[t]).join(" · ")}</small></div>`).join("")}</div>`;
+  }).join("") || "<p>No hay referencias para este tema.</p>";
+}
+$("filtroRefs").addEventListener("click", e => { const b = e.target.closest("[data-tema]"); if (b) { temaRef = b.dataset.tema; pintarRefs(); } });
+
+/* ---------- biblioteca ---------- */
+const TIPOS = ["Mantas y accesorios", "Amigurumi", "Prendas de ropa", "Estilo freeform", "Pictórico"];
+const MOTIVOS = {
+  "Mantas y accesorios": ["var(--terracota-claro)", '<rect x="10" y="6" width="36" height="36" fill="none" stroke="#A9492A" stroke-width="4"/><rect x="19" y="15" width="18" height="18" fill="#A9492A"/>'],
+  "Amigurumi": ["var(--rosa-claro)", '<circle cx="28" cy="24" r="18" fill="#C98A78"/><circle cx="22" cy="21" r="2.5" fill="#33241B"/><circle cx="34" cy="21" r="2.5" fill="#33241B"/>'],
+  "Prendas de ropa": ["var(--salvia-claro)", '<path d="M14 6 L22 3 Q28 9 34 3 L42 6 L50 17 L43 20 L43 45 L13 45 L13 20 L6 17 Z" fill="#5F7353"/>'],
+  "Estilo freeform": ["var(--ocre-claro)", '<path d="M8 26 Q14 4 30 10 Q50 14 46 30 Q42 46 24 42 Q6 40 8 26Z" fill="#94661A"/><circle cx="26" cy="24" r="6" fill="#F5E6C8"/>'],
+  "Pictórico": ["var(--salvia-claro)", '<rect x="6" y="4" width="44" height="40" fill="#33241B"/><rect x="10" y="8" width="8" height="8" fill="#A9492A"/><rect x="18" y="16" width="8" height="8" fill="#F5E6C8"/><rect x="26" y="24" width="8" height="8" fill="#5F7353"/><rect x="34" y="12" width="8" height="8" fill="#94661A"/><rect x="18" y="32" width="8" height="8" fill="#C98A78"/>'],
+  "Otro": ["var(--ocre-claro)", '<circle cx="28" cy="24" r="16" fill="none" stroke="#94661A" stroke-width="4"/>']
+};
+let filtroTipo = "Todos";
+function estadoProgreso(p) {
+  const h = progreso(p.id).length, n = p.vueltas.length;
+  if (!h) return "";
+  return h >= n ? "Terminado" : `Vas en ${h} de ${n}`;
+}
+function ficha(p, botones) {
+  const [fondo, dibujo] = MOTIVOS[p.tipo] || MOTIVOS.Otro;
+  const est = estadoProgreso(p);
+  return `<div class="ficha"><div class="motivo" style="background:${fondo}">${svg(dibujo, "0 0 56 48").replace("<svg", '<svg width="64" height="54"')}</div>
+    <p><span class="etiqueta">${esc(p.tipo || "Otro")}</span>${p.nivel ? `<span class="etiqueta">${esc(p.nivel)}</span>` : ""}</p>
+    <h3>${esc(p.nombre)}</h3><p>${esc(p.medidas || "")}</p>${est ? `<p><strong>${est}</strong></p>` : ""}
+    <div>${botones}</div></div>`;
+}
+function pintarBiblioteca() {
+  $("filtroTipos").innerHTML = ["Todos", ...TIPOS.filter(t => BIBLIOTECA.some(p => p.tipo === t))].map(t => `<button data-tipo="${t}" aria-pressed="${t === filtroTipo}">${t}</button>`).join("");
+  $("listaBiblioteca").innerHTML = BIBLIOTECA.filter(p => filtroTipo === "Todos" || p.tipo === filtroTipo)
+    .map(p => ficha(p, `<button class="btn chico" data-abrir="${p.id}">Abrir</button>`)).join("");
+}
+$("filtroTipos").addEventListener("click", e => { const b = e.target.closest("[data-tipo]"); if (b) { filtroTipo = b.dataset.tipo; pintarBiblioteca(); } });
+
+/* ---------- retomar (inicio) ---------- */
+function pintarRetomar() {
+  const todos = [...BIBLIOTECA, ...misPatrones()];
+  const enCurso = todos.filter(p => { const h = progreso(p.id).length; return h > 0 && h < p.vueltas.length; });
+  if (!enCurso.length) { $("retomar").innerHTML = ""; return; }
+  $("retomar").innerHTML = `<div class="tarjeta terra"><h2>Retomar</h2>${enCurso.map(p => {
+    const h = new Set(progreso(p.id)), i = p.vueltas.findIndex((v, k) => !h.has(k));
+    return `<p class="ancla">${esc(p.nombre)}: quedaste en ${esc(p.vueltas[i].titulo)}. <button class="btn chico" data-abrir="${p.id}">Seguir</button></p>`;
+  }).join("")}</div>`;
+}
+
+/* ---------- vista de un patrón ---------- */
+let vistaId = null;
+function abrir(id) { vistaId = id; if (!pintarVista()) return; pintarContador(id); ir("vista", id.startsWith("lib-") ? "patrones" : "mis"); }
+function textoAncla(p) {
+  const h = new Set(progreso(p.id)), n = p.vueltas.length, i = p.vueltas.findIndex((v, k) => !h.has(k));
+  if (!n) return "Este patrón aún no tiene vueltas.";
+  if (!h.size) return `Aún no empiezas. Primer paso: ${p.inicio ? "inicio y " : ""}${p.vueltas[0].titulo}.`;
+  if (i === -1) return "Terminaste todas las vueltas. Sigue con los acabados.";
+  return `Quedaste en: ${p.vueltas[i].titulo} (${h.size} de ${n} hechas).`;
+}
+function pintarVista() {
+  const p = buscarPatron(vistaId);
+  if (!p) { ir("patrones"); return false; }
+  const h = new Set(progreso(p.id)), m = p.muestra || {};
+  const filaT = (t, v) => v ? `<tr><th scope="row">${t}</th><td>${esc(v)}</td></tr>` : "";
+  const textoMuestra = m.pts ? `${fmt(num(m.pts))} puntos × ${fmt(num(m.vtas))} vueltas = 10 cm${m.punto ? ", en " + NOMBRE_PUNTO[m.punto] : ""}. ${m.texto || ""}` : (m.texto || "Sin muestra anotada.");
+  $("vistaCuerpo").innerHTML = `
+    <p><span class="etiqueta">${esc(p.tipo || "Otro")}</span>${p.nivel ? `<span class="etiqueta">${esc(p.nivel)}</span>` : ""}${p.lib ? "" : '<span class="etiqueta">Mío</span>'}</p>
+    <h1>${esc(p.nombre)}</h1>
+    <p class="ancla no-print" id="anclaTxt">${esc(textoAncla(p))}</p>
+    <div class="tarjeta"><h2>1 · Resumen y materiales</h2><table>
+      ${filaT("Nivel", p.nivel)}${filaT("Técnica", p.tecnica)}${filaT("Medidas", p.medidas)}${filaT("Hilo", p.hilo)}${filaT("Gancho", p.gancho)}${filaT("Extras", p.extras)}
+    </table></div>
+    <div class="tarjeta"><h2>2 · Abreviaturas</h2><p>${ABREV_BASE}</p></div>
+    <div class="tarjeta"><h2>3 · Muestra de tensión</h2><p>${esc(textoMuestra)}</p>
+      ${m.pts ? '<button class="btn chico sec no-print" id="compararMuestra">Comparar con mi muestra</button>' : ""}</div>
+    <div class="tarjeta"><h2>4 · Paso a paso</h2>
+      ${p.inicio ? `<p><strong>Inicio:</strong> ${esc(p.inicio)}</p>` : ""}
+      ${p.vueltas.map((v, i) => `<div class="vuelta${h.has(i) ? " hecha" : ""}" id="fv_${i}">
+        <input type="checkbox" id="v_${i}" data-v="${i}"${h.has(i) ? " checked" : ""}>
+        <label for="v_${i}" class="texto" style="margin:0;font-weight:normal;flex:1"><strong>${esc(v.titulo)}:</strong> ${esc(v.texto)}
+          ${v.recuento != null && v.recuento !== "" ? ` <span class="rec">[${esc(v.recuento)}]</span>` : ""}
+          ${v.control ? `<span class="control" style="display:block">Punto de control: ${esc(v.control)}</span>` : ""}</label></div>`).join("")}
+      <button class="btn no-print" id="marcarSig">Marcar la siguiente</button>
+      <button class="btn sec no-print" id="reiniciar">Reiniciar progreso</button>
+    </div>
+    ${p.acabados ? `<div class="tarjeta"><h2>5 · Acabados y montaje</h2><p>${esc(p.acabados)}</p></div>` : ""}
+    ${p.variacion ? `<div class="tarjeta salvia"><h2>Variación para explorar</h2><p>${esc(p.variacion)}</p></div>` : ""}
+    ${p.notas ? `<div class="tarjeta"><h2>Notas</h2><p style="white-space:pre-wrap">${esc(p.notas)}</p></div>` : ""}
+    <div class="no-print">
+      <button class="btn" id="imprimir">Imprimir o guardar en PDF</button>
+      ${p.lib ? '<button class="btn sec" id="copiarMio">Copiar a Mis patrones para editarlo</button>' : '<button class="btn sec" id="editarEste">Editar</button>'}
+    </div>
+    ${cajaConsulta(p.refs)}`;
+  return true;
+}
+$("vistaCuerpo").addEventListener("change", e => {
+  const c = e.target.closest("[data-v]"); if (!c) return;
+  const p = buscarPatron(vistaId), i = +c.dataset.v, h = new Set(progreso(p.id));
+  c.checked ? h.add(i) : h.delete(i);
+  guardarProgreso(p.id, [...h].sort((a, b) => a - b));
+  $("fv_" + i).classList.toggle("hecha", c.checked);
+  $("anclaTxt").textContent = textoAncla(p);
+});
+$("vistaCuerpo").addEventListener("click", e => {
+  const id = e.target.id, p = buscarPatron(vistaId);
+  if (id === "marcarSig") {
+    const h = new Set(progreso(p.id)), i = p.vueltas.findIndex((v, k) => !h.has(k));
+    if (i < 0) return;
+    h.add(i); guardarProgreso(p.id, [...h].sort((a, b) => a - b));
+    $("v_" + i).checked = true; $("fv_" + i).classList.add("hecha"); $("anclaTxt").textContent = textoAncla(p);
+    const sig = $("fv_" + (i + 1)); if (sig) sig.scrollIntoView({block: "center"});
+  }
+  if (id === "reiniciar" && confirm("¿Desmarcar todas las vueltas de este patrón?")) { guardarProgreso(p.id, []); pintarVista(); }
+  if (id === "imprimir") imprimir(p);
+  if (id === "copiarMio") {
+    const copia = JSON.parse(JSON.stringify(p));
+    Object.assign(copia, {id: nuevoId(), lib: false, nombre: p.nombre + " (mi versión)", creado: new Date().toISOString(), modificado: new Date().toISOString()});
+    const a = misPatrones(); a.push(copia); guardarMis(a);
+    ir("mis"); editar(copia.id);
+  }
+  if (id === "editarEste") { ir("mis"); editar(p.id); }
+  if (id === "compararMuestra") {
+    const m = p.muestra;
+    $("g_pts").value = m.pts; $("g_vtas").value = m.vtas || "";
+    $("g_lpts").value = [...new Set(p.vueltas.map(v => num(v.recuento)).filter(Number.isFinite))].join(", ");
+    ir("calculadoras");
+    document.querySelector('[data-calc="c_tension"]').click();
+    $("c_tension").scrollIntoView({block: "start"});
+  }
+});
+function imprimir(p) {
+  const t = document.title;
+  document.title = "Ovillo - " + p.nombre;
+  window.print();
+  document.title = t;
+}
+
+/* ---------- lector de diagramas ---------- */
+const AMBIG = new Set(["dc", "tr", "htr", "dtr", "dcdostog", "trdostog", "dcinc", "revdc"]);
+const RELLENO = new Set(("en el la los las de del al a in into the next each st sts punto puntos siguiente sig mismo misma same y and around ring " +
+  "vuelta cuentan cuenta como count counts as hasta final end todo todos then luego base cada anillo inicio sobre por hebra o").split(" "));
+function normalizar(t) {
+  return " " + t.toLowerCase().replace(/×/g, " x ").replace(/\*([^*]+)\*/g, "[$1]").replace(/\*/g, " x ")
+    .replace(/\b(sc|dc|tr)\s*2\s*tog\b/g, "$1dostog").replace(/\bsl\s*st\b/g, "slst").replace(/\brev\s*(sc|dc)\b/g, "rev$1")
+    .replace(/\b(sc|dc)\s+inc\b/g, "$1inc").replace(/\bdism\s+pa\b/g, "dismpa").replace(/\binv\s*dec\b/g, "invdec")
+    .replace(/(\d)([a-zñ])/g, "$1 $2").replace(/([a-zñ])(\d)/g, "$1 $2") + " ";
+}
+function detectarRegion(tokens) {
+  const t = new Set(tokens);
+  if (["sc", "hdc", "scdostog", "scinc"].some(x => t.has(x))) return {r: "us", nota: "Detecté inglés de EE. UU. porque aparece sc o hdc."};
+  if (["htr", "dtr"].some(x => t.has(x))) return {r: "uk", nota: "Detecté inglés del Reino Unido porque aparece htr o dtr y no sc."};
+  if ([...AMBIG].some(x => t.has(x))) return {r: "us", nota: "No pude saber si es US o UK; asumí US. Revisa el patrón: si nunca usa sc, probablemente es UK."};
+  return {r: "us", nota: ""};
+}
+function resolver(w, region) {
+  if (AMBIG.has(w)) { const m = region === "uk" ? ALIAS_UK : ALIAS_US; return m[w]; }
+  return ALIAS[w];
+}
+function tokenizar(texto) { return normalizar(texto).match(/\[|\]|\(|\)|,|;|\.|\d+|[a-zñáéíóú]+/g) || []; }
+function parsear(tokens, region) {
+  let i = 0;
+  function item(ws) {
+    let n = null, id, mismo = false; const mods = [], desc = [];
+    for (const w of ws) {
+      if (/^\d+$/.test(w)) { if (n == null) n = +w; continue; }
+      const r = resolver(w, region);
+      if (r && SIMB_ID[r].mod) { mods.push(r); continue; }
+      if (r) { if (id === undefined) id = r; continue; }
+      if (r === null) { desc.push(w + " (no existe en " + (region === "uk" ? "UK" : "US") + ")"); continue; }
+      if (w === "mismo" || w === "misma" || w === "same") mismo = true;
+      if (!RELLENO.has(w)) desc.push(w);
+    }
+    if (id === undefined && !desc.length && !mods.length) return null;
+    return {n: n == null ? 1 : n, id, mods, mismo, desc};
+  }
+  function seq(cierre) {
+    const items = []; let cur = [];
+    const vaciar = () => { if (cur.length) { const it = item(cur); if (it) items.push(it); cur = []; } };
+    while (i < tokens.length) {
+      const t = tokens[i];
+      if (t === "]" || t === ")") { i++; break; }
+      if (t === "[" || t === "(") {
+        vaciar(); i++;
+        const dentro = seq(t === "[" ? "]" : ")"); let rep = 1;
+        if (tokens[i] === "x" && /^\d+$/.test(tokens[i + 1] || "")) { rep = +tokens[i + 1]; i += 2; }
+        else if (/^\d+$/.test(tokens[i] || "") && /^(veces|times)$/.test(tokens[i + 1] || "")) { rep = +tokens[i]; i += 2; }
+        items.push({grupo: dentro, rep}); continue;
+      }
+      if (t === "," || t === ";" || t === ".") { vaciar(); i++; continue; }
+      if (t === "x" && /^\d+$/.test(tokens[i + 1] || "")) {
+        vaciar(); const u = items[items.length - 1];
+        if (u) { if (u.grupo) u.rep *= +tokens[i + 1]; else u.n *= +tokens[i + 1]; }
+        i += 2; continue;
+      }
+      cur.push(t); i++;
+    }
+    vaciar(); return items;
+  }
+  return seq(null);
+}
+function evaluar(items, mult = 1, tot = {}) {
+  let prod = 0, usa = 0, cad = 0; const partes = [], desc = [];
+  for (const it of items) {
+    if (it.grupo) {
+      const r = evaluar(it.grupo, mult * it.rep, tot);
+      prod += r.prod * it.rep; usa += r.usa * it.rep; cad += r.cad * it.rep; desc.push(...r.desc);
+      partes.push(`[${r.texto}] ×${it.rep}`); continue;
+    }
+    if (!it.id) { if (it.desc.length) { desc.push(...it.desc); partes.push(`¿${it.desc.join(" ")}?`); } else partes.push(it.mods.map(m => SIMB_ID[m].es.toLowerCase()).join(" ")); continue; }
+    const s = SIMB_ID[it.id], n = it.n;
+    prod += s.prod * n; usa += it.mismo ? s.usa : s.usa * n; cad += (s.cad || 0) * n;
+    tot[it.id] = (tot[it.id] || 0) + n * mult;
+    desc.push(...it.desc);
+    partes.push(`${n} ${s.ab}${it.mods.map(m => " " + SIMB_ID[m].es.toLowerCase()).join("")}${it.mismo ? " en el mismo punto" : ""}`);
+  }
+  return {prod, usa, cad, desc, texto: partes.join(", "), tot};
+}
+function leerVuelta(texto, regionSel) {
+  const tokens = tokenizar(texto);
+  let region = regionSel, nota = "";
+  if (regionSel === "auto" || regionSel === "es") {
+    const d = detectarRegion(tokens);
+    if (regionSel === "auto" || tokens.some(t => AMBIG.has(t))) { region = d.r; nota = d.nota; }
+  }
+  return {...evaluar(parsear(tokens, region)), region, nota};
+}
+function pintarPaleta() {
+  const reg = $("lec_region").value;
+  $("paleta").innerHTML = SIMB.map(s => {
+    const ab = reg === "us" || reg === "auto" ? s.us : reg === "uk" ? s.uk : s.ab;
+    return `<button type="button" data-ins="${esc(ab)}" data-mod="${s.mod ? 1 : ""}" title="${esc(s.es)}">${svg(s.svg)}<span>${esc(ab)}</span></button>`;
+  }).join("");
+}
+$("lec_region").addEventListener("change", pintarPaleta);
+$("paleta").addEventListener("click", e => {
+  const b = e.target.closest("[data-ins]"); if (!b) return;
+  const ta = $("lec_texto"), v = ta.value.replace(/\s+$/, "");
+  ta.value = b.dataset.mod ? v + " " + b.dataset.ins + ", " : (v && !/[,(\[]$/.test(v) ? v + ", " : v + (v ? " " : "")) + b.dataset.ins;
+  ta.focus();
+});
+$("lec_borrar").addEventListener("click", () => { $("lec_texto").value = ""; $("lec_res").innerHTML = ""; $("lec_texto").focus(); });
+$("lec_traducir").addEventListener("click", () => {
+  const t = $("lec_texto").value.trim();
+  if (!t) { $("lec_res").innerHTML = "<p>Escribe o toca los símbolos de una vuelta.</p>"; return; }
+  const r = leerVuelta(t, $("lec_region").value);
+  let html = `<p><strong>En español:</strong> ${esc(r.texto)}</p><p class="grande">${r.prod} puntos</p>
+    <p>La vuelta produce <strong>${r.prod} puntos</strong>${r.cad ? ` y <strong>${r.cad} cadenetas</strong>` : ""}. Usa unos ${r.usa} puntos de la vuelta anterior.</p>`;
+  if (r.cad) html += `<p class="ayuda">Si las cadenetas del inicio cuentan como un punto (lo dice el patrón), suma 1 al recuento.</p>`;
+  if (r.nota) html += `<div class="aviso">${esc(r.nota)}</div>`;
+  if (r.desc.length) html += `<div class="aviso">No reconocí: ${esc([...new Set(r.desc)].join(", "))}. Revisa la escritura o consulta el diccionario.</div>`;
+  const filas = Object.entries(r.tot).map(([id, n]) => { const s = SIMB_ID[id]; return `<tr><td style="width:56px">${svg(s.svg).replace("<svg", '<svg width="36" height="36" style="color:#82361C"')}</td><td>${n}</td><td>${esc(s.es)}</td><td>${esc(s.ab)} · US ${esc(s.us)} · UK ${esc(s.uk)}</td></tr>`; }).join("");
+  if (filas) html += `<table><thead><tr><th>Símbolo</th><th>Cantidad</th><th>Punto</th><th>Abreviaturas</th></tr></thead><tbody>${filas}</tbody></table>`;
+  $("lec_res").innerHTML = html;
+});
+function pintarDiccionario() {
+  $("diccionario").innerHTML = SIMB.map(s => `<div class="simbolo">${svg(s.svg)}<div><b>${esc(s.es)}</b><small>${esc(s.ab)} · US ${esc(s.us)} · UK ${esc(s.uk)}</small></div></div>`).join("");
+  $("consultaDiagramas").innerHTML = cajaConsulta(["leer"]);
+}
+
+/* ---------- mis patrones ---------- */
+function pintarMis() {
+  const a = misPatrones();
+  $("misTarjetas").innerHTML = a.length ? a.map(p => ficha(p, `
+      <button class="btn chico" data-abrir="${p.id}">Abrir</button>
+      <button class="btn chico sec" data-editar="${p.id}">Editar</button>
+      <button class="btn chico sec" data-duplicar="${p.id}">Duplicar</button>
+      <button class="btn chico peligro" data-borrar="${p.id}">Borrar</button>`)).join("")
+    : `<div class="tarjeta"><p>Aún no tienes patrones. Una buena primera pieza es tu muestra de 10 × 10 cm.</p>
+       <button class="btn sec" id="desdeMuestra">Crear un patrón con mi muestra</button></div>`;
+}
+$("misTarjetas").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const a = misPatrones();
+  if (b.id === "desdeMuestra") return patronDesdeMuestra();
+  if (b.dataset.editar) editar(b.dataset.editar);
+  if (b.dataset.duplicar) {
+    const p = a.find(x => x.id === b.dataset.duplicar), c = JSON.parse(JSON.stringify(p));
+    Object.assign(c, {id: nuevoId(), nombre: p.nombre + " (copia)", creado: new Date().toISOString(), modificado: new Date().toISOString()});
+    a.push(c); guardarMis(a); pintarMis();
+  }
+  if (b.dataset.borrar) {
+    const p = a.find(x => x.id === b.dataset.borrar);
+    if (confirm(`¿Borrar «${p.nombre}»? No se puede deshacer, salvo que tengas una copia descargada.`)) {
+      guardarMis(a.filter(x => x.id !== p.id)); try { localStorage.removeItem("ovillo.progreso." + p.id); } catch (err) {}
+      pintarMis();
+    }
+  }
+});
+function patronDesdeMuestra() {
+  const m = leerMuestra(), pts = Math.round(num(m.pts)), vt = Math.round(num(m.vtas));
+  if (!(pts > 0 && vt > 0)) { alert("Primero anota tu muestra en Calculadoras → Mi muestra."); ir("calculadoras"); return; }
+  const giro = CAD_VUELTA[m.punto], ab = SIMB_ID[m.punto].ab;
+  editar(null, {
+    nombre: "Mi muestra 10 × 10 cm", tipo: "Mantas y accesorios", nivel: "Principiante", tecnica: "Crochet en filas", forma: "filas",
+    medidas: "10 × 10 cm", gancho: m.gancho ? m.gancho + " mm" : "", hilo: `Grosor ${m.grosor}`,
+    muestra: {pts: m.pts, vtas: m.vtas, punto: m.punto},
+    inicio: `${pts + giro} cad.`,
+    vueltas: [
+      {titulo: "Fila 1", texto: `1 ${ab} en la ${giro + 1}ª cad desde el gancho (las cad saltadas no cuentan) y 1 ${ab} en cada cad.`, recuento: pts},
+      {titulo: `Filas 2 a ${vt}`, texto: `${giro} cad de giro (no cuentan), gira, 1 ${ab} en cada punto.`, recuento: pts}
+    ],
+    acabados: "Corta, esconde las hebras y mide. Guarda la muestra con una etiqueta: lana, gancho y fecha.",
+    variacion: "Haz otra muestra con un gancho 0,5 mm más grueso y compara el tacto."
+  });
+}
+
+/* ---------- editor ---------- */
+let ed = null;
+const FORMAS = {filas: "En filas (ida y vuelta)", circulo: "Círculo plano en redondo", amigurumi: "Amigurumi en espiral", libre: "Libre"};
+const NIVELES = ["Principiante", "Principiante +", "Intermedio", "Avanzado"];
+function editar(id, base) {
+  const p = id ? misPatrones().find(x => x.id === id) : null;
+  ed = JSON.parse(JSON.stringify(p || Object.assign({
+    id: null, nombre: "", tipo: "Mantas y accesorios", nivel: "Principiante", tecnica: "", forma: "filas", medidas: "", hilo: "", gancho: "", extras: "",
+    muestra: {pts: "", vtas: "", punto: "pb", texto: ""}, inicio: "", vueltas: [{titulo: "Vuelta 1", texto: "", recuento: ""}],
+    acabados: "", variacion: "", notas: ""
+  }, base || {})));
+  ed.muestra = ed.muestra || {};
+  $("misLista").hidden = true; $("editor").hidden = false;
+  pintarEditor(); window.scrollTo(0, 0);
+}
+const campo = (k, t, ayuda = "", tipo = "input") => `<label for="e_${k}">${t}${ayuda ? ` <span class="ayuda">${ayuda}</span>` : ""}</label>` +
+  (tipo === "area" ? `<textarea id="e_${k}" data-c="${k}">${esc(ed[k])}</textarea>` : `<input id="e_${k}" data-c="${k}" class="ancho" value="${esc(ed[k])}">`);
+const selector = (k, t, ops) => `<label for="e_${k}">${t}</label><select id="e_${k}" data-c="${k}">${ops.map(([v, n]) => `<option value="${esc(v)}"${ed[k] === v ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>`;
+function pintarEditor() {
+  const m = ed.muestra;
+  $("editor").innerHTML = `
+    <h2 style="font-size:1.7rem">${ed.id ? "Editar patrón" : "Nuevo patrón"}</h2>
+    <div class="tarjeta rosa"><h2>1 · Resumen</h2>
+      ${campo("nombre", "Nombre")}
+      <div class="fila"><div>${selector("tipo", "Tipo de tejido", [...TIPOS, "Otro"].map(t => [t, t]))}</div>
+      <div>${selector("nivel", "Nivel", NIVELES.map(t => [t, t]))}</div></div>
+      <div class="fila"><div>${selector("forma", "Forma", Object.entries(FORMAS))}<span class="ayuda">En «círculo plano» la app avisa si el tejido puede curvarse o hacer olas.</span></div>
+      <div>${campo("tecnica", "Técnica", "ej. crochet en filas, freeform")}</div></div>
+      ${campo("medidas", "Dimensiones finales")}
+    </div>
+    <div class="tarjeta rosa"><h2>2 · Materiales</h2>
+      ${campo("hilo", "Hilo", "grosor, fibra, cantidad")}
+      <div class="fila"><div>${campo("gancho", "Gancho")}</div><div>${campo("extras", "Extras")}</div></div>
+    </div>
+    <div class="tarjeta rosa"><h2>3 · Muestra de tensión</h2>
+      <div class="fila">
+        <div><label for="em_pts">Puntos en 10 cm</label><input id="em_pts" data-m="pts" inputmode="decimal" value="${esc(m.pts)}"></div>
+        <div><label for="em_vtas">Vueltas en 10 cm</label><input id="em_vtas" data-m="vtas" inputmode="decimal" value="${esc(m.vtas)}"></div>
+        <div><label for="em_punto">Punto</label><select id="em_punto" data-m="punto">${Object.entries(NOMBRE_PUNTO).map(([k, n]) => `<option value="${k}"${m.punto === k ? " selected" : ""}>${n}</option>`).join("")}</select></div>
+      </div>
+      <label for="em_texto">Nota sobre la muestra <span class="ayuda">opcional</span></label><input id="em_texto" data-m="texto" class="ancho" value="${esc(m.texto)}">
+      <button class="btn chico sec" id="usarMuestra">Usar mi muestra</button>
+    </div>
+    <div class="tarjeta rosa"><h2>4 · Paso a paso</h2>
+      ${campo("inicio", "Inicio", "anillo mágico, cadeneta de base…")}
+      <p class="ayuda">En «Instrucción» puedes escribir con abreviaturas (ej. <code>(2 pb, aum) x6</code>) y tocar «Contar» para calcular el recuento.</p>
+      <div id="e_vueltas"></div>
+      <button class="btn sec" id="e_agregar">+ Agregar vuelta</button>
+    </div>
+    <div class="tarjeta rosa"><h2>5 · Acabados y notas</h2>
+      ${campo("acabados", "Acabados y montaje", "", "area")}
+      ${campo("variacion", "Variación para explorar", "color, textura, soporte o escala", "area")}
+      ${campo("notas", "Notas y decisiones propias", "qué sentiste tuyo en esta pieza", "area")}
+    </div>
+    <button class="btn" id="e_guardar">Guardar patrón</button>
+    <button class="btn sec" id="e_cancelar">Cancelar</button>
+    <div class="resultado" id="e_msg" role="status"></div>`;
+  pintarVueltasEditor();
+}
+function pintarVueltasEditor() {
+  $("e_vueltas").innerHTML = ed.vueltas.map((v, i) => `<div class="filaeditor">
+    <div class="fila">
+      <div style="flex:2 1 12rem"><label for="ev_t_${i}">Título</label><input id="ev_t_${i}" data-i="${i}" data-k="titulo" value="${esc(v.titulo)}"></div>
+      <div style="flex:1 1 8rem"><label for="ev_r_${i}">Recuento</label><input id="ev_r_${i}" data-i="${i}" data-k="recuento" inputmode="numeric" value="${esc(v.recuento == null ? "" : v.recuento)}"></div>
+    </div>
+    <label for="ev_x_${i}">Instrucción</label><textarea id="ev_x_${i}" data-i="${i}" data-k="texto">${esc(v.texto)}</textarea>
+    <label for="ev_c_${i}">Punto de control <span class="ayuda">opcional: qué revisar al terminar</span></label><input id="ev_c_${i}" data-i="${i}" data-k="control" class="ancho" value="${esc(v.control || "")}">
+    <div class="info" id="ev_info_${i}">${infoVuelta(i)}</div>
+    <button class="btn chico sec" data-accion="contar" data-i="${i}">Contar</button>
+    <button class="btn chico sec" data-accion="subir" data-i="${i}" ${i === 0 ? "disabled" : ""}>↑ Subir</button>
+    <button class="btn chico sec" data-accion="bajar" data-i="${i}" ${i === ed.vueltas.length - 1 ? "disabled" : ""}>↓ Bajar</button>
+    <button class="btn chico peligro" data-accion="quitar" data-i="${i}">Quitar</button>
+  </div>`).join("");
+}
+function infoVuelta(i) {
+  const r = num(ed.vueltas[i].recuento);
+  if (!Number.isFinite(r)) return "";
+  let prev = null;
+  for (let j = i - 1; j >= 0; j--) { const x = num(ed.vueltas[j].recuento); if (Number.isFinite(x)) { prev = x; break; } }
+  if (prev == null) return `Recuento: ${r} puntos.`;
+  const d = r - prev;
+  let pcm = num(ed.muestra.pts) / 10;
+  if (!(pcm > 0)) pcm = num(leerMuestra().pts) / 10;
+  let s = d === 0 ? "Mismo recuento que la anterior." : `${d > 0 ? "+" : "−"}${Math.abs(d)} puntos respecto de la anterior`;
+  if (d !== 0 && pcm > 0) s += ` (${d > 0 ? "+" : "−"}${fmt(Math.abs(d) / pcm)} cm ${ed.forma === "filas" ? "de ancho" : "de contorno"})`;
+  if (d !== 0) s += ".";
+  if (ed.forma === "circulo") {
+    const esp = {pb: 6, mpa: 8, pa: 12}[ed.muestra.punto || "pb"];
+    if (d === 0) s += `<span class="aviso" style="display:block">Sin aumentos el borde sube. Sirve para un cuenco o un gorro; en una pieza plana se curva.</span>`;
+    else if (d > 0 && d < esp * 0.75) s += `<span class="aviso" style="display:block">Pocos aumentos: el círculo puede curvarse hacia arriba. En ${NOMBRE_PUNTO[ed.muestra.punto || "pb"]} se suelen sumar unos ${esp} por vuelta.</span>`;
+    else if (d > esp * 1.25) s += `<span class="aviso" style="display:block">Muchos aumentos: el círculo puede hacer olas. En ${NOMBRE_PUNTO[ed.muestra.punto || "pb"]} se suelen sumar unos ${esp} por vuelta.</span>`;
+  }
+  return s;
+}
+const refrescarInfos = () => ed.vueltas.forEach((v, i) => { const el = $("ev_info_" + i); if (el) el.innerHTML = infoVuelta(i); });
+$("editor").addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.c) ed[t.dataset.c] = t.value;
+  else if (t.dataset.m) ed.muestra[t.dataset.m] = t.value;
+  else if (t.dataset.k) ed.vueltas[+t.dataset.i][t.dataset.k] = t.value;
+  if (t.dataset.k === "recuento" || t.dataset.m || t.dataset.c === "forma") refrescarInfos();
+});
+$("editor").addEventListener("change", e => { const t = e.target; if (t.tagName === "SELECT") { if (t.dataset.c) ed[t.dataset.c] = t.value; if (t.dataset.m) ed.muestra[t.dataset.m] = t.value; refrescarInfos(); } });
+$("editor").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const i = +b.dataset.i;
+  if (b.dataset.accion === "contar") {
+    const r = leerVuelta(ed.vueltas[i].texto || "", "auto");
+    if (r.prod > 0) { ed.vueltas[i].recuento = r.prod; $("ev_r_" + i).value = r.prod; refrescarInfos(); }
+    const el = $("ev_info_" + i);
+    el.innerHTML = (r.prod > 0 ? `Contado: ${r.prod} puntos${r.cad ? ` y ${r.cad} cad` : ""}. ` : "No encontré puntos que contar. ") +
+      (r.desc.length ? `No reconocí: ${esc([...new Set(r.desc)].join(", "))}. ` : "") + infoVuelta(i);
+  }
+  if (b.dataset.accion === "subir" && i > 0) { [ed.vueltas[i - 1], ed.vueltas[i]] = [ed.vueltas[i], ed.vueltas[i - 1]]; pintarVueltasEditor(); }
+  if (b.dataset.accion === "bajar" && i < ed.vueltas.length - 1) { [ed.vueltas[i + 1], ed.vueltas[i]] = [ed.vueltas[i], ed.vueltas[i + 1]]; pintarVueltasEditor(); }
+  if (b.dataset.accion === "quitar" && confirm("¿Quitar esta vuelta?")) { ed.vueltas.splice(i, 1); pintarVueltasEditor(); }
+  if (b.id === "e_agregar") {
+    const ult = ed.vueltas[ed.vueltas.length - 1];
+    ed.vueltas.push({titulo: `Vuelta ${ed.vueltas.length + 1}`, texto: "", recuento: ult ? ult.recuento : ""});
+    pintarVueltasEditor(); $("ev_x_" + (ed.vueltas.length - 1)).focus();
+  }
+  if (b.id === "usarMuestra") {
+    const m = leerMuestra();
+    if (!(num(m.pts) > 0)) { $("e_msg").textContent = "Aún no tienes muestra guardada en Calculadoras."; return; }
+    Object.assign(ed.muestra, {pts: m.pts, vtas: m.vtas, punto: m.punto});
+    if (!ed.gancho && m.gancho) ed.gancho = m.gancho + " mm";
+    pintarEditor();
+  }
+  if (b.id === "e_cancelar") { if (confirm("¿Salir sin guardar los cambios?")) ir("mis"); }
+  if (b.id === "e_guardar") {
+    if (!String(ed.nombre).trim()) { $("e_msg").textContent = "Ponle un nombre al patrón."; $("e_nombre").focus(); return; }
+    ed.vueltas = ed.vueltas.filter(v => String(v.texto).trim() || String(v.titulo).trim());
+    ed.vueltas.forEach(v => { const r = num(v.recuento); v.recuento = Number.isFinite(r) ? r : null; });
+    const a = misPatrones(), ahora = new Date().toISOString();
+    if (!ed.id) { ed.id = nuevoId(); ed.creado = ahora; }
+    ed.modificado = ahora; ed.lib = false;
+    const k = a.findIndex(x => x.id === ed.id);
+    k >= 0 ? a[k] = ed : a.push(ed);
+    if (!guardarMis(a)) { $("e_msg").textContent = "No se pudo guardar: el navegador bloquea el almacenamiento."; return; }
+    const id = ed.id; ed = null; abrir(id);
+  }
+});
+
+/* ---------- copia de seguridad ---------- */
+$("exportar").addEventListener("click", () => {
+  const pats = misPatrones();
+  const datos = {app: "Ovillo", version: 2, exportado: new Date().toISOString(), muestra: LS.get(ALM, null), patrones: pats,
+    progreso: Object.fromEntries([...pats, ...BIBLIOTECA].map(p => [p.id, progreso(p.id)]).filter(([k, v]) => v.length)),
+    lanas: lanas(), bitacora: bitacora(), rutaFreeform: LS.get("ovillo.ffruta", [])};
+  const blob = new Blob([JSON.stringify(datos, null, 2)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `ovillo-copia-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  $("copiaMsg").textContent = `Descargué ${pats.length} patrón(es), tus lanas y tu bitácora. Guarda el archivo en un lugar seguro.`;
+});
+$("importar").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  const lector = new FileReader();
+  lector.onload = () => {
+    let d;
+    try { d = JSON.parse(lector.result); } catch (err) { $("copiaMsg").textContent = "El archivo no es una copia de Ovillo."; return; }
+    if (!d || d.app !== "Ovillo" || !Array.isArray(d.patrones)) { $("copiaMsg").textContent = "El archivo no es una copia de Ovillo."; return; }
+    const a = misPatrones(); let nuevos = 0, act = 0, igual = 0;
+    d.patrones.forEach(p => {
+      if (!p || !p.id || !Array.isArray(p.vueltas)) return;
+      const k = a.findIndex(x => x.id === p.id);
+      if (k < 0) { a.push(p); nuevos++; }
+      else if ((p.modificado || "") > (a[k].modificado || "")) { a[k] = p; act++; }
+      else { igual++; return; }
+      if (d.progreso && Array.isArray(d.progreso[p.id])) guardarProgreso(p.id, d.progreso[p.id]);
+    });
+    guardarMis(a);
+    const unir = (clave, lista) => { if (!Array.isArray(lista)) return 0; const b = LS.get(clave, []); let n = 0; lista.forEach(x => { if (x && x.id && !b.some(y => y.id === x.id)) { b.push(x); n++; } }); LS.set(clave, b); return n; };
+    const nl = unir(K_LANAS, d.lanas), nb = unir(K_BIT, d.bitacora);
+    if (d.progreso) BIBLIOTECA.forEach(p => { if (Array.isArray(d.progreso[p.id]) && !progreso(p.id).length) guardarProgreso(p.id, d.progreso[p.id]); });
+    if (Array.isArray(d.rutaFreeform) && !LS.get("ovillo.ffruta", []).length) LS.set("ovillo.ffruta", d.rutaFreeform);
+    if (d.muestra && !LS.get(ALM, null)) { LS.set(ALM, d.muestra); cargarMuestra(); }
+    $("copiaMsg").textContent = `Listo: ${nuevos} patrón(es) nuevo(s), ${act} actualizado(s), ${igual} sin cambios; ${nl} lana(s) y ${nb} anotación(es) de bitácora agregadas.`;
+    pintarMis(); e.target.value = "";
+  };
+  lector.readAsText(f);
+});
+
+const SEMILLA_TALLER = [{"id": "taller-ojo", "nombre": "Ojo tapestry 100 × 125 (4 colores)", "tipo": "Pictórico", "nivel": "Intermedio", "tecnica": "Punto bajo con cambio de color (tapestry)", "forma": "filas", "medidas": "Unos 45 × 52 cm", "hilo": "Fino (sport / 4 hebras), algodón peinado o mercerizado. Unos 160 g (±30 %). Colores: A negro · 5251 celdas 42.0 % ~65 g (2 ovillo(s) de 50 g); B gris claro · 3137 celdas 25.1 % ~40 g (1 ovillo(s) de 50 g); C blanco · 2081 celdas 16.6 % ~30 g (1 ovillo(s) de 50 g); D gris oscuro · 2031 celdas 16.2 % ~25 g (1 ovillo(s) de 50 g)", "gancho": "3–3,5 mm", "extras": "Gráfico, leyenda y hojas de seguimiento en archivos del proyecto: crochet/patrones/ojo-tapestry (versión FINAL 3x).", "muestra": {"pts": 22, "vtas": 24, "punto": "pb", "texto": ""}, "inicio": "Cadena base: 101 cadenas con el color C; punto bajo (pb) desde la 2.ª cadena del ganchillo. Cada fila: 1 cadena de vuelta (no cuenta como punto). Cada celda = 1 pb. Cambio de color: en la última lazada del punto anterior, toma el color nuevo. Tapestry: los colores que no se usan van por dentro de los pb (cúbrelos con cada punto). Si un color no reaparece en más de ~10 puntos, córtalo o usa un ovillo aparte (intarsia). Fila 1 = abajo. Impares ←; pares →.", "vueltas": [{"titulo": "Fila 1 ←", "texto": "17C, 5B, 1C, 2B, 12C, 4B, 14A, 15B, 5D, 7B, 2C, 3D, 2A, 10D, 1B", "recuento": 100}, {"titulo": "Fila 2 →", "texto": "17B, 2C, 6B, 2D, 18B, 4D, 8A, 2D, 2C, 1B, 38C", "recuento": 100}, {"titulo": "Fila 3 ←", "texto": "41C, 11B, 3C, 1B, 10C, 3B, 17C, 1B, 5C, 2B, 1C, 5B", "recuento": 100}, {"titulo": "Fila 4 →", "texto": "1D, 4B, 1C, 1B, 41C, 1B, 1C, 1B, 1C, 1B, 47C", "recuento": 100}, {"titulo": "Fila 5 ←", "texto": "22C, 2B, 64C, 11B, 1D", "recuento": 100}, {"titulo": "Fila 6 →", "texto": "1D, 10B, 89C", "recuento": 100}, {"titulo": "Fila 7 ←", "texto": "2C, 6B, 81C, 10B, 1D", "recuento": 100}, {"titulo": "Fila 8 →", "texto": "11B, 71C, 1B, 2C, 2B, 1C, 2B, 2C, 3B, 3C, 1B, 1C", "recuento": 100}, {"titulo": "Fila 9 ←", "texto": "2B, 3C, 2B, 4C, 1B, 2C, 6B, 1C, 1B, 2C, 7B, 50C, 19B", "recuento": 100}, {"titulo": "Fila 10 →", "texto": "17B, 50C, 4B, 3C, 12B, 1C, 3B, 1C, 4B, 3C, 2B", "recuento": 100, "control": "Cuenta 100 pb y revisa el dibujo contra el gráfico."}, {"titulo": "Fila 11 ←", "texto": "30B, 1C, 1B, 50C, 18B", "recuento": 100}, {"titulo": "Fila 12 →", "texto": "6B, 5D, 9B, 21C, 3B, 1C, 2B, 14C, 1B, 1C, 1B, 3C, 1B, 2C, 11B, 2D, 2B, 2D, 13B", "recuento": 100}, {"titulo": "Fila 13 ←", "texto": "14B, 1D, 3B, 1D, 5B, 2D, 30B, 2C, 1B, 16C, 15B, 4D, 6B", "recuento": 100}, {"titulo": "Fila 14 →", "texto": "8B, 2D, 1B, 3D, 11B, 14C, 2B, 5C, 28B, 1D, 1B, 6D, 18B", "recuento": 100}, {"titulo": "Fila 15 ←", "texto": "1D, 20B, 1D, 3B, 2D, 27B, 1C, 1B, 1C, 3B, 14C, 15B, 3D, 8B", "recuento": 100}, {"titulo": "Fila 16 →", "texto": "1D, 1B, 9D, 1B, 3D, 1B, 2D, 3B, 2D, 3B, 1C, 3B, 11C, 33B, 2D, 19B, 5D", "recuento": 100}, {"titulo": "Fila 17 ←", "texto": "5D, 1B, 1D, 1B, 3D, 5B, 1D, 43B, 3C, 1B, 2C, 1B, 2C, 10B, 3D, 1B, 14D, 2B, 1D", "recuento": 100}, {"titulo": "Fila 18 →", "texto": "1D, 4B, 10D, 4B, 4D, 59B, 2D, 4B, 12D", "recuento": 100}, {"titulo": "Fila 19 ←", "texto": "2D, 8A, 10D, 54B, 1D, 1B, 2D, 8B, 14D", "recuento": 100}, {"titulo": "Fila 20 →", "texto": "12D, 12B, 5D, 36B, 1D, 7B, 2D, 1B, 12D, 9A, 3B", "recuento": 100, "control": "Cuenta 100 pb y revisa el dibujo contra el gráfico."}, {"titulo": "Fila 21 ←", "texto": "3B, 4D, 9A, 12D, 2B, 2D, 2B, 1D, 33B, 4D, 1B, 1D, 15B, 11D", "recuento": 100}, {"titulo": "Fila 22 →", "texto": "9D, 25B, 2D, 1B, 1D, 1B, 1D, 25B, 5D, 2B, 14D, 6A, 5D, 3B", "recuento": 100}, {"titulo": "Fila 23 ←", "texto": "11D, 5A, 1D, 1A, 1D, 3A, 1D, 1A, 1D, 1A, 19D, 5B, 3D, 1B, 3D, 2B, 8D, 25B, 8D", "recuento": 100}, {"titulo": "Fila 24 →", "texto": "6D, 10B, 1C, 28B, 7D, 9B, 2D, 1B, 8D, 19A, 8D, 1B", "recuento": 100}, {"titulo": "Fila 25 ←", "texto": "2B, 1D, 2B, 4D, 19A, 1D, 1A, 3D, 50B, 2C, 5B, 2C, 3B, 5D", "recuento": 100}, {"titulo": "Fila 26 →", "texto": "5D, 13B, 1C, 15B, 1D, 16B, 2C, 2B, 6C, 1B, 4C, 1B, 3D, 23A, 7D", "recuento": 100}, {"titulo": "Fila 27 ←", "texto": "2D, 2B, 4D, 22A, 2D, 2B, 3C, 2B, 4C, 4B, 3C, 6B, 2D, 7B, 3D, 13B, 2C, 5B, 5C, 6B, 1D", "recuento": 100}, {"titulo": "Fila 28 →", "texto": "1D, 7B, 5C, 1B, 1C, 30B, 1C, 3B, 4C, 3B, 6C, 1B, 3C, 2B, 3D, 22A, 3D, 4B", "recuento": 100}, {"titulo": "Fila 29 ←", "texto": "7D, 22A, 2D, 3B, 2C, 2B, 4C, 4B, 9C, 30B, 6C, 9B", "recuento": 100}, {"titulo": "Fila 30 →", "texto": "9B, 4C, 34B, 8C, 2B, 5C, 2B, 1C, 2B, 4D, 6A, 1D, 16A, 6D", "recuento": 100, "control": "Cuenta 100 pb y revisa el dibujo contra el gráfico."}, {"titulo": "Fila 31 ←", "texto": "1D, 1B, 4D, 15A, 2D, 6A, 2D, 3B, 9C, 1B, 8C, 34B, 8C, 6B", "recuento": 100}, {"titulo": "Fila 32 →", "texto": "3B, 8C, 1B, 1C, 24B, 1D, 1B, 6D, 4B, 7C, 1B, 4C, 3B, 2C, 3B, 1D, 7A, 2D, 16A, 3D, 1B, 1D", "recuento": 100}, {"titulo": "Fila 33 ←", "texto": "5D, 17A, 1D, 5A, 3D, 4B, 1C, 4B, 3C, 1B, 6C, 5D, 1A, 8D, 17B, 1C, 5B, 1C, 12B", "recuento": 100}, {"titulo": "Fila 34 →", "texto": "3B, 7C, 1B, 2C, 4B, 3C, 17B, 7D, 1A, 2D, 3A, 6C, 1B, 1C, 5B, 2C, 3B, 2D, 25A, 5D", "recuento": 100}, {"titulo": "Fila 35 ←", "texto": "4D, 26A, 1D, 5B, 1C, 4B, 2C, 2B, 4C, 7A, 7D, 11B, 2C, 5B, 1C, 7B, 9C, 2B", "recuento": 100}, {"titulo": "Fila 36 →", "texto": "3B, 8C, 11B, 5C, 12B, 6D, 6A, 2D, 2C, 1B, 2C, 11B, 2D, 26A, 3D", "recuento": 100}, {"titulo": "Fila 37 ←", "texto": "3D, 27A, 3D, 6B, 1D, 1B, 2C, 2B, 1C, 3D, 10A, 2D, 6B, 2D, 5B, 5C, 21B", "recuento": 100}, {"titulo": "Fila 38 →", "texto": "1B, 1C, 2B, 1C, 2B, 4C, 6B, 8C, 14B, 2D, 11A, 2D, 3B, 2C, 1B, 1D, 8B, 4D, 26A, 1D", "recuento": 100}, {"titulo": "Fila 39 ←", "texto": "27A, 5D, 7B, 2D, 1B, 1C, 1B, 1D, 1B, 1D, 13A, 3D, 13B, 6C, 1B, 1C, 5B, 1C, 1B, 8C, 1B", "recuento": 100}, {"titulo": "Fila 40 →", "texto": "5B, 2C, 9B, 1C, 1B, 6C, 12B, 4D, 13A, 1D, 1B, 2D, 2B, 1A, 2D, 6B, 5D, 27A", "recuento": 100, "control": "Cuenta 100 pb y revisa el dibujo contra el gráfico."}, {"titulo": "Fila 41 ←", "texto": "28A, 5D, 6B, 1D, 2A, 2D, 5A, 5D, 7A, 2D, 14B, 6C, 11B, 3C, 3B", "recuento": 100}, {"titulo": "Fila 42 →", "texto": "2B, 5C, 9B, 6C, 7B, 1C, 6B, 3D, 3A, 3D, 1B, 1D, 2B, 3D, 4A, 2D, 2A, 2D, 1B, 1D, 4B, 5D, 27A", "recuento": 100}, {"titulo": "Fila 43 ←", "texto": "27A, 6D, 1B, 1D, 1B, 3D, 4A, 2D, 6A, 3D, 3B, 3D, 2A, 3D, 5B, 1C, 2B, 2C, 3B, 9C, 5B, 7C, 1B", "recuento": 100}, {"titulo": "Fila 44 →", "texto": "15B, 6C, 14B, 9D, 18A, 10D, 28A", "recuento": 100}, {"titulo": "Fila 45 ←", "texto": "6A, 1D, 21A, 3D, 2A, 1D, 16A, 9D, 1B, 5D, 4B, 2C, 5B, 2C, 1B, 8C, 7B, 5C, 1B", "recuento": 100}, {"titulo": "Fila 46 →", "texto": "1B, 4C, 7B, 9C, 1B, 2C, 1B, 1C, 1B, 1C, 1B, 1C, 4B, 3D, 4B, 9D, 20A, 2D, 21A, 1D, 6A", "recuento": 100}, {"titulo": "Fila 47 ←", "texto": "25A, 5D, 20A, 2D, 1A, 6D, 4B, 4D, 4B, 17C, 5B, 4C, 3B", "recuento": 100}, {"titulo": "Fila 48 →", "texto": "14B, 7C, 7B, 1C, 1B, 7D, 1C, 3B, 1D, 58A", "recuento": 100}, {"titulo": "Fila 49 ←", "texto": "27A, 2D, 30A, 3B, 1C, 1B, 4D, 6B, 14C, 12B", "recuento": 100}, {"titulo": "Fila 50 →", "texto": "12B, 14C, 7B, 2D, 2B, 2C, 1B, 31A, 2D, 27A", "recuento": 100, "control": "Cuenta 100 pb y revisa el dibujo contra el gráfico."}, {"titulo": "Fila 51 ←", "texto": "17A, 1D, 9A, 2D, 7A, 1D, 23A, 1B, 2C, 3B, 1D, 1B, 1D, 5B, 14C, 12B", "recuento": 100}, {"titulo": "Fila 52 →", "texto": "12B, 9C, 2B, 1C, 1B, 1C, 5B, 3D, 2B, 3C, 22A, 5D, 5A, 3D, 8A, 1D, 17A", "recuento": 100}, {"titulo": "Fila 53 ←", "texto": "16A, 2D, 7A, 3D, 5A, 6D, 23A, 4B, 4D, 2B, 1C, 1B, 1C, 1B, 1C, 1B, 10C, 1B, 1C, 1B, 1C, 6B, 1C, 1B", "recuento": 100}, {"titulo": "Fila 54 →", "texto": "1B, 1C, 6B, 11C, 3B, 6C, 1B, 5D, 3B, 22A, 9D, 2A, 6D, 6A, 2D, 16A", "recuento": 100}, {"titulo": "Fila 55 ←", "texto": "16A, 2D, 4A, 1D, 2A, 3D, 4A, 8D, 2B, 1D, 20A, 2D, 1B, 4D, 9B, 1C, 2B, 5C, 13B", "recuento": 100}, {"titulo": "Fila 56 →", "texto": "9B, 13C, 8B, 1D, 25A, 2D, 3B, 17D, 3A, 5D, 14A", "recuento": 100}, {"titulo": "Fila 57 ←", "texto": "16A, 3D, 3A, 14D, 6B, 1D, 1B, 2D, 24A, 1D, 6B, 13C, 10B", "recuento": 100}, {"titulo": "Fila 58 →", "texto": "10B, 12C, 7B, 1D, 22A, 4D, 2B, 2D, 4B, 9D, 2B, 3D, 3A, 7D, 12A", "recuento": 100}, {"titulo": "Fila 59 ←", "texto": "15A, 1D, 2A, 1D, 5A, 3D, 3A, 2D, 1B, 3D, 10B, 2D, 21A, 3D, 1B, 1D, 5B, 11C, 10B", "recuento": 100}, {"titulo": "Fila 60 →", "texto": "8B, 1C, 1B, 12C, 4B, 1D, 1B, 3D, 21A, 1D, 15B, 11D, 2A, 5D, 1A, 2D, 11A", "recuento": 100, "control": "Cuenta 100 pb y revisa el dibujo contra el gráfico."}, {"titulo": "Fila 61 ←", "texto": "14A, 5D, 2A, 11D, 6B, 2D, 9B, 22A, 2D, 6B, 11C, 1B, 1C, 7B, 1D", "recuento": 100}, {"titulo": "Fila 62 →", "texto": "1D, 9B, 1C, 4B, 1C, 8B, 4D, 8A, 1D, 13A, 4B, 1C, 8B, 3D, 2B, 10D, 1A, 8D, 13A", "recuento": 100}, {"titulo": "Fila 63 ←", "texto": "15A, 3D, 5A, 10D, 1B, 1D, 10B, 2C, 3B, 3D, 10A, 4D, 11A, 2B, 13C, 7B", "recuento": 100}, {"titulo": "Fila 64 →", "texto": "7B, 10C, 3B, 2D, 9A, 4D, 10A, 4D, 1B, 9C, 9B, 10D, 1A, 1D, 1A, 5D, 14A", "recuento": 100}, {"titulo": "Fila 65 ←", "texto": "14A, 18D, 9B, 9C, 2B, 5D, 8A, 15D, 3B, 10C, 6B, 1D", "recuento": 100}, {"titulo": "Fila 66 →", "texto": "1D, 7B, 2C, 2B, 5C, 1B, 16D, 8A, 4D, 12C, 10B, 9D, 3A, 7D, 13A", "recuento": 100}, {"titulo": "Fila 67 ←", "texto": "15A, 17D, 10B, 12C, 3B, 3D, 7A, 2D, 1B, 9D, 3B, 10C, 1B, 1C, 5B, 1D", "recuento": 100}, {"titulo": "Fila 68 →", "texto": "1D, 5B, 11C, 3B, 3D, 1B, 3D, 2B, 1D, 1B, 2D, 3A, 1D, 2A, 3D, 3B, 11C, 1B, 1C, 12B, 14D, 1A, 1D, 14A", "recuento": 100}, {"titulo": "Fila 69 ←", "texto": "14A, 1D, 2A, 17D, 11B, 11C, 2B, 7D, 3A, 2D, 9B, 1D, 4B, 9C, 3B, 4D", "recuento": 100}, {"titulo": "Fila 70 →", "texto": "3D, 3B, 9C, 2B, 2D, 1B, 5D, 5B, 1D, 2A, 7D, 2B, 13C, 11B, 12D, 2A, 1D, 3A, 1D, 15A", "recuento": 100, "control": "Cuenta 100 pb y revisa el dibujo contra el gráfico."}, {"titulo": "Fila 71 ←", "texto": "14A, 3D, 1A, 16D, 14B, 9C, 5B, 10D, 1B, 1D, 3B, 1D, 1B, 1D, 5B, 7C, 4B, 4D", "recuento": 100}, {"titulo": "Fila 72 →", "texto": "3D, 6B, 4C, 13B, 1D, 1B, 8D, 4C, 1B, 16C, 6B, 11D, 2A, 4D, 3A, 2D, 15A", "recuento": 100}, {"titulo": "Fila 73 ←", "texto": "16A, 20D, 4B, 1D, 2B, 21C, 2B, 4D, 2A, 2D, 13B, 3C, 5B, 5D", "recuento": 100}, {"titulo": "Fila 74 →", "texto": "5D, 5B, 3C, 12B, 7D, 2B, 23C, 2B, 1D, 1B, 1D, 1B, 14D, 4A, 2D, 17A", "recuento": 100}, {"titulo": "Fila 75 ←", "texto": "17A, 2D, 6A, 2D, 1A, 14D, 6B, 22C, 6D, 2B, 1C, 8B, 3C, 4B, 6D", "recuento": 100}, {"titulo": "Fila 76 →", "texto": "3A, 4D, 14B, 1C, 7B, 26C, 5B, 11D, 3A, 3D, 3A, 2D, 1A, 3D, 14A", "recuento": 100}, {"titulo": "Fila 77 ←", "texto": "15A, 2D, 2A, 5D, 6A, 13D, 4B, 4C, 1B, 1C, 1B, 21C, 18B, 2D, 5A", "recuento": 100}, {"titulo": "Fila 78 →", "texto": "5A, 3D, 16B, 22C, 3B, 4C, 2B, 15D, 2A, 2D, 26A", "recuento": 100}, {"titulo": "Fila 79 ←", "texto": "16A, 1D, 8A, 2D, 5A, 1D, 4A, 4D, 2B, 2D, 2B, 4C, 3B, 23C, 1B, 1C, 11B, 1D, 1B, 2D, 6A", "recuento": 100}, {"titulo": "Fila 80 →", "texto": "7A, 4D, 9B, 26C, 5B, 2C, 2B, 2D, 1B, 6D, 4A, 1D, 14A, 3D, 14A", "recuento": 100, "control": "Cuenta 100 pb y revisa el dibujo contra el gráfico."}, {"titulo": "Fila 81 ←", "texto": "19A, 6D, 6A, 1D, 5A, 8D, 3B, 1C, 4B, 18C, 18B, 4D, 7A", "recuento": 100}, {"titulo": "Fila 82 →", "texto": "4A, 1D, 1A, 5D, 10B, 4C, 4B, 16C, 9B, 4D, 3A, 1D, 38A", "recuento": 100}, {"titulo": "Fila 83 ←", "texto": "41A, 6D, 2B, 3C, 2B, 14C, 1B, 1C, 5B, 2C, 1B, 1C, 11B, 6D, 4A", "recuento": 100}, {"titulo": "Fila 84 →", "texto": "8A, 4D, 4B, 4C, 1B, 1C, 5B, 4C, 1B, 14C, 3B, 2C, 1B, 5D, 43A", "recuento": 100}, {"titulo": "Fila 85 ←", "texto": "44A, 4D, 2B, 1C, 3B, 14C, 19B, 5D, 8A", "recuento": 100}, {"titulo": "Fila 86 →", "texto": "8A, 5D, 2B, 3C, 8B, 1C, 3B, 17C, 2B, 1C, 2B, 48A", "recuento": 100}, {"titulo": "Fila 87 ←", "texto": "48A, 1D, 5B, 16C, 3B, 1C, 12B, 6D, 8A", "recuento": 100}, {"titulo": "Fila 88 →", "texto": "10A, 4D, 17B, 17C, 2B, 2D, 48A", "recuento": 100}, {"titulo": "Fila 89 ←", "texto": "49A, 2D, 3B, 13C, 18B, 6D, 9A", "recuento": 100}, {"titulo": "Fila 90 →", "texto": "10A, 5D, 13B, 1C, 1B, 1C, 1B, 13C, 3B, 2D, 50A", "recuento": 100, "control": "Cuenta 100 pb y revisa el dibujo contra el gráfico."}, {"titulo": "Fila 91 ←", "texto": "51A, 2D, 3B, 12C, 1B, 3C, 14B, 4D, 10A", "recuento": 100}, {"titulo": "Fila 92 →", "texto": "10A, 8D, 11B, 13C, 2B, 2D, 1B, 1D, 1A, 2D, 49A", "recuento": 100}, {"titulo": "Fila 93 ←", "texto": "54A, 1D, 3B, 13C, 14B, 4D, 11A", "recuento": 100}, {"titulo": "Fila 94 →", "texto": "10A, 7D, 13B, 11C, 1B, 4D, 54A", "recuento": 100}, {"titulo": "Fila 95 ←", "texto": "54A, 4D, 4B, 8C, 13B, 3D, 14A", "recuento": 100}, {"titulo": "Fila 96 →", "texto": "14A, 3D, 2B, 3D, 3B, 4D, 7B, 1C, 2B, 4D, 57A", "recuento": 100}, {"titulo": "Fila 97 ←", "texto": "61A, 2D, 3B, 5C, 8B, 8D, 13A", "recuento": 100}, {"titulo": "Fila 98 →", "texto": "16A, 1D, 2A, 6D, 6B, 5D, 64A", "recuento": 100}, {"titulo": "Fila 99 ←", "texto": "66A, 3D, 5B, 4D, 22A", "recuento": 100}, {"titulo": "Fila 100 →", "texto": "22A, 3D, 4B, 71A", "recuento": 100, "control": "Cuenta 100 pb y revisa el dibujo contra el gráfico."}, {"titulo": "Fila 101 ←", "texto": "72A, 6D, 2A, 1D, 19A", "recuento": 100}, {"titulo": "Fila 102 →", "texto": "19A, 2D, 1A, 3D, 74A, 1D", "recuento": 100}, {"titulo": "Fila 103 ←", "texto": "3D, 74A, 1D, 22A", "recuento": 100}, {"titulo": "Fila 104 →", "texto": "97A, 3D", "recuento": 100}, {"titulo": "Fila 105 ←", "texto": "3D, 97A", "recuento": 100}, {"titulo": "Fila 106 →", "texto": "97A, 3D", "recuento": 100}, {"titulo": "Fila 107 ←", "texto": "4D, 41A, 1D, 54A", "recuento": 100}, {"titulo": "Fila 108 →", "texto": "54A, 1D, 42A, 3D", "recuento": 100}, {"titulo": "Fila 109 ←", "texto": "3D, 64A, 2D, 5A, 2D, 24A", "recuento": 100}, {"titulo": "Fila 110 →", "texto": "23A, 2D, 4A, 3D, 21A, 1D, 42A, 4D", "recuento": 100, "control": "Cuenta 100 pb y revisa el dibujo contra el gráfico."}, {"titulo": "Fila 111 ←", "texto": "45A, 2D, 23A, 2D, 28A", "recuento": 100}, {"titulo": "Fila 112 →", "texto": "22A, 1D, 2A, 5D, 23A, 3D, 44A", "recuento": 100}, {"titulo": "Fila 113 ←", "texto": "44A, 6D, 21A, 4D, 2A, 3D, 10A, 10D", "recuento": 100}, {"titulo": "Fila 114 →", "texto": "6D, 14A, 3D, 2A, 3D, 22A, 1D, 1B, 4D, 44A", "recuento": 100}, {"titulo": "Fila 115 ←", "texto": "42A, 1D, 2A, 3D, 1B, 1D, 15A, 1D, 1A, 1D, 4A, 4D, 1A, 4D, 13A, 6D", "recuento": 100}, {"titulo": "Fila 116 →", "texto": "2A, 2D, 15A, 9D, 4A, 1D, 1A, 1D, 14A, 1D, 4B, 2D, 1A, 2D, 1A, 1D, 39A", "recuento": 100}, {"titulo": "Fila 117 ←", "texto": "39A, 4D, 1A, 1D, 5B, 1D, 14A, 4D, 3A, 10D, 18A", "recuento": 100}, {"titulo": "Fila 118 →", "texto": "8A, 2D, 8A, 9D, 3A, 6D, 13A, 1D, 5B, 1D, 2A, 1D, 41A", "recuento": 100}, {"titulo": "Fila 119 ←", "texto": "39A, 6D, 5B, 1D, 14A, 6D, 2A, 9D, 9A, 1D, 8A", "recuento": 100}, {"titulo": "Fila 120 →", "texto": "2A, 1D, 4A, 2D, 5A, 2D, 1A, 10D, 2A, 6D, 14A, 1D, 9B, 2D, 13A, 1D, 25A", "recuento": 100, "control": "Cuenta 100 pb y revisa el dibujo contra el gráfico."}, {"titulo": "Fila 121 ←", "texto": "18A, 3D, 4A, 1D, 13A, 2D, 9B, 2D, 11A, 8D, 3A, 2B, 7D, 2A, 1D, 3A, 1D, 1A, 2D, 4A, 2D, 1A", "recuento": 100}, {"titulo": "Fila 122 →", "texto": "2A, 1D, 4A, 2D, 1A, 1D, 3A, 1D, 3A, 6D, 2B, 1D, 2A, 8D, 11A, 2D, 4B, 1C, 3B, 2D, 5A, 2D, 7A, 1D, 3A, 5D, 17A", "recuento": 100}, {"titulo": "Fila 123 ←", "texto": "16A, 4D, 4A, 3D, 6A, 3D, 4A, 1D, 4B, 1C, 3B, 3D, 12A, 7D, 2A, 2D, 1B, 6D, 2A, 2D, 3A, 4D, 4A, 1D, 2A", "recuento": 100}, {"titulo": "Fila 124 →", "texto": "7A, 4D, 2A, 2D, 5A, 6D, 4A, 4D, 16A, 1D, 8B, 1D, 1A, 1D, 1B, 4D, 5A, 1D, 1B, 1D, 5A, 6D, 14A", "recuento": 100}, {"titulo": "Fila 125 ←", "texto": "2B, 2D, 5A, 4D, 7B, 3A, 2D, 2B, 1D, 5A, 1D, 2B, 1D, 1B, 1D, 1A, 1D, 4B, 4C, 5D, 12A, 4D, 4A, 1D, 2B, 1D, 2B, 13D, 7A", "recuento": 100}], "acabados": "Bloquear al terminar y montar en bastidor o barra.", "variacion": "", "notas": "Cargado desde 33_instrucciones_ojo100_4c_FINAL.txt. Cada celda = 1 pb. Impares ←, pares →.", "creado": "2026-12-16T00:00:00.000Z", "modificado": "2026-12-16T00:00:00.000Z", "lib": false}, {"id": "taller-c2c", "nombre": "Pintura en C2C 30 × 40", "tipo": "Pictórico", "nivel": "Intermedio", "tecnica": "C2C (corner to corner)", "forma": "libre", "medidas": "Unos 50 × 67 cm", "hilo": "Fino (sport / 4 hebras), algodón peinado o mercerizado. Unos 175 g (±30 %). Colores: A negro · 262 celdas 21.8 % ~35 g (1 ovillo(s) de 50 g); B café · 254 celdas 21.2 % ~35 g (1 ovillo(s) de 50 g); C gris · 250 celdas 20.8 % ~35 g (1 ovillo(s) de 50 g); D azul grisáceo · 205 celdas 17.1 % ~30 g (1 ovillo(s) de 50 g); E crudo · 71 celdas 5.9 % ~10 g (1 ovillo(s) de 50 g); F azul · 68 celdas 5.7 % ~10 g (1 ovillo(s) de 50 g); G mostaza · 34 celdas 2.8 % ~5 g (1 ovillo(s) de 50 g); H verde oliva · 27 celdas 2.2 % ~5 g (1 ovillo(s) de 50 g); J naranjo · 19 celdas 1.6 % ~5 g (1 ovillo(s) de 50 g); K fucsia · 10 celdas 0.8 % ~5 g (1 ovillo(s) de 50 g)", "gancho": "3–3,5 mm", "extras": "Gráfico y leyenda en archivos del proyecto: crochet/patrones/pintura-C2C (versión 30x40, archivos 1x).", "muestra": {"texto": "6 bloques en 10 cm."}, "inicio": "Inicio: esquina inferior derecha. Cada celda = 1 bloque (3 varetas + 3 cadenas). Aum al inicio: 6 cad, vareta en 4.ª cad y 2 varetas más (bloque nuevo); unir al espacio del bloque anterior. Dism al inicio: pd por las 3 varetas del último bloque hasta su espacio; seguir sin bloque nuevo. Dism al final: no trabajar el último espacio; girar. Cambio de color: termina el último punto del bloque con el color siguiente. Diagonales listadas desde su extremo de inicio. 'abajo' = lado del borde inferior / borde izquierdo; 'arriba' = lado del borde lateral de inicio / borde superior. Diagonal 2 empieza por el lado 'abajo'; luego alterna. Verifica en la muestra que coincida.", "vueltas": [{"titulo": "Diagonal 1", "texto": "(1 bl, 1 bloque) 1C", "recuento": 1}, {"titulo": "Diagonal 2", "texto": "(2 bl, desde abajo; ini aum, fin normal) 2C", "recuento": 2}, {"titulo": "Diagonal 3", "texto": "(3 bl, desde arriba; ini aum, fin normal) 3C", "recuento": 3}, {"titulo": "Diagonal 4", "texto": "(4 bl, desde abajo; ini aum, fin normal) 4C", "recuento": 4}, {"titulo": "Diagonal 5", "texto": "(5 bl, desde arriba; ini aum, fin normal) 5C", "recuento": 5}, {"titulo": "Diagonal 6", "texto": "(6 bl, desde abajo; ini aum, fin normal) 6C", "recuento": 6}, {"titulo": "Diagonal 7", "texto": "(7 bl, desde arriba; ini aum, fin normal) 1B, 1A, 1B, 4C", "recuento": 7}, {"titulo": "Diagonal 8", "texto": "(8 bl, desde abajo; ini aum, fin normal) 4C, 1B, 2A, 1B", "recuento": 8}, {"titulo": "Diagonal 9", "texto": "(9 bl, desde arriba; ini aum, fin normal) 1B, 2A, 2B, 4C", "recuento": 9}, {"titulo": "Diagonal 10", "texto": "(10 bl, desde abajo; ini aum, fin normal) 4C, 2B, 4A", "recuento": 10}, {"titulo": "Diagonal 11", "texto": "(11 bl, desde arriba; ini aum, fin normal) 5A, 2B, 4C", "recuento": 11}, {"titulo": "Diagonal 12", "texto": "(12 bl, desde abajo; ini aum, fin normal) 3C, 3B, 5A, 1D", "recuento": 12}, {"titulo": "Diagonal 13", "texto": "(13 bl, desde arriba; ini aum, fin normal) 1F, 2D, 5A, 2B, 3C", "recuento": 13}, {"titulo": "Diagonal 14", "texto": "(14 bl, desde abajo; ini aum, fin normal) 4C, 1B, 5A, 2D, 2F", "recuento": 14}, {"titulo": "Diagonal 15", "texto": "(15 bl, desde arriba; ini aum, fin normal) 1D, 2F, 2D, 2F, 3A, 1D, 4C", "recuento": 15}, {"titulo": "Diagonal 16", "texto": "(16 bl, desde abajo; ini aum, fin normal) 2C, 1B, 2C, 1D, 2A, 6F, 1D, 1A", "recuento": 16}, {"titulo": "Diagonal 17", "texto": "(17 bl, desde arriba; ini aum, fin normal) 1A, 1F, 1D, 6F, 2A, 1D, 1C, 1B, 1C, 1B, 1C", "recuento": 17}, {"titulo": "Diagonal 18", "texto": "(18 bl, desde abajo; ini aum, fin normal) 1C, 1B, 1C, 2B, 1D, 2A, 4F, 1A, 1F, 2D, 1F, 1D", "recuento": 18}, {"titulo": "Diagonal 19", "texto": "(19 bl, desde arriba; ini aum, fin normal) 2D, 1A, 2D, 1F, 1A, 3F, 3A, 3B, 1C, 2A", "recuento": 19}, {"titulo": "Diagonal 20", "texto": "(20 bl, desde abajo; ini aum, fin normal) 1B, 2A, 4B, 3A, 3F, 1D, 1F, 1D, 1A, 2D, 1C", "recuento": 20}, {"titulo": "Diagonal 21", "texto": "(21 bl, desde arriba; ini aum, fin normal) 2A, 1D, 2A, 1F, 2D, 1F, 1D, 3A, 5B, 1A, 2B", "recuento": 21}, {"titulo": "Diagonal 22", "texto": "(22 bl, desde abajo; ini aum, fin normal) 2B, 1A, 3B, 1A, 1B, 4A, 4D, 1A, 1K, 1D, 3A", "recuento": 22}, {"titulo": "Diagonal 23", "texto": "(23 bl, desde arriba; ini aum, fin normal) 1A, 1F, 2A, 1F, 1K, 1F, 4D, 1F, 1A, 2B, 3A, 2B, 1A, 2B", "recuento": 23}, {"titulo": "Diagonal 24", "texto": "(24 bl, desde abajo; ini aum, fin normal) 5B, 2A, 1B, 1A, 2B, 1A, 1F, 2D, 2A, 1K, 1F, 1D, 1A, 1D, 1F, 1A", "recuento": 24}, {"titulo": "Diagonal 25", "texto": "(25 bl, desde arriba; ini aum, fin normal) 2A, 2D, 1H, 1D, 2K, 1A, 3F, 2A, 1G, 4B, 2A, 4B", "recuento": 25}, {"titulo": "Diagonal 26", "texto": "(26 bl, desde abajo; ini aum, fin normal) 2B, 1A, 2B, 1A, 4B, 2G, 1A, 3F, 1A, 2K, 1D, 1H, 3D, 2A", "recuento": 26}, {"titulo": "Diagonal 27", "texto": "(27 bl, desde arriba; ini aum, fin normal) 3D, 2C, 1A, 1H, 1B, 2K, 1D, 2F, 1A, 6B, 1A, 2B, 1A, 3B", "recuento": 27}, {"titulo": "Diagonal 28", "texto": "(28 bl, desde abajo; ini aum, fin normal) 2C, 12B, 1A, 1F, 1D, 1F, 1K, 1B, 1C, 1A, 2C, 4D", "recuento": 28}, {"titulo": "Diagonal 29", "texto": "(29 bl, desde arriba; ini aum, fin normal) 5D, 1C, 1H, 2A, 1D, 1F, 2D, 2A, 2B, 1J, 5B, 1A, 2B, 2C, 1E", "recuento": 29}, {"titulo": "Diagonal 30", "texto": "(30 bl, desde abajo; ini aum, fin normal) 2E, 3C, 1B, 1A, 4B, 2J, 2B, 2A, 1D, 2F, 1D, 2A, 1H, 6D", "recuento": 30}, {"titulo": "Diagonal 31", "texto": "(30 bl, desde arriba; ini aum, fin dism) 7D, 1H, 1A, 4F, 3A, 1B, 3J, 5B, 3C, 2E", "recuento": 30}, {"titulo": "Diagonal 32", "texto": "(30 bl, desde abajo; ini dism, fin normal) 2E, 3C, 1B, 1C, 3B, 2J, 2B, 3A, 3F, 2C, 1H, 7D", "recuento": 30}, {"titulo": "Diagonal 33", "texto": "(30 bl, desde arriba; ini aum, fin dism) 1B, 1A, 6D, 2C, 1G, 2F, 3A, 3B, 2J, 2B, 1C, 1B, 3C, 2E", "recuento": 30}, {"titulo": "Diagonal 34", "texto": "(30 bl, desde abajo; ini dism, fin normal) 2E, 2C, 1B, 2C, 4B, 1A, 2B, 3A, 1F, 2G, 7D, 1A, 1B, 1G", "recuento": 30}, {"titulo": "Diagonal 35", "texto": "(30 bl, desde arriba; ini aum, fin dism) 1G, 1C, 1G, 8D, 1G, 1B, 8A, 3B, 1C, 1B, 2C, 2E", "recuento": 30}, {"titulo": "Diagonal 36", "texto": "(30 bl, desde abajo; ini dism, fin normal) 1C, 1E, 2C, 1B, 1C, 3B, 6A, 1B, 1A, 1B, 1G, 6D, 1B, 2G, 1C, 1G", "recuento": 30}, {"titulo": "Diagonal 37", "texto": "(30 bl, desde arriba; ini aum, fin dism) 1G, 2C, 2G, 1B, 6D, 1G, 3B, 6A, 2B, 1C, 1B, 2C, 1E, 1C", "recuento": 30}, {"titulo": "Diagonal 38", "texto": "(30 bl, desde abajo; ini dism, fin normal) 1C, 1E, 2C, 1B, 1C, 2B, 5A, 3B, 1G, 1C, 2D, 2C, 1D, 1B, 2G, 1C, 1G, 1C, 1G", "recuento": 30}, {"titulo": "Diagonal 39", "texto": "(30 bl, desde arriba; ini aum, fin dism) 2C, 4G, 2B, 2C, 3D, 1C, 1G, 2B, 5A, 2B, 1C, 2B, 1C, 1E, 1C", "recuento": 30}, {"titulo": "Diagonal 40", "texto": "(30 bl, desde abajo; ini dism, fin normal) 1B, 1E, 1C, 5B, 5A, 2B, 1C, 3D, 3C, 1B, 1H, 1G, 1H, 2G, 2C", "recuento": 30}, {"titulo": "Diagonal 41", "texto": "(29 bl, desde arriba; ini dism, fin dism) 2C, 1H, 1G, 2H, 1C, 1E, 4C, 1D, 2C, 2B, 4A, 5B, 1C, 1E, 1B", "recuento": 29}, {"titulo": "Diagonal 42", "texto": "(28 bl, desde abajo; ini dism, fin dism) 1B, 2C, 1B, 1A, 2B, 3A, 1C, 1A, 2B, 3D, 3C, 2E, 2C, 2H, 2C", "recuento": 28}, {"titulo": "Diagonal 43", "texto": "(27 bl, desde arriba; ini dism, fin dism) 5C, 3E, 4C, 1D, 1C, 1B, 1A, 1C, 3A, 2B, 1A, 1B, 2C, 1B", "recuento": 27}, {"titulo": "Diagonal 44", "texto": "(26 bl, desde abajo; ini dism, fin dism) 1B, 2C, 1B, 1A, 2B, 2A, 1C, 2H, 1B, 5C, 4E, 4C", "recuento": 26}, {"titulo": "Diagonal 45", "texto": "(25 bl, desde arriba; ini dism, fin dism) 1G, 2C, 5E, 1C, 1D, 2C, 1B, 3H, 2A, 3B, 1A, 1B, 1C, 1B", "recuento": 25}, {"titulo": "Diagonal 46", "texto": "(24 bl, desde abajo; ini dism, fin dism) 2C, 1B, 1A, 1B, 1J, 1B, 1A, 3H, 2B, 1C, 2D, 5E, 2C, 1G", "recuento": 24}, {"titulo": "Diagonal 47", "texto": "(23 bl, desde arriba; ini dism, fin dism) 2C, 1D, 4E, 3D, 1C, 1B, 1H, 1B, 2A, 1B, 2J, 3B, 1C", "recuento": 23}, {"titulo": "Diagonal 48", "texto": "(22 bl, desde abajo; ini dism, fin dism) 1C, 2B, 3J, 3A, 1B, 1H, 1B, 4D, 3E, 2D, 1C", "recuento": 22}, {"titulo": "Diagonal 49", "texto": "(21 bl, desde arriba; ini dism, fin dism) 1D, 3C, 1E, 4D, 3B, 3A, 1C, 2J, 2B, 1C", "recuento": 21}, {"titulo": "Diagonal 50", "texto": "(20 bl, desde abajo; ini dism, fin dism) 1E, 2B, 1J, 2C, 3A, 2B, 1C, 4D, 3C, 1D", "recuento": 20}, {"titulo": "Diagonal 51", "texto": "(19 bl, desde arriba; ini dism, fin dism) 4C, 3D, 1C, 2B, 3A, 2C, 1D, 2C, 1E", "recuento": 19}, {"titulo": "Diagonal 52", "texto": "(18 bl, desde abajo; ini dism, fin dism) 1E, 1C, 1D, 1A, 1C, 4A, 1B, 1C, 4D, 3C", "recuento": 18}, {"titulo": "Diagonal 53", "texto": "(17 bl, desde arriba; ini dism, fin dism) 3C, 3D, 1A, 1B, 4A, 1C, 1A, 1D, 1C, 1E", "recuento": 17}, {"titulo": "Diagonal 54", "texto": "(16 bl, desde abajo; ini dism, fin dism) 2E, 2D, 1C, 3A, 1B, 2A, 3D, 2C", "recuento": 16}, {"titulo": "Diagonal 55", "texto": "(15 bl, desde arriba; ini dism, fin dism) 5D, 1A, 1B, 3A, 1C, 1D, 1A, 2E", "recuento": 15}, {"titulo": "Diagonal 56", "texto": "(14 bl, desde abajo; ini dism, fin dism) 2E, 1A, 1D, 1C, 2A, 1B, 1A, 5D", "recuento": 14}, {"titulo": "Diagonal 57", "texto": "(13 bl, desde arriba; ini dism, fin dism) 4D, 2A, 1B, 1A, 1C, 1D, 1A, 1D, 1E", "recuento": 13}, {"titulo": "Diagonal 58", "texto": "(12 bl, desde abajo; ini dism, fin dism) 1E, 1D, 1A, 2C, 1A, 1B, 1A, 4D", "recuento": 12}, {"titulo": "Diagonal 59", "texto": "(11 bl, desde arriba; ini dism, fin dism) 1A, 2D, 1A, 1B, 1H, 2C, 1A, 1F, 1E", "recuento": 11}, {"titulo": "Diagonal 60", "texto": "(10 bl, desde abajo; ini dism, fin dism) 1E, 1F, 1A, 2C, 1H, 1C, 3A", "recuento": 10}, {"titulo": "Diagonal 61", "texto": "(9 bl, desde arriba; ini dism, fin dism) 2A, 1C, 1H, 1A, 1C, 2A, 1E", "recuento": 9}, {"titulo": "Diagonal 62", "texto": "(8 bl, desde abajo; ini dism, fin dism) 1E, 2A, 1C, 1A, 1B, 2A", "recuento": 8}, {"titulo": "Diagonal 63", "texto": "(7 bl, desde arriba; ini dism, fin dism) 2A, 1B, 1C, 2A, 1D", "recuento": 7}, {"titulo": "Diagonal 64", "texto": "(6 bl, desde abajo; ini dism, fin dism) 1D, 1A, 2C, 1B, 1A", "recuento": 6}, {"titulo": "Diagonal 65", "texto": "(5 bl, desde arriba; ini dism, fin dism) 1A, 1B, 1E, 1A, 1D", "recuento": 5}, {"titulo": "Diagonal 66", "texto": "(4 bl, desde abajo; ini dism, fin dism) 1D, 2E, 1B", "recuento": 4}, {"titulo": "Diagonal 67", "texto": "(3 bl, desde arriba; ini dism, fin dism) 2E, 1C", "recuento": 3}, {"titulo": "Diagonal 68", "texto": "(2 bl, desde abajo; ini dism, fin dism) 2E", "recuento": 2}, {"titulo": "Diagonal 69", "texto": "(1 bl, desde arriba; ini dism, fin dism) 1E", "recuento": 1}], "acabados": "Bloquear al terminar y montar en bastidor o barra.", "variacion": "", "notas": "Cargado desde 13_instrucciones_30x40.txt. Recuento = bloques de la diagonal. Vareta = punto alto.", "creado": "2026-12-16T00:00:00.000Z", "modificado": "2026-12-16T00:00:00.000Z", "lib": false}, {"id": "taller-venus", "nombre": "Venus de Willendorf", "tipo": "Amigurumi", "nivel": "Principiante +", "tecnica": "Amigurumi en espiral", "forma": "amigurumi", "medidas": "", "hilo": "Hilado: 1 ovillo de YarnArt Jeans (50 g / 160 m) en tono café claro, camel, tostado o arena.", "gancho": "2,5 mm (o 3 mm si tejes muy apretado)", "extras": "Marcador de puntos: imperdible, clip o trozo de hilo de otro color (indispensable para marcar el primer punto de cada vuelta). Relleno: algodón sintético (vellón). Acabado: aguja lanera sin punta, tijeras y alfileres (para ubicar las piezas antes de coser).", "muestra": {"texto": "No es crítica; tejido apretado."}, "inicio": "En espiral, sin cerrar vueltas. Marcador en el primer punto de cada vuelta. pe = punto deslizado.", "vueltas": [{"titulo": "Pierna 1 · V1", "texto": "AM de 6 pb (6)", "recuento": 6}, {"titulo": "Pierna 1 · V2", "texto": "(1 pb, 1 aum) × 3 (9)", "recuento": 9}, {"titulo": "Pierna 1 · V3–V4", "texto": "9 pb en cada vuelta (9)", "recuento": 9}, {"titulo": "Pierna 1 · V5", "texto": "(2 pb, 1 aum) × 3 (12)", "recuento": 12}, {"titulo": "Pierna 1 · V6–V7", "texto": "12 pb en cada vuelta (12)", "recuento": 12}, {"titulo": "Pierna 1 · V8", "texto": "(3 pb, 1 aum) × 3 (15)", "recuento": 15}, {"titulo": "Pierna 1 · V9–V11", "texto": "15 pb en cada vuelta (15)", "recuento": 15}, {"titulo": "Remate", "texto": "Haz 1 pe en el siguiente punto, corta el hilo dejando 10 cm y tira para asegurar.", "recuento": null}, {"titulo": "Pierna 2", "texto": "Repite exactamente de V1 a V11, pero NO cortes el hilo", "recuento": null, "control": "Rellena ambas piernas antes de la unión: después cuesta llegar hasta el fondo."}, {"titulo": "Unión y torso · V12 (Unión)", "texto": "Con el hilo de la Pierna 2, clava el crochet en el punto de la Pierna 1 siguiente al remate y haz 1 pb. Ese pb une las piernas y es el primero de los 15 de la Pierna 1. Teje los 14 pb restantes alrededor de la Pierna 1 y luego los 15 pb alrededor de la Pierna 2 (30)", "recuento": 30}, {"titulo": "Unión y torso · V13", "texto": "(4 pb, 1 aum) × 6 (36)", "recuento": 36}, {"titulo": "Unión y torso · V14", "texto": "(5 pb, 1 aum) × 6 (42)", "recuento": 42}, {"titulo": "Unión y torso · V15–V18", "texto": "42 pb en cada vuelta (42)", "recuento": 42}, {"titulo": "Unión y torso · V19", "texto": "(5 pb, 1 dism) × 6 (36)", "recuento": 36}, {"titulo": "Unión y torso · V20", "texto": "36 pb (36)", "recuento": 36}, {"titulo": "Unión y torso · V21", "texto": "(4 pb, 1 dism) × 6 (30)", "recuento": 30}, {"titulo": "Unión y torso · V22–V24", "texto": "30 pb en cada vuelta (30)", "recuento": 30, "control": "Rellena firmemente las caderas, y completa las piernas si les falta, empujando el vellón con la parte trasera del crochet."}, {"titulo": "Unión y torso · V25", "texto": "(3 pb, 1 dism) × 6 (24)", "recuento": 24}, {"titulo": "Unión y torso · V26", "texto": "24 pb (24)", "recuento": 24}, {"titulo": "Unión y torso · V27", "texto": "(2 pb, 1 dism) × 6 (18 — hombros)", "recuento": 18}, {"titulo": "Unión y torso · V28", "texto": "(1 pb, 1 dism) × 6 (12 — cuello)", "recuento": 12}, {"titulo": "Unión y torso · V29", "texto": "12 pb (12)", "recuento": 12, "control": "Rellena muy bien el torso y el cuello para dar soporte a la cabeza."}, {"titulo": "Cabeza y rulos · V30", "texto": "(1 pb, 1 aum) × 6 (18)", "recuento": 18}, {"titulo": "Cabeza y rulos · V31", "texto": "(2 pb, 1 aum) × 6 (24)", "recuento": 24}, {"titulo": "Cabeza y rulos · V32–V36 (en BLO)", "texto": "24 pb en cada vuelta tejiendo solo por la hebra trasera (24)", "recuento": 24}, {"titulo": "Cabeza y rulos · V37 (en BLO)", "texto": "(2 pb, 1 dism) × 6 (18)", "recuento": 18, "control": "Rellena la cabeza con firmeza."}, {"titulo": "Cabeza y rulos · V38 (en BLO)", "texto": "(1 pb, 1 dism) × 6 (12)", "recuento": 12}, {"titulo": "Cabeza y rulos · V39 (en BLO)", "texto": "6 dism (6)", "recuento": 6}, {"titulo": "Cierre", "texto": "Corta el hilo dejando 15 cm, enhebra la aguja lanera, pásala por las 6 hebras delanteras que quedaron y tira fuerte para cerrar. Haz un nudito y esconde la hebra por dentro.", "recuento": null}, {"titulo": "Cómo hacer los rulos", "texto": "Engancha hilo nuevo en la primera hebra delantera libre que quedó en la base de la V32. Esa hebra pertenece a la V31: al tejer en BLO, cada vuelta deja libre la hebra delantera de la vuelta anterior.", "recuento": null}, {"titulo": "Cómo hacer los rulos", "texto": "Teje 3 cad al aire y haz 1 pe en la siguiente hebra delantera libre.", "recuento": null}, {"titulo": "Cómo hacer los rulos", "texto": "Repite (3 cad, 1 pe en la siguiente hebra) subiendo en espiral hasta cubrir toda la cabeza. Remata, anuda y esconde el hilo hacia adentro.", "recuento": null}, {"titulo": "Piezas aparte (volúmenes)", "texto": "En todas estas piezas, al terminar corta dejando una hebra larga de 25 a 30 cm para coserlas.", "recuento": null}, {"titulo": "Pechos (tejer 2)", "texto": "V1: AM de 6 pb (6) | V2: 6 aum (12) | V3: (1 pb, 1 aum) × 6 (18) | V4–V6: 18 pb (18) | V7: (1 pb, 1 dism) × 6 (12). Rellena con firmeza.", "recuento": 12}, {"titulo": "Vientre (tejer 1)", "texto": "V1: AM de 6 pb (6) | V2: 6 aum (12) | V3: (1 pb, 1 aum) × 6 (18) | V4: (2 pb, 1 aum) × 6 (24) | V5–V6: 24 pb (24). Rellena moderadamente (que quede redondeado, no muy duro).", "recuento": 24}, {"titulo": "Glúteos (tejer 2)", "texto": "V1: AM de 6 pb (6) | V2: 6 aum (12) | V3: (1 pb, 1 aum) × 6 (18) | V4–V5: 18 pb (18). Rellena con firmeza.", "recuento": 18}, {"titulo": "Brazos (tejer 2)", "texto": "V1: AM de 5 pb (5) | V2–V12: 5 pb (5). No llevan relleno; aplástalos suavemente.", "recuento": 5}], "acabados": "Sujeta primero todas las piezas con alfileres y revisa la figura de frente y de perfil antes de empezar a coser: Pechos: Cóselos bien juntos (tocándose en el centro) en la parte delantera, entre las vueltas 21 y 26. Vientre: Cóselo justo debajo de los pechos, cubriendo el centro de la cadera. Glúteos: Cóselos en la espalda, pegados entre sí, entre las vueltas 14 y 19. Brazos: Cose un extremo de cada brazo a los hombros (vuelta 27), dóblalos suavemente hacia adelante sobre la parte superior de los pechos y dales 2 o 3 puntadas discretas para fijarlos. Truco para esconder hebras: Al terminar de coser cada pieza, haz un nudo pequeño pegado al tejido, mete la aguja por ese mismo agujero, sácala por otro punto cualquiera del cuerpo, tira suavemente y corta al ras; la punta desaparecerá dentro del relleno.", "variacion": "", "notas": "Cargado desde Venus_crochet_instrucciones_corregido.docx (archivos del proyecto: crochet/patrones/venus-willendorf).", "creado": "2026-12-16T00:00:00.000Z", "modificado": "2026-12-16T00:00:00.000Z", "lib": false}];
+
+/* ---------- freeform ---------- */
+const FF_PUNTOS = [
+  {n: "Graduación de alturas", us: "pd → sc → hdc → dc → tr", uso: "Hacer curvas, montañas y nivelar bordes.",
+   pasos: ["Sobre una fila de pb, teje: 1 pd, 1 pb, 1 mpa, 2 pa, 1 pad, 2 pa, 1 mpa, 1 pb, 1 pd.", "Mira la forma: es una montaña. Invierte el orden para un valle.", "Usa esta secuencia cada vez que dos alturas no calcen."],
+   ej: "10 min: tres montañas seguidas, cada una con un color."},
+  {n: "Punto puff", us: "puff stitch", uso: "Relieve suave y redondo; puntos de color.",
+   pasos: ["Lazada, pincha en el punto y saca una lazada alta (a la altura de un pa).", "Repite 2 veces más en el mismo punto: quedan 7 lazadas en el gancho.", "Lazada y cierra todas juntas. 1 cad para asegurar."],
+   ej: "10 min: una fila de [1 puff, 1 pb] sobre 12 pb."},
+  {n: "Punto piña (popcorn)", us: "popcorn stitch", uso: "Relieve firme en forma de cúpula.",
+   pasos: ["Teje 5 pa en el mismo punto.", "Saca el gancho de la lazada y pínchalo en el primer pa del grupo.", "Recoge la lazada abandonada y pásala por el primer pa. 1 cad para cerrar."],
+   ej: "10 min: 4 piñas separadas por 3 pb."},
+  {n: "Punto bullion", us: "bullion stitch", uso: "Tubos o gusanos con mucho relieve; espirales.",
+   pasos: ["Da 7 lazadas sueltas sobre el gancho.", "Pincha en el punto y saca una lazada.", "Lazada y pásala por todas las lazadas, ayudándote con los dedos. 1 cad para cerrar."],
+   ej: "15 min: 5 bullions en un anillo mágico. Si se traba, usa lazadas más sueltas o un gancho con punta más lisa."},
+  {n: "Punto cangrejo", us: "crab stitch / reverse sc", uso: "Borde firme con aspecto de cordón.",
+   pasos: ["Al terminar una vuelta de pb, no gires.", "Pincha en el punto a la derecha del gancho (de izquierda a derecha si eres diestra).", "Saca la lazada, lazada y cierra las 2. Sigue hacia la derecha."],
+   ej: "10 min: borde de cangrejo en medio contorno de un scrumble."},
+  {n: "Overlay (superpuesto)", us: "overlay crochet", uso: "Capas de color y líneas que se dibujan sobre el fondo.",
+   pasos: ["Teje 4 filas de pb en un color.", "Con otro color, en la fila 5 teje algunos pa largos por la hebra delantera de la fila 3.", "Alterna: pb normales y pa largos. Las líneas cruzan el fondo."],
+   ej: "15 min: una línea en zigzag sobre 20 pb."}
+];
+const FF_FORMA = [
+  {k: "cuenco", t: "Se curva hacia arriba (cuenco)", causa: "Faltan puntos o aumentos en el borde.", arreglo: ["En la vuelta siguiente, haz 1 aumento cada 5–6 puntos.", "O sube de altura: cambia pb por mpa en esa zona.", "Si la curva te gusta, úsala: puede ser un cuenco o una flor."]},
+  {k: "olas", t: "Hace olas en el borde", causa: "Sobran puntos o aumentos.", arreglo: ["Deshaz la última vuelta y tejela con menos aumentos.", "O haz una vuelta de dism cada 5–6 puntos.", "Baja de altura (pa → pb) o usa un gancho más fino en esa zona.", "Si las olas te gustan, sigue: es la base del crochet hiperbólico."]},
+  {k: "escalon", t: "Bordes con escalones o picos", causa: "Saltos bruscos de altura entre puntos vecinos.", arreglo: ["Rellena con graduación de alturas: pd, pb, mpa, pa hasta nivelar.", "Teje filas cortas solo en la parte baja hasta alcanzar la alta."]},
+  {k: "hueco", t: "Queda un hueco entre dos piezas", causa: "Los contornos no calzan.", arreglo: ["Engancha el hilo en un borde y teje filas cortas que toquen el otro borde con pd al final de cada fila.", "Ve subiendo de altura donde el hueco es más profundo.", "Si el hueco es pequeño, une con cadenas y pd (red de cadenas, como el encaje irlandés)."]},
+  {k: "tiesa", t: "La pieza queda tiesa o abultada", causa: "Tensión muy apretada o hilo grueso con gancho fino.", arreglo: ["Usa un gancho acorde al hilo más grueso de esa zona.", "Si un hilo es muy fino, tejelo con doble hebra.", "Plancha al vapor sin apoyar la plancha para asentar."]}
+];
+const FF_UNIONES = [
+  {t: "Unir mientras tejes (JAYG)", d: "En la última vuelta de un scrumble, cada tanto saca el gancho, pincha en el borde del vecino y haz 1 pd. Sigue tejiendo."},
+  {t: "Costura plana", d: "Enfrenta las piezas por el revés y cose con aguja lanera tomando solo las hebras internas. Queda sin bulto."},
+  {t: "Relleno de huecos", d: "Filas cortas de alturas graduadas entre los bordes, cerrando cada fila con pd en la pieza vecina."}
+];
+const FF_RUTA = [
+  {t: "1 · Espiral de alturas", tiempo: "10 min", d: "Anillo mágico, 6 pb, y luego sigue en espiral subiendo: pb, mpa, pa. Detente cuando mida 5 cm.", v: "Color: cambia de hilo a mitad de la espiral."},
+  {t: "2 · Muestrario de relieve", tiempo: "15 min × 3 días", d: "Una fila de 20 pb y encima, un día cada uno: puff, piña, bullion.", v: "Textura: repite el puff con un hilo de otra fibra."},
+  {t: "3 · Primer scrumble", tiempo: "Fin de semana", d: "Sigue el patrón «Scrumble de freeform» de la biblioteca.", v: "Escala: hazlo de 6 cm en vez de 10.", abrir: "lib-freeform"},
+  {t: "4 · Relleno entre dos piezas", tiempo: "15 min × 2 días", d: "Pon la espiral y el scrumble lado a lado y rellena el hueco con graduación de alturas.", v: "Color: el relleno en un color que no hayas usado."},
+  {t: "5 · Tres scrumbles a una tapa", tiempo: "Fin de semana", d: "Haz un tercer scrumble, une los tres y cóselos a la tapa de un cuaderno o una caja (tu encuadernación).", v: "Soporte: prueba sobre tela, papel grueso o madera."},
+  {t: "6 · Olas a propósito", tiempo: "15 min × 3 días", d: "Una pieza hiperbólica pequeña con la calculadora de abajo (aumento cada 3 puntos, 6 vueltas).", v: "Escala: repite con aumento cada 2 y compara."}
+];
+const FF_DADO = {
+  centro: ["anillo mágico con 6 pb", "anillo mágico con 12 pa", "cadeneta de 8 y pb por ambos lados (óvalo)", "espiral de 3 vueltas", "un puff grande rodeado de pb", "un bullion en espiral de 5 vueltas"],
+  relieve: ["puff", "piña", "bullion", "overlay sobre la vuelta anterior", "pb por la hebra trasera", "cadenas en arco (red)"],
+  direccion: ["crece hacia un solo lado", "rodea todo el centro", "sube en forma de montaña", "se alarga en una tira", "cambia de dirección cada 10 puntos", "se curva a propósito"],
+  hilo: ["el hilo más grueso que tengas", "dos hebras finas juntas", "el color que menos usas", "un hilo de otra fibra", "el mismo color en otro tono", "un resto que te guste"],
+  borde: ["punto cangrejo", "graduación de alturas para nivelar", "picot cada 4 puntos", "pd simple", "ondas de 5 pa en un punto", "sin borde: déjalo abierto para unir"]
+};
+const K_BIT = "ovillo.bitacora.v1";
+const bitacora = () => LS.get(K_BIT, []);
+const azar = a => a[Math.floor(Math.random() * a.length)];
+let ffSec = "puntos";
+function pintarFreeform() {
+  const secs = [["puntos", "Puntos de relieve"], ["forma", "¿Qué le pasa a mi pieza?"], ["ruta", "Ruta de ejercicios"], ["dado", "Ideas al azar"], ["olas", "Olas a propósito"], ["bitacora", "Bitácora de voz propia"], ["referentes", "Referentes"]];
+  $("ffChips").innerHTML = secs.map(([k, t]) => `<button data-ff="${k}" aria-pressed="${k === ffSec}">${t}</button>`).join("");
+  let h = "";
+  if (ffSec === "puntos") h = `<div class="rejilla">${FF_PUNTOS.map(p => `<div class="ficha"><h3>${esc(p.n)}</h3><p><em>${esc(p.us)}</em> · ${esc(p.uso)}</p>
+      <ol style="margin:.3rem 0;padding-left:1.2rem">${p.pasos.map(s => `<li>${esc(s)}</li>`).join("")}</ol><p class="control">Ejercicio: ${esc(p.ej)}</p></div>`).join("")}</div>`;
+  if (ffSec === "forma") h = `<p>Elige lo que ves en tu pieza.</p><div class="chips" id="ffFormaChips">${FF_FORMA.map(f => `<button data-forma="${f.k}" aria-pressed="false">${esc(f.t)}</button>`).join("")}</div><div id="ffFormaRes"></div>
+      <div class="tarjeta ocre"><h2>Cómo unir piezas</h2>${FF_UNIONES.map(u => `<div class="ref"><b>${esc(u.t)}</b><small>${esc(u.d)}</small></div>`).join("")}</div>
+      <div class="tarjeta ocre"><h2>Mezclar hilos</h2><ul><li>Usa el gancho del hilo más grueso de esa zona, o cambia de gancho al cambiar de hilo.</li><li>Un hilo fino con doble hebra equivale a uno más grueso.</li><li>Si mezclas fibras (algodón, lana, fantasía), piensa cómo se lavará la pieza.</li></ul></div>`;
+  if (ffSec === "ruta") {
+    const hechas = new Set(LS.get("ovillo.ffruta", []));
+    h = `<p>Bloques cortos entre semana y piezas de fin de semana. Corresponde al ciclo 2 de tu ruta (crochet libre: 3 scrumbles cosidos a una tapa).</p>` +
+      FF_RUTA.map((r, i) => `<div class="vuelta${hechas.has(i) ? " hecha" : ""}"><input type="checkbox" id="ffr_${i}" data-ffr="${i}"${hechas.has(i) ? " checked" : ""}>
+        <label for="ffr_${i}" class="texto" style="margin:0;font-weight:normal;flex:1"><strong>${esc(r.t)}</strong> <span class="etiqueta">${esc(r.tiempo)}</span><br>${esc(r.d)}
+        <span class="control" style="display:block">Variación: ${esc(r.v)}</span></label>${r.abrir ? `<button class="btn chico sec" data-abrir="${r.abrir}">Abrir</button>` : ""}</div>`).join("");
+  }
+  if (ffSec === "dado") h = `<p>Para cuando no sabes por dónde empezar. Toca el botón y sigue la combinación, o cambia la parte que no te guste.</p>
+      <button class="btn" id="ffTirar">Dame una idea</button><div class="resultado" id="ffIdea" role="status"></div>`;
+  if (ffSec === "olas") h = `<p>El crochet hiperbólico aumenta de forma pareja hasta que el tejido no cabe en un plano y hace olas. Es la base de la <em>Revista Arrecife Hiperbólico</em> de tu taller.</p>
+      <div class="fila"><div><label for="hy_ini">Puntos de la vuelta inicial</label><input id="hy_ini" inputmode="numeric" value="12"></div>
+      <div><label for="hy_n">Aumento cada … puntos</label><input id="hy_n" inputmode="numeric" value="3"></div>
+      <div><label for="hy_v">Vueltas</label><input id="hy_v" inputmode="numeric" value="6"></div></div>
+      <button class="btn" id="hy_calc">Calcular</button><div class="resultado" id="hy_res" role="status"></div>`;
+  if (ffSec === "bitacora") {
+    const b = bitacora();
+    h = `<p>Una línea por pieza: qué decisión sentiste tuya. Con el tiempo se ve tu estilo. Se guarda en el dispositivo y entra en la copia de seguridad.</p>
+      <div class="tarjeta rosa"><label for="bi_pieza">Pieza</label><input id="bi_pieza" class="ancho">
+      <label for="bi_propio">Qué sentí propio <span class="ayuda">color, textura, forma, soporte…</span></label><textarea id="bi_propio"></textarea>
+      <label for="bi_cambio">Qué cambiaría la próxima vez <span class="ayuda">opcional</span></label><input id="bi_cambio" class="ancho">
+      <button class="btn" id="bi_guardar">Anotar</button></div>
+      ${b.length ? b.slice().reverse().map(x => `<div class="tarjeta"><p class="etiqueta">${esc(x.fecha)}</p><h3>${esc(x.pieza)}</h3><p>${esc(x.propio)}</p>${x.cambio ? `<p><em>Próxima vez:</em> ${esc(x.cambio)}</p>` : ""}<button class="btn chico peligro" data-bborrar="${x.id}">Borrar</button></div>`).join("") : "<p>Aún no hay anotaciones.</p>"}`;
+  }
+  if (ffSec === "referentes") h = `<div class="tarjeta salvia"><h2>Quienes formaron el freeform</h2>
+      <div class="ref"><b>Sylvia Cosh y James Walters</b><small>Acuñaron «scrumble». Su libro The Crochet Workbook está en tu biblioteca.</small></div>
+      <div class="ref"><b>Prudence Mapstone</b><small>Scrumbles de color intenso; prendas y bolsos armados por piezas.</small></div>
+      <div class="ref"><b>Jenny Dowde</b><small>Autora de Freeformations, también en tu biblioteca.</small></div></div>
+    <div class="tarjeta salvia"><h2>Arte contemporáneo con crochet</h2>
+      <div class="ref"><b>Margaret y Christine Wertheim</b><small>Crochet Coral Reef: arrecifes hiperbólicos tejidos por comunidades.</small></div>
+      <div class="ref"><b>Toshiko Horiuchi MacAdam</b><small>Estructuras de crochet a escala de juego e instalación.</small></div>
+      <div class="ref"><b>Ernesto Neto</b><small>Instalaciones de red de crochet que el público recorre.</small></div>
+      <div class="ref"><b>Joana Vasconcelos</b><small>Crochet que cubre objetos y esculturas.</small></div>
+      <p class="ayuda">Sugerencia de búsqueda con internet. Anota en la bitácora qué te atrae de cada uno.</p></div>`;
+  $("ffCuerpo").innerHTML = h + cajaConsulta(["freeform", "voz"]);
+}
+$("ffChips").addEventListener("click", e => { const b = e.target.closest("[data-ff]"); if (b) { ffSec = b.dataset.ff; pintarFreeform(); } });
+$("ffCuerpo").addEventListener("change", e => {
+  const c = e.target.closest("[data-ffr]"); if (!c) return;
+  const h = new Set(LS.get("ovillo.ffruta", [])), i = +c.dataset.ffr;
+  c.checked ? h.add(i) : h.delete(i); LS.set("ovillo.ffruta", [...h]);
+  c.closest(".vuelta").classList.toggle("hecha", c.checked);
+});
+$("ffCuerpo").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.forma) {
+    document.querySelectorAll("#ffFormaChips button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const f = FF_FORMA.find(x => x.k === b.dataset.forma);
+    $("ffFormaRes").innerHTML = `<div class="resultado"><p><strong>Causa probable:</strong> ${esc(f.causa)}</p><ul>${f.arreglo.map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>`;
+  }
+  if (b.id === "ffTirar") {
+    const d = FF_DADO;
+    $("ffIdea").innerHTML = `<ol><li><strong>Centro:</strong> ${azar(d.centro)}</li><li><strong>Hilo:</strong> ${azar(d.hilo)}</li><li><strong>Relieve:</strong> ${azar(d.relieve)}</li><li><strong>Dirección:</strong> ${azar(d.direccion)}</li><li><strong>Borde:</strong> ${azar(d.borde)}</li></ol><p class="ayuda">Tiempo sugerido: 15 minutos. Al terminar, anota en la bitácora qué decisión cambiaste.</p>`;
+  }
+  if (b.id === "hy_calc") {
+    let c = Math.round(num($("hy_ini").value)), n = Math.round(num($("hy_n").value)), v = Math.round(num($("hy_v").value));
+    if (!(c > 0 && n > 0 && v > 0)) { $("hy_res").innerHTML = "<p>Completa los tres valores.</p>"; return; }
+    v = Math.min(v, 30); let tot = c, filas = `<tr><td>Inicial</td><td>${c}</td><td>–</td></tr>`;
+    for (let i = 1; i <= v; i++) { const a = Math.floor(c / n); c += a; tot += c; filas += `<tr><td>Vuelta ${i}</td><td><strong>${c}</strong></td><td>+${a}: repite ${n > 1 ? `(${n - 1} pb, 1 aum)` : "(1 aum)"} ×${a}${c - a - a * n > 0 ? `; los ${c - a - a * n} puntos que sobran, en pb` : ""}</td></tr>`; }
+    $("hy_res").innerHTML = `<table><thead><tr><th>Vuelta</th><th>Puntos</th><th>Aumentos</th></tr></thead><tbody>${filas}</tbody></table>
+      <p>Total tejido: ${tot.toLocaleString("es-CL")} puntos.</p>
+      <div class="aviso">Cada vuelta crece en 1/${n}. Con aumentos cada 2 o 3 puntos el recuento se dispara rápido: empieza con pocas vueltas y un hilo que tengas en cantidad.</div>`;
+  }
+  if (b.id === "bi_guardar") {
+    const pieza = $("bi_pieza").value.trim(), propio = $("bi_propio").value.trim();
+    if (!pieza || !propio) { alert("Anota la pieza y qué sentiste propio."); return; }
+    const a = bitacora(); a.push({id: nuevoId(), fecha: new Date().toLocaleDateString("es-CL"), creado: new Date().toISOString(), pieza, propio, cambio: $("bi_cambio").value.trim()});
+    LS.set(K_BIT, a); pintarFreeform();
+  }
+  if (b.dataset.bborrar && confirm("¿Borrar esta anotación?")) { LS.set(K_BIT, bitacora().filter(x => x.id !== b.dataset.bborrar)); pintarFreeform(); }
+});
+
+/* ---------- patrones del taller precargados ---------- */
+(function sembrar() {
+  if (LS.get("ovillo.semilla.taller", false)) return;
+  const a = misPatrones();
+  SEMILLA_TALLER.forEach(p => { if (!a.some(x => x.id === p.id)) a.push(JSON.parse(JSON.stringify(p))); });
+  if (guardarMis(a)) LS.set("ovillo.semilla.taller", true);
+})();
+
+/* ---------- contador ---------- */
+function pintarContador(id) {
+  const c = LS.get("ovillo.contador." + id, 0);
+  $("contadorNum").textContent = c;
+}
+$("contadorBarra").addEventListener("click", e => {
+  const b = e.target.closest("[data-cont]"); if (!b || !vistaId) return;
+  let c = LS.get("ovillo.contador." + vistaId, 0);
+  if (b.dataset.cont === "+") c++;
+  if (b.dataset.cont === "-") c = Math.max(0, c - 1);
+  if (b.dataset.cont === "0") { if (!confirm("¿Poner el contador en 0?")) return; c = 0; }
+  LS.set("ovillo.contador." + vistaId, c);
+  pintarContador(vistaId);
+});
+
+/* ---------- mis lanas ---------- */
+const K_LANAS = "ovillo.lanas.v1";
+const lanas = () => LS.get(K_LANAS, []);
+let lanaEd = null;
+function totalLana(l) { return (num(l.ovillos) || 0) * (num(l.gramos) || 0); }
+function pintarLanas() {
+  const a = lanas();
+  const porGrosor = {};
+  a.forEach(l => porGrosor[l.grosor] = (porGrosor[l.grosor] || 0) + totalLana(l));
+  $("lanasResumen").innerHTML = a.length ? `<p>${Object.entries(porGrosor).sort().map(([g, t]) => `<span class="etiqueta">Grosor ${g}: ${fmt(t, 0)} g</span>`).join(" ")}</p>` : "";
+  $("lanasLista").innerHTML = a.length ? a.map(l => `<div class="ficha">
+      <div class="motivo" style="background:${esc(l.colorHex || "#E4EADC")};height:44px;border:1px solid var(--borde)"></div>
+      <h3>${esc(l.nombre)}${l.color ? " · " + esc(l.color) : ""}</h3>
+      <p>Grosor ${esc(l.grosor)}${l.fibra ? " · " + esc(l.fibra) : ""}</p>
+      <p><strong>${fmt(num(l.ovillos) || 0)} ovillos · ${fmt(totalLana(l), 0)} g</strong>${num(l.metros) > 0 ? ` · ${fmt((num(l.ovillos) || 0) * num(l.metros), 0)} m` : ""}</p>
+      ${l.notas ? `<p>${esc(l.notas)}</p>` : ""}
+      <div><button class="btn chico" data-lusar="${l.id}">Usar en la calculadora</button>
+      <button class="btn chico sec" data-leditar="${l.id}">Editar</button>
+      <button class="btn chico peligro" data-lborrar="${l.id}">Borrar</button></div></div>`).join("")
+    : `<div class="tarjeta"><p>Aún no anotas lanas. Agrega las que tienes para saber si te alcanzan antes de empezar.</p></div>`;
+}
+function formLana(l) {
+  lanaEd = l;
+  const f = (k, t, extra = "") => `<div><label for="la_${k}">${t}</label><input id="la_${k}" value="${esc(l[k] || "")}" ${extra}></div>`;
+  $("lanaForm").hidden = false;
+  $("lanaForm").innerHTML = `<h2>${l.id ? "Editar lana" : "Nueva lana"}</h2>
+    <div class="fila">${f("nombre", "Marca o nombre")}${f("color", "Color")}</div>
+    <div class="fila"><div><label for="la_colorHex">Muestra de color</label><input type="color" id="la_colorHex" value="${esc(l.colorHex || "#c98a78")}" style="max-width:6rem;padding:.2rem"></div>${f("fibra", "Fibra", 'placeholder="algodón, lana, acrílico…"')}</div>
+    <div class="fila"><div><label for="la_grosor">Grosor</label><select id="la_grosor">${[1, 2, 3, 4, 5, 6].map(g => `<option value="${g}"${String(l.grosor || 4) === String(g) ? " selected" : ""}>${g} · ${["", "super fine", "fine / sport", "DK", "worsted / aran", "bulky", "super bulky"][g]}</option>`).join("")}</select></div>
+      ${f("ovillos", "Ovillos que tengo", 'inputmode="decimal"')}</div>
+    <div class="fila">${f("gramos", "Gramos por ovillo", 'inputmode="decimal"')}${f("metros", "Metros por ovillo", 'inputmode="decimal"')}</div>
+    <label for="la_notas">Notas <span class="ayuda">dónde la compraste, gancho que usaste…</span></label><input id="la_notas" class="ancho" value="${esc(l.notas || "")}">
+    <button class="btn" id="la_guardar">Guardar</button><button class="btn sec" id="la_cancelar">Cancelar</button>`;
+  $("lanaForm").scrollIntoView({block: "start"});
+}
+$("nuevaLana").addEventListener("click", () => formLana({}));
+$("lanaForm").addEventListener("click", e => {
+  if (e.target.id === "la_cancelar") { $("lanaForm").hidden = true; return; }
+  if (e.target.id !== "la_guardar") return;
+  const l = Object.assign({}, lanaEd);
+  ["nombre", "color", "colorHex", "fibra", "grosor", "ovillos", "gramos", "metros", "notas"].forEach(k => l[k] = $("la_" + k).value.trim());
+  if (!l.nombre) { alert("Anota la marca o un nombre para la lana."); return; }
+  const a = lanas();
+  if (!l.id) { l.id = nuevoId(); a.push(l); } else a[a.findIndex(x => x.id === l.id)] = l;
+  l.modificado = new Date().toISOString();
+  LS.set(K_LANAS, a); $("lanaForm").hidden = true; pintarLanas();
+});
+$("lanasLista").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const a = lanas();
+  if (b.dataset.leditar) formLana(a.find(x => x.id === b.dataset.leditar));
+  if (b.dataset.lborrar && confirm("¿Borrar esta lana del inventario?")) { LS.set(K_LANAS, a.filter(x => x.id !== b.dataset.lborrar)); pintarLanas(); }
+  if (b.dataset.lusar) {
+    const l = a.find(x => x.id === b.dataset.lusar);
+    $("m_grosor").value = l.grosor; $("m_govillo").value = l.gramos || ""; $("m_movillo").value = l.metros || "";
+    resumenMuestra();
+    ir("calculadoras");
+    document.querySelector('[data-calc="c_lana"]').click();
+    $("muestraMsg").textContent = `Cargué «${l.nombre}» en Mi muestra (grosor y ovillo). Tus puntos y vueltas no cambiaron. Guarda si quieres conservarlo.`;
+    $("muestraCaja").open = true;
+  }
+});
+// Aviso de inventario en la calculadora de lana
+function avisoInventario(gramos, grosor) {
+  const de = lanas().filter(l => String(l.grosor) === String(grosor));
+  if (!de.length) return "";
+  const t = de.reduce((s, l) => s + totalLana(l), 0);
+  const lista = de.map(l => `${esc(l.nombre)}${l.color ? " " + esc(l.color) : ""} (${fmt(totalLana(l), 0)} g)`).join(", ");
+  return `<div class="control">En Mis lanas tienes ${fmt(t, 0)} g de grosor ${esc(grosor)}: ${lista}. ${t >= gramos ? "Alcanza para esta pieza si usas una mezcla de ellas." : `Te faltan unos ${fmt(gramos - t, 0)} g.`}</div>`;
+}
+$("l_calc").addEventListener("click", () => {
+  const txt = $("l_res").querySelector(".grande"); if (!txt) return;
+  const g = num(txt.textContent.replace(/\./g, "").replace(" g", ""));
+  $("l_res").insertAdjacentHTML("beforeend", avisoInventario(g, leerMuestra().grosor));
+});
+
+/* ---------- arranque ---------- */
+pintarCamposForma();
+cargarMuestra();
+CAMPOS.forEach(k => $("m_" + k).addEventListener("change", resumenMuestra));
+pintarPaleta(); pintarDiccionario(); pintarRefs();
+$("volver").addEventListener("click", () => ir(vistaId && vistaId.startsWith("lib-") ? "patrones" : "mis"));
+{
+  const ini = LS.get("ovillo.pagina", "inicio");
+  ir(document.getElementById(ini) && ini !== "vista" ? ini : "inicio");
+}
+
+</script>
+</body>
+</html>
