@@ -128,6 +128,12 @@
     .vuelta.hecha .texto{text-decoration:none;color:#000}
   }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#A9492A">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ovillo">
 </head>
 <body>
 <header>
@@ -1581,5 +1587,6 @@ $("volver").addEventListener("click", () => ir(vistaId && vistaId.startsWith("li
 }
 
 </script>
+<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
 </body>
 </html>
