@@ -8,6 +8,8 @@ App gratuita de crochet desde cero. Funciona sin internet.
 
 | Sección | Para qué sirve |
 |---|---|
+| Leer patrón | Sube un patrón en PDF, Word, foto o texto. Reconoce si está en inglés de EE. UU. (US), inglés británico (UK), japonés o español, lo pasa a español y verifica el recuento de cada vuelta. |
+| Tejer línea por línea | Tacha cada vuelta, marca repeticiones, anota y retoma donde quedaste. |
 | Calculadoras | Calcula la lana que necesitas y adapta las cuentas a tu tensión, tu lana y tu talla. |
 | Patrones | Patrones para seguir paso a paso. |
 | Freeform | Ideas para tejer de forma libre. |
@@ -17,7 +19,7 @@ App gratuita de crochet desde cero. Funciona sin internet.
 
 ## Usarla sin internet
 
-Abre la app una vez con conexión. Después funciona sin internet. Desde el menú del navegador puedes agregarla a la pantalla de inicio de tu teléfono o computador.
+Abre la app una vez con conexión. Después funciona sin internet. El lector de PDF y el de fotos se descargan la primera vez que los usas; desde ahí también funcionan sin internet. Desde el menú del navegador puedes agregarla a la pantalla de inicio de tu teléfono o computador.
 
 Lo que guardas queda solo en tu dispositivo. Si borras los datos del navegador, se pierde.
 
@@ -32,6 +34,22 @@ Lo que guardas queda solo en tu dispositivo. Si borras los datos del navegador, 
 **Uso bajo tu responsabilidad.** La app se comparte tal como está, sin garantía. Es una ayuda para aprender y no reemplaza una clase o un taller.
 
 **¿Dudas o problemas?** Escribe en la sección Issues de este repositorio. Lo que publiques ahí es visible para todos, así que no incluyas datos personales.
+
+## Límites del lector
+
+Lee instrucciones escritas y tablas de puntos. No interpreta gráficos de símbolos: para un gráfico japonés, anota los puntos de cada vuelta y Ovillo escribe las instrucciones. La lectura de fotos puede tener errores; revisa las líneas marcadas antes de tejer. Los patrones que subes no salen de tu dispositivo.
+
+## Para modificar la app
+
+| Archivo | Contenido |
+|---|---|
+| `index.html` | Páginas, estilos, calculadoras, editor y copia de seguridad |
+| `lector.js` | Detección de nomenclatura, traducción y recuento |
+| `leer.js` | Subir archivos y revisar la lectura |
+| `tejer.js` | Vista para tejer y avance |
+| `lib/` | pdf.js y Tesseract.js, con sus licencias (Apache 2.0) |
+
+Después de un cambio: `node herramientas/probar_lector.js` y `python3 herramientas/armar.py`, que actualiza la versión de `sw.js`.
 
 ## Licencia
 
