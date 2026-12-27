@@ -137,13 +137,23 @@
   .opcion input{width:28px;height:28px;min-height:28px;flex:none;accent-color:var(--sel)}
   .oculto{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none} .oculto:focus-visible+*,label:has(+.oculto:focus-visible){outline:4px solid #E0A100;outline-offset:2px}
   .enlinea{display:inline} .pieza>summary{font-size:1.1rem} .pieza.fuera{opacity:.7}
-  .tejer.solo .lineas>.pieza,.tejer.solo .lineas>.tarjeta:not(#verOriginal),.tejer.solo #reiniciar{display:none}
+  .tejer.solo .lineas>.pieza,.tejer.solo .lineas>.tarjeta:not(#verOriginal):not(#tapCarta),.tejer.solo #reiniciar{display:none}
   #originalImgs img{display:block;width:100%;height:auto;margin:.6rem 0;border:1px solid var(--borde);border-radius:8px}
   .leida{border-bottom:1px dashed var(--borde);padding:.5rem 0} .leida p{margin:.1rem 0} .leida.revisa{border-left:6px solid var(--aviso-borde);padding-left:.7rem}
   [class^="marca-"]{font-size:.85rem;white-space:nowrap;color:var(--suave)} .marca-cuadra{color:var(--salvia)} .marca-revisa{color:var(--pel);font-weight:bold}
   .resumenLectura span{margin-right:.7rem;font-size:.95rem}
   .barraGuardar{position:sticky;bottom:0;background:var(--papel);border:2px solid var(--boton);border-radius:16px;padding:.5rem .7rem;z-index:5} .barraGuardar .btn{width:100%;margin:0}
   code{overflow-wrap:anywhere}
+  /* tapices */
+  .conGrafico #ahora .acciones{position:sticky;bottom:-1.1rem;background:var(--papel);padding-bottom:.6rem;z-index:2}
+  .chipColor{display:inline-block;width:1.25em;height:1.25em;border-radius:5px;border:2px solid #6E5A4A;box-shadow:0 0 0 1px #fff;vertical-align:-.25em;margin-right:.25em;flex:none}
+  .tramos{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0} .tramos button{font:inherit;font-size:1.1rem;min-height:52px;padding:.3rem .8rem;border-radius:12px;border:2px solid var(--borde);background:var(--papel);color:var(--tinta);cursor:pointer} .tramos b{font-size:1.35rem}
+  .tramos button[aria-pressed="true"]{opacity:.6;text-decoration:line-through} .tramos .toca{border:4px solid var(--terracota)} .lee{margin:.3rem 0;font-size:1.05rem}
+  .lienzo{overflow:auto;max-height:62vh;border:1px solid var(--borde);border-radius:8px;background:#fff;overscroll-behavior:contain} .lienzo canvas{display:block;margin:auto}
+  .leyenda{list-style:none;padding:0;margin:.6rem 0;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem} .motivo img{max-width:100%;max-height:110px;image-rendering:pixelated} .motivo:has(img){height:auto;padding:.4rem} #tapMedidas .fila>div{flex:1 1 7.5rem} #tapEditor .dibujo{margin-top:1rem} #tapEditor .barraGuardar{position:static;margin-top:1rem}
+  .fotoO{width:100%;max-width:340px;height:auto;touch-action:none;cursor:crosshair;display:block} #tf_r{max-width:100%;height:auto!important} input[type=color]{padding:.2rem;max-width:8rem} input[type=range]{accent-color:var(--sel)}
+  #tf_aviso:empty{display:none}
+  .guia ol,.guia ul{padding-left:1.3rem} .guia li{margin:.3rem 0} .guia svg{width:100%;max-width:420px;height:auto;color:var(--tinta)}
   .marca{position:relative} #lecturaBtn{margin-left:auto;font:inherit;font-weight:bold;min-width:48px;min-height:44px;border-radius:10px;border:2px solid var(--borde);background:var(--papel);color:var(--tinta);cursor:pointer}
   #lecturaCaja{border-top:1px solid var(--borde);margin-bottom:.4rem;padding:.4rem 0} #lecturaCaja .chips{margin:.2rem 0 .4rem;align-items:center}
   html[data-tam="0"]{font-size:17px} html[data-tam="2"]{font-size:22px} html[data-tam="3"]{font-size:26px}
@@ -164,6 +174,7 @@
     html{font-size:12pt}
     body{background:#fff}
     header,.no-print,.btn,.consulta{display:none!important}
+    .lienzo{overflow:visible;max-height:none;border:0} .lienzo canvas{max-width:100%;max-height:225mm} .chipColor{-webkit-print-color-adjust:exact;print-color-adjust:exact} .leida{break-inside:avoid}
     .tejer{display:block} .tejer.solo .lineas>.pieza,.tejer.solo .lineas>.tarjeta:not(#verOriginal){display:block} .tejer .lineas>.pieza{break-inside:auto}
     main{padding:0;max-width:none}
     .tarjeta,.ficha{box-shadow:none;border:1px solid #bbb;break-inside:avoid}
@@ -195,6 +206,7 @@
   <nav aria-label="Secciones">
     <button data-ir="inicio">Inicio</button>
     <button data-ir="leer">Leer patrón</button>
+    <button data-ir="tapices">Tapices</button>
     <button data-ir="calculadoras">Calculadoras</button>
     <button data-ir="patrones">Patrones</button>
     <button data-ir="freeform">Freeform</button>
@@ -388,6 +400,53 @@
   <div class="rejilla" id="listaBiblioteca"></div>
 </section>
 
+<!-- ============ TAPICES ============ -->
+<section id="tapices" class="pagina" hidden>
+  <div id="tapLista">
+    <h1>Tapices en intarsia</h1>
+    <p>Dibuja un gráfico de colores y téjelo fila por fila, tramo por tramo. Ovillo te dice hacia dónde leer, qué hebra unir y dónde quedaste.</p>
+    <button class="btn" data-ir="leer">Tengo el patrón escrito (PDF, foto o texto)</button>
+    <button class="btn sec" id="tapEjemplo">Probar con un ejemplo</button>
+    <div id="tapMios" style="margin-top:1rem"></div>
+    <h2 style="margin-top:1.4rem">Crear uno nuevo</h2>
+    <div id="tapMedidas">
+      <div class="tarjeta salvia"><h2>1 · Punto y muestra</h2>
+        <label for="tm_punto">Punto</label><select id="tm_punto"></select>
+        <p class="ayuda">Teje un rectángulo pequeño, por ejemplo de 10 puntos × 10 filas, y mídelo. Es opcional, pero sin él no puedo calcular centímetros.</p>
+        <div class="fila">
+          <div><label for="tm_pts">Puntos</label><input id="tm_pts" inputmode="numeric"></div><div><label for="tm_filas">Filas</label><input id="tm_filas" inputmode="numeric"></div>
+          <div><label for="tm_ancho">Mide de ancho (cm)</label><input id="tm_ancho" inputmode="decimal"></div><div><label for="tm_alto">Mide de alto (cm)</label><input id="tm_alto" inputmode="decimal"></div>
+        </div></div>
+      <div class="tarjeta salvia"><h2>2 · Tamaño del tapiz</h2>
+        <label for="tm_un">Lo doy en</label><select id="tm_un"><option value="puntos">puntos y filas</option><option value="cm">centímetros</option></select>
+        <div class="fila"><div><label for="tm_w">Ancho</label><input id="tm_w" inputmode="decimal"></div><div><label for="tm_h">Alto</label><input id="tm_h" inputmode="decimal"></div></div>
+        <div class="resultado" id="tm_res" role="status"></div>
+        <button class="btn" id="tapBlanco">Dibujar desde cero</button>
+        <label class="btn sec" for="tapArchivo" style="display:inline-block">Partir de una imagen o un gráfico</label><input type="file" id="tapArchivo" class="oculto" accept="image/*,application/pdf">
+      </div>
+    </div>
+    <div id="tapFoto"></div>
+    <h2 style="margin-top:1.4rem">Guía breve de intarsia</h2>
+    <div class="guia">
+      <details class="tarjeta" open><summary><strong>Qué es, y en qué se diferencia del tapestry</strong></summary>
+        <p>En <strong>intarsia</strong> cada zona de color tiene su propia hebra, que queda colgando por el revés hasta la fila siguiente. En <strong>tapestry</strong> todas las hebras viajan escondidas dentro de los puntos.</p>
+        <svg viewBox="0 0 420 170" role="img" aria-label="Tejido con tres zonas de color. De cada zona cuelga su propio ovillito."><rect x="20" y="15" width="130" height="85" fill="#EFE6D2" stroke="#6E5A4A"/><rect x="150" y="15" width="110" height="85" fill="#B5583A" stroke="#6E5A4A"/><rect x="260" y="15" width="140" height="85" fill="#8CA27E" stroke="#6E5A4A"/><g fill="none" stroke-width="3"><path d="M85 100q-8 18 0 34" stroke="#9A8A6C"/><path d="M205 100q8 18 0 34" stroke="#B5583A"/><path d="M330 100q-8 18 0 34" stroke="#5F7353"/></g><g stroke="#6E5A4A"><circle cx="85" cy="147" r="14" fill="#EFE6D2"/><circle cx="205" cy="147" r="14" fill="#B5583A"/><circle cx="330" cy="147" r="14" fill="#8CA27E"/></g></svg>
+        <ul><li>Intarsia: zonas grandes de color, tejido más delgado y flexible, menos hilo.</li><li>Tapestry: dibujos pequeños y repetidos, tejido más firme.</li><li>Se pueden mezclar: si un color vuelve a aparecer a pocos puntos, lleva esa hebra escondida. Ovillo cuenta una sola hebra cuando la distancia es de 5 puntos o menos.</li></ul></details>
+      <details class="tarjeta"><summary><strong>Cambiar de color</strong></summary>
+        <ol><li>Teje el último punto del color anterior, pero detente antes de la última lazada.</li><li>Suelta ese color. Toma el nuevo y haz con él la última lazada.</li><li>El punto siguiente ya sale completo en el color nuevo.</li></ol>
+        <ul><li><strong>Punto bajo:</strong> cambia cuando quedan 2 lazadas en el gancho.</li><li><strong>Medio punto alto:</strong> cambia cuando quedan 3.</li><li><strong>Punto alto:</strong> cambia cuando quedan las 2 finales.</li></ul>
+        <p class="control">Punto de control: la parte de arriba del punto debe tener el color del punto que viene.</p></details>
+      <details class="tarjeta"><summary><strong>Que no queden huecos ni enredos</strong></summary>
+        <ul><li>Cruza la hebra que dejas con la que tomas, una sobre la otra, en cada cambio. Así las dos zonas quedan enganchadas.</li><li>Las hebras van siempre por el revés. Cuando tejes por el revés, eso es hacia ti.</li><li>Enrolla unos metros por zona en una pinza de ropa o un cartón, en vez de usar el ovillo entero.</li><li>Al girar, alterna el sentido: una fila giras hacia un lado y la siguiente hacia el otro.</li><li>Deja puntas de unos 15 cm al empezar y terminar cada color.</li></ul></details>
+      <details class="tarjeta"><summary><strong>Terminar, colgar y cuidar</strong></summary>
+        <ul><li>Esconde cada punta por el revés, dentro de su mismo color.</li><li>Humedece, fija con alfileres a la medida y deja secar plano.</li><li>Para colgar: cose el borde superior a una varilla o un palo con el mismo hilo.</li><li>Flecos: dobla hebras por la mitad y engánchalas en la fila 1 con el gancho. Conviene que esa fila sea de un solo color.</li><li>Limpieza: rodillo quitapelusas y, si hace falta, un paño apenas húmedo. Evita el sol directo.</li></ul></details>
+      <details class="tarjeta"><summary><strong>Para empezar: primer tapiz en tres pasos</strong></summary>
+        <ul><li>Muestra de 10 × 10 con dos colores, mitad y mitad (15 min).</li><li>El ejemplo «Sol sobre colinas»: 30 × 24, 4 colores (varios días, 2 filas por sesión).</li><li>Uno tuyo, desde una foto simple o un papel recortado.</li></ul></details>
+    </div>
+  </div>
+  <div id="tapEditor" hidden></div>
+</section>
+
 <!-- ============ VISTA DE UN PATRÓN ============ -->
 <section id="vista" class="pagina" hidden>
   <button class="btn sec no-print" id="volver">← Volver</button>
@@ -478,6 +537,7 @@
 </main>
 
 <script src="lector.js"></script>
+<script src="tapiz.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -894,6 +954,7 @@ function ir(p, marca) {
   if (p === "inicio") pintarRetomar();
   if (p === "mis") { $("editor").hidden = true; $("misLista").hidden = false; pintarMis(); }
   if (p === "patrones") pintarBiblioteca();
+  if (p === "tapices") Tapices.pintar();
   if (p === "freeform") pintarFreeform();
   if (p === "lanas") { $("lanaForm").hidden = true; pintarLanas(); }
   window.scrollTo(0, 0);
@@ -959,7 +1020,7 @@ function estadoProgreso(p) {
 function ficha(p, botones) {
   const [fondo, dibujo] = MOTIVOS[p.tipo] || MOTIVOS.Otro;
   const est = estadoProgreso(p);
-  return `<div class="ficha"><div class="motivo" style="background:${fondo}">${svg(dibujo, "0 0 56 48").replace("<svg", '<svg width="64" height="54"')}</div>
+  return `<div class="ficha"><div class="motivo" style="background:${fondo}">${p.grafico ? `<img src="${Tapices.mini(p.grafico)}" alt="">` : svg(dibujo, "0 0 56 48").replace("<svg", '<svg width="64" height="54"')}</div>
     <p><span class="etiqueta">${esc(p.tipo || "Otro")}</span>${p.nivel ? `<span class="etiqueta">${esc(p.nivel)}</span>` : ""}</p>
     <h3>${esc(p.nombre)}</h3><p>${esc(p.medidas || "")}</p>${est ? `<p><strong>${est}</strong></p>` : ""}
     <div>${botones}</div></div>`;
@@ -1160,6 +1221,7 @@ const FORMAS = {filas: "En filas (ida y vuelta)", circulo: "Círculo plano en re
 const NIVELES = ["Principiante", "Principiante +", "Intermedio", "Avanzado"];
 function editar(id, base) {
   const p = id ? misPatrones().find(x => x.id === id) : null;
+  if (p && p.grafico) return Tapices.editar(id);
   ed = JSON.parse(JSON.stringify(p || Object.assign({
     id: null, nombre: "", tipo: "Mantas y accesorios", nivel: "Principiante", tecnica: "", forma: "filas", medidas: "", hilo: "", gancho: "", extras: "",
     muestra: {pts: "", vtas: "", punto: "pb", texto: ""}, inicio: "", vueltas: [{titulo: "Vuelta 1", texto: "", recuento: ""}],
@@ -1602,6 +1664,7 @@ $("volver").addEventListener("click", () => ir(vistaId && vistaId.startsWith("li
 
 </script>
 <script src="tejer.js"></script>
+<script src="tapices.js"></script>
 <script src="leer.js"></script>
 <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   const habia = navigator.serviceWorker.controller;

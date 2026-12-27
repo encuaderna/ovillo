@@ -10,6 +10,7 @@ App gratuita de crochet desde cero. Funciona sin internet.
 |---|---|
 | Leer patrón | Sube un patrón en PDF, Word, foto o texto. Reconoce si está en inglés de EE. UU. (US), inglés británico (UK), japonés o español, lo pasa a español y verifica el recuento de cada vuelta. |
 | Tejer línea por línea | Tacha cada vuelta, marca repeticiones, anota y retoma donde quedaste. |
+| Tapices | Dibuja un gráfico de colores para intarsia, o ármalo desde un patrón escrito, una imagen o un gráfico cuadriculado. Al tejer, marcas tramo por tramo y la app indica hacia dónde leer y qué hebra unir. Incluye medidas según tu muestra y una guía breve. |
 | Calculadoras | Calcula la lana que necesitas y adapta las cuentas a tu tensión, tu lana y tu talla. |
 | Patrones | Patrones para seguir paso a paso. |
 | Freeform | Ideas para tejer de forma libre. |
@@ -46,10 +47,12 @@ Lee instrucciones escritas y tablas de puntos. No interpreta gráficos de símbo
 | `index.html` | Páginas, estilos, calculadoras, editor y copia de seguridad |
 | `lector.js` | Detección de nomenclatura, traducción y recuento |
 | `leer.js` | Subir archivos y revisar la lectura |
+| `tapiz.js` | Cálculos de los gráficos de color: tramos, hebras, medidas y lectura de filas por color |
+| `tapices.js` | Sección Tapices: editor, conversión de imágenes y seguimiento |
 | `tejer.js` | Vista para tejer y avance |
 | `lib/` | pdf.js y Tesseract.js, con sus licencias (Apache 2.0) |
 
-Después de un cambio: `node herramientas/probar_lector.js` y `python3 herramientas/armar.py`, que actualiza la versión de `sw.js`.
+Después de un cambio: `node herramientas/probar_lector.js`, `node herramientas/probar_tapiz.js` y `python3 herramientas/armar.py`, que actualiza la versión de `sw.js`.
 
 ## Licencia
 

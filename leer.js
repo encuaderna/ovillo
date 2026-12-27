@@ -37,7 +37,9 @@ const Leer = (() => {
     for (let c = 0.7; c >= 0.2; c -= 0.02) {
       const x = x0 + an * c, cruza = a.filter(i => i.x < x - 2 && i.x + i.w > x + 2), iz = a.filter(i => i.x + i.w <= x + 2), de = a.filter(i => i.x >= x - 2);
       const n = g => g.reduce((s, i) => s + i.s.length, 0), filas = g => new Set(g.map(i => Math.round(i.y / 4))).size || 1;
-      if (cruza.length <= a.length * 0.06 && n(iz) / filas(iz) > 12 && n(de) / filas(de) > 18 && filas(iz) > 5 && filas(de) > 5) {
+      // texto corrido partido en trozos: a la altura de una misma línea, un lado sigue pegado al otro
+      const pegadas = iz.filter(i => x - i.x - i.w < i.h * 2.5 && de.some(j => Math.abs(j.y - i.y) < i.h * 0.45 && j.x - i.x - i.w < i.h * 0.9)).length;
+      if (pegadas <= filas(iz) * 0.12 && cruza.length <= a.length * 0.06 && n(iz) / filas(iz) > 12 && n(de) / filas(de) > 18 && filas(iz) > 5 && filas(de) > 5) {
         const tope = Math.max(...iz.map(i => i.y), ...de.map(i => i.y)), arriba = cruza.filter(i => i.y >= tope - 2), resto = cruza.filter(i => i.y < tope - 2);
         return [arriba, iz.concat(resto), de].filter(g => g.length).map(armar).join("\n\n");
       }
@@ -163,11 +165,28 @@ const Leer = (() => {
       });
       if (primera) est.nombre = est.archivo && !/^(img|dsc|image|foto|scan|photo|\d)/i.test(est.archivo) ? est.archivo : d.nombre || "Patrón nuevo";
     }
+    est.tapiz = est.noTapiz ? null : Tapiz.deTexto(est.texto);
     pintarRevision();
   }
   const ejemploAmbiguo = () => (Lector.limpiar(est.texto).split("\n").find(l => /\d/.test(l) && /\b(dc|tr|dtr)\b/i.test(l)) || "").trim().slice(0, 110);
   const MARCA = {cuadra: ["✓", "cuadra"], revisa: ["!", "revisar"], generada: ["≈", "sugerida"], sin: ["·", "sin verificar"]};
+  function pintarTapiz() { // las filas son tramos de color: se guarda como gráfico
+    const {g, avisos, puntoSeguro} = est.tapiz;
+    $("leerRevision").innerHTML = `<div class="tarjeta terra"><h2>2 · Es un tapiz de colores</h2><p>Armé el gráfico a partir de las filas escritas. Compáralo con el del patrón.</p>
+        <canvas id="rv_tapiz" role="img" aria-label="Gráfico armado desde el texto" style="max-width:100%;height:auto"></canvas>
+        <ul class="leyenda">${g.colores.map(c => `<li>${Tapices.chip(c.hex)} ${esc(c.nombre)}</li>`).join("")}</ul>
+        <p class="resumenLectura"><strong>${g.w} puntos × ${g.h} filas.</strong> ${avisos.length ? "" : `<span class="marca-cuadra">✓ Todas las filas suman ${g.w}</span>`}</p>
+        ${avisos.length ? `<div class="aviso"><strong>Por revisar:</strong><ul>${avisos.map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>` : ""}
+        <label for="rv_nombre">Nombre</label><input id="rv_nombre" class="ancho" value="${esc(est.nombre)}">
+        <label for="rv_punto">Punto${puntoSeguro ? "" : ' <span class="ayuda">No lo encontré en el texto: elígelo.</span>'}</label><select id="rv_punto">${Tapices.opPunto(g.punto)}</select>
+        <p class="ayuda">Los tonos son aproximados. Después puedes cambiarlos, corregir puntos y agregar tu muestra en «Editar».</p>
+        <button class="btn sec chico" id="rv_noTapiz">No es un tapiz: leerlo como patrón normal</button></div>
+      <details class="tarjeta"><summary><strong>Corregir el texto leído</strong></summary><textarea id="rv_texto" aria-label="Texto leído" style="min-height:16rem">${esc(est.texto)}</textarea><button class="btn sec" id="rv_releer">Volver a leer</button></details>
+      <div class="barraGuardar"><button class="btn" id="rv_guardar">Guardar y empezar a tejer</button></div>`;
+    Tapices.dibujar($("rv_tapiz"), g, Math.max(3, Math.min(12, ($("leerRevision").clientWidth - 100) / g.w))); $("rv_tapiz").style.height = "auto";
+  }
   function pintarRevision() {
+    if (est.tapiz) return pintarTapiz();
     const d = est.lectura, det = d.deteccion, n = d.pasos.length;
     if (!n) {
       $("leerRevision").innerHTML = `<div class="tarjeta terra"><h2>No encontré vueltas</h2><p>Busco líneas como <code>Rnd 1: 6 sc</code>, <code>Vuelta 1: 6 pb</code>, <code>V1:</code> o <code>1段目</code>. ${est.foto ? "La foto pudo quedar mal leída." : ""} Corrige el texto y vuelve a leer.</p>
@@ -205,7 +224,8 @@ const Leer = (() => {
   $("leerRevision").addEventListener("input", e => { if (e.target.id === "rv_nombre") est.nombre = e.target.value; });
   $("leerRevision").addEventListener("change", e => {
     const t = e.target, y = scrollY;
-    if (t.id === "rv_region") { est.region = t.value; est.rehacer = true; leer(); }
+    if (t.id === "rv_punto") { est.tapiz.g.punto = t.value; pintarTapiz(); }
+    else if (t.id === "rv_region") { est.region = t.value; est.rehacer = true; leer(); }
     else if (t.id === "rv_separar" || t.id === "rv_copias") { est[t.id.slice(3)] = t.checked; est.rehacer = true; leer(); }
     else if (t.dataset.sec != null) { t.checked ? est.fuera.delete(t.dataset.sec) : est.fuera.add(t.dataset.sec); const ab = [...document.querySelectorAll("#leerRevision details.pieza")].map(x => x.open); pintarRevision(); document.querySelectorAll("#leerRevision details.pieza").forEach((x, i) => x.open = ab[i]); }
     else return;
@@ -215,13 +235,14 @@ const Leer = (() => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.region) { est.region = b.dataset.region; est.rehacer = true; leer(); }
     if (b.id === "rv_releer") { est.texto = $("rv_texto").value; LS.set("ovillo.borrador", est.texto); est.rehacer = true; leer(); $("leerRevision").scrollIntoView({block: "start"}); }
+    if (b.id === "rv_noTapiz") { est.noTapiz = true; est.rehacer = true; leer(); }
     if (b.id === "rv_guardar") { b.disabled = true; b.textContent = "Guardando…"; await guardar(); }
   });
   async function guardar() {
     const d = est.lectura, id = nuevoId(), ahora = new Date().toISOString();
     const vueltas = d.pasos.filter(p => !est.fuera.has(p.seccion)).map(p => { const v = {titulo: p.titulo, texto: p.texto, recuento: p.recuento, control: p.control || ""}; if (p.seccion) v.seccion = p.seccion; if (p.original) v.original = p.original; if (p.aviso) v.aviso = p.aviso; if (p.suelto) v.suelto = true; return v; });
     const ami = /anillo m|am de/i.test(d.pasos.map(p => p.texto).join(" ")) && !vueltas.some(v => /^Fila/.test(v.titulo));
-    const p = {id, lib: false, nombre: (est.nombre || "").trim() || "Patrón nuevo", tipo: ami ? "Amigurumi" : "Otro", nivel: "", tecnica: "", forma: ami ? "amigurumi" : "libre", medidas: "", hilo: d.hilo, gancho: d.gancho, extras: "", muestra: {},
+    const p = est.tapiz ? {...Tapices.comoPatron(est.tapiz.g, est.nombre), id} : {id, lib: false, nombre: (est.nombre || "").trim() || "Patrón nuevo", tipo: ami ? "Amigurumi" : "Otro", nivel: "", tecnica: "", forma: ami ? "amigurumi" : "libre", medidas: "", hilo: d.hilo, gancho: d.gancho, extras: "", muestra: {},
       inicio: "", vueltas, acabados: "", variacion: "", notas: d.notas, region: d.region, creado: ahora, modificado: ahora};
     const a = misPatrones(); a.push(p);
     if (!guardarMis(a)) { msg("No se pudo guardar: el navegador bloquea el almacenamiento o está lleno.", "mal"); pintarRevision(); $("leerMsg").scrollIntoView(); return; }
@@ -259,5 +280,10 @@ const Leer = (() => {
   const zona = $("leerZona");
   ["dragover", "drop"].forEach(t => zona.addEventListener(t, e => { e.preventDefault(); if (t === "drop") recibir(e.dataTransfer.files); }));
   const b = LS.get("ovillo.borrador", ""); if (b) $("leerTexto").value = b;
-  return {originales, borrarOriginales, guardarOriginales};
+  /* una imagen, o la primera página de un PDF, como lienzo */
+  async function aLienzo(f, max) {
+    if (f.type !== "application/pdf" && !/\.pdf$/i.test(f.name)) return achicar(f, max);
+    if (!CON_LIB) throw new Error("sin lector de PDF"); return pagina(await abrirPdf(await f.arrayBuffer()), 1, max);
+  }
+  return {originales, borrarOriginales, guardarOriginales, aLienzo};
 })();

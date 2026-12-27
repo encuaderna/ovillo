@@ -9,7 +9,7 @@ const altoFijo = () => { const c = document.querySelector("header"); return getC
 
 function abrir(id) {
   vistaId = id; soltarPantalla(); if (!pintarVista()) return;
-  pintarContador(id); ir("vista", id.startsWith("lib-") ? "patrones" : "mis");
+  pintarContador(id); ir("vista", id.startsWith("lib-") ? "patrones" : "mis"); if (buscarPatron(id).grafico) Tapices.pintarGrafico(buscarPatron(id));
   if (progreso(id).length) window.scrollTo(0, scrollY + $("tejer").getBoundingClientRect().top - altoFijo() - 10);
 }
 function textoAncla(p) {
@@ -34,19 +34,23 @@ function hebra(t) {
   return /hebra trasera|\bblo\b/i.test(t) ? "Pincha solo la hebra de atrás de cada punto." : /hebra delantera|\bflo\b/i.test(t) && !/libre/i.test(t) ? "Pincha solo la hebra de adelante de cada punto." : "";
 }
 function pintarAhora(p) {
+  pintarLinea(p);
+  if (p.grafico) Tapices.pintarGrafico(p);
+}
+function pintarLinea(p) {
   const h = new Set(progreso(p.id)), i = primeraLibre(p, h), n = p.vueltas.length, pct = n ? Math.round(h.size / n * 100) : 0;
   const barra = `<div class="avance" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${h.size}"><i style="width:${pct}%"></i></div><p class="ayuda" id="avanceTxt">${h.size} de ${n} · ${pct} % · guardado</p>`;
   const el = $("ahora"); if (!el) return;
   if (!n) { el.innerHTML = "<p>Este patrón aún no tiene vueltas.</p>"; return; }
   if (i < 0) { el.innerHTML = `${barra}<h2>Terminaste todas las líneas</h2><p>${p.acabados ? "Sigue con los acabados, más abajo." : "Pieza lista."}</p><button class="btn sec" data-a="deshacer">Deshacer la última</button>`; return; }
-  const v = p.vueltas[i], l = lecturaLinea(p, i), reps = l ? Lector.repeticiones(l.nodos) : 0, g = LS.get("ovillo.repes." + p.id, {}), hechas = g.i === i ? g.n : 0;
+  const v = p.vueltas[i], l = p.grafico ? null : lecturaLinea(p, i), reps = l ? Lector.repeticiones(l.nodos) : 0, g = LS.get("ovillo.repes." + p.id, {}), hechas = g.i === i ? g.n : 0;
   const salto = Math.max(...h, -1) > i ? p.vueltas.filter((x, k) => k < Math.max(...h) && !h.has(k)).length : 0, aviso = hebra(`${v.titulo} ${v.texto}`), sig = p.vueltas.findIndex((x, k) => k > i && !h.has(k));
   el.innerHTML = `${barra}
     ${salto ? `<div class="aviso">Hay ${salto} ${salto === 1 ? "línea sin marcar" : "líneas sin marcar"} antes de la última que marcaste. <button class="btn chico" data-a="anteriores">Marcar las anteriores</button></div>` : ""}
     <p class="donde">${esc(v.seccion || "Ahora")}</p><h2 id="ahoraTitulo">${esc(v.titulo)}</h2>
-    <p class="instruccion">${esc(v.texto)}</p>
+    ${p.grafico ? Tapices.ahora(p, i, hechas) : `<p class="instruccion">${esc(v.texto)}</p>`}
     ${v.recuento != null && v.recuento !== "" ? `<p class="quedan"><strong>${esc(v.recuento)}</strong> puntos al terminar</p>` : ""}
-    ${aviso ? `<p class="control">${aviso}</p>` : ""}
+    ${aviso && !p.grafico ? `<p class="control">${aviso}</p>` : ""}
     ${reps ? `<div class="repes"><p id="repesT">Repeticiones: <strong>${hechas} de ${reps}</strong></p><div role="group" aria-labelledby="repesT">${Array.from({length: reps}, (_, k) => `<button data-rep="${k + 1}" aria-pressed="${k < hechas}" aria-label="Repetición ${k + 1}">${k < hechas ? "✓" : k + 1}</button>`).join("")}</div></div>` : ""}
     <div class="acciones"><button class="btn grandeBtn" data-a="hecha">✓ Hecha</button><button class="btn sec" data-a="deshacer"${h.size ? "" : " disabled"}>Deshacer</button></div>
     ${v.control ? `<p class="control">Punto de control: ${esc(v.control)}</p>` : ""}
@@ -84,10 +88,11 @@ function pintarVista() {
       ${p.region && p.notas ? `<h3>Lo que decía el patrón antes de la primera vuelta</h3><p style="white-space:pre-wrap">${esc(p.notas)}</p>` : ""}
     </details>
     ${p.inicio ? `<div class="tarjeta"><p style="margin:0"><strong>Inicio:</strong> ${esc(p.inicio)}</p></div>` : ""}
-    <div class="tejer${soloUna ? " solo" : ""}" id="tejer">
+    <div class="tejer${soloUna ? " solo" : ""}${p.grafico ? " conGrafico" : ""}" id="tejer">
       <aside class="tarjeta terra no-print" id="ahora" aria-label="Línea actual"></aside>
       <div class="lineas">
         <details class="tarjeta no-print" id="verOriginal" hidden><summary><strong>Ver el original</strong></summary><div id="originalImgs"></div></details>
+        ${p.grafico ? Tapices.tarjeta(p) : !p.lib && Tapiz.dePatron(p) ? `<div class="tarjeta salvia no-print"><p style="margin:0">Las filas de este patrón son tramos de color. Puedes verlo como gráfico y marcar tramo por tramo; tu avance se conserva.</p><button class="btn chico" id="aGrafico">Ver como gráfico de colores</button></div>` : ""}
         ${agrupadas ? `<div class="tarjeta salvia no-print"><p style="margin:0">Este patrón tiene vueltas agrupadas. Puedes separarlas para tachar una por una; tu avance se conserva.</p><button class="btn chico" id="separar">Separar las vueltas</button></div>` : ""}
         ${secs.map(s => { const hechas = s.i.filter(i => h.has(i)).length, filas = s.i.map(i => lineaHtml(p, i, h, notas)).join("");
           return s.t ? `<details class="tarjeta pieza" data-sec="${s.i[0]}"${s.i.includes(i0) || !h.size && s.i[0] === 0 ? " open" : ""}><summary><strong>${esc(s.t)}</strong> <span class="ayuda enlinea" data-cuenta="${s.i.join()}">${hechas} de ${s.i.length}</span></summary>${filas}</details>` : `<div class="tarjeta"><h2>Paso a paso</h2>${filas}</div>`; }).join("")}
@@ -102,6 +107,7 @@ function pintarVista() {
       ${p.lib ? '<button class="btn sec" id="copiarMio">Copiar a Mis patrones para editarlo</button>' : '<button class="btn sec" id="editarEste">Editar</button>'}
     </div>
     ${cajaConsulta(p.refs)}`;
+  $("contadorBarra").hidden = !!p.grafico; // en un gráfico, los tramos ya llevan la cuenta
   pintarAhora(p);
   if (!p.lib && typeof Leer !== "undefined") Leer.originales(p.id).then(a => {
     if (!a || !a.length || vistaId !== p.id || !$("verOriginal")) return;
@@ -177,10 +183,10 @@ $("vistaCuerpo").addEventListener("click", e => {
 });
 function imprimir(p) {
   const t = document.title, cerrados = [...document.querySelectorAll("#vistaCuerpo details:not([open]):not(.no-print)")];
-  cerrados.forEach(d => d.open = true);
+  cerrados.forEach(d => d.open = true); Tapices.paraImprimir(p, true);
   document.title = "Ovillo - " + p.nombre;
   window.print();
-  document.title = t; cerrados.forEach(d => d.open = false);
+  document.title = t; cerrados.forEach(d => d.open = false); Tapices.paraImprimir(p, false);
 }
 
 /* ---------- lectura: tamaño, espaciado y tema ---------- */
