@@ -9,7 +9,7 @@
     --fondo:#F7EFE4; --papel:#FFFBF5; --tinta:#33241B; --suave:#65503F;
     --terracota:#A9492A; --terracota-osc:#82361C; --terracota-claro:#F3DCCF;
     --salvia:#5F7353; --salvia-claro:#E4EADC; --ocre:#94661A; --ocre-claro:#F5E6C8;
-    --rosa-claro:#F6E1DA; --borde:#DCCAB6; --aviso:#FDF1D8; --aviso-borde:#B98A2E;
+    --rosa-claro:#F6E1DA; --borde:#DCCAB6; --campo:#fff; --boton:#A9492A; --boton-osc:#82361C; --sel:#5F7353; --marca:#A9492A; --pel:#8B1E1E; --aviso:#FDF1D8; --aviso-borde:#B98A2E;
     --radio:14px; --sombra:0 2px 0 rgba(80,50,30,.08), 0 6px 18px rgba(80,50,30,.06);
   }
   *{box-sizing:border-box}
@@ -31,7 +31,7 @@
   nav button{font:inherit;font-size:.98rem;min-height:46px;padding:.35rem .85rem;border:2px solid var(--borde);
     background:var(--papel);color:var(--tinta);border-radius:999px;cursor:pointer}
   nav button:hover{border-color:var(--terracota)}
-  nav button[aria-current="page"]{background:var(--terracota);border-color:var(--terracota);color:#fff;font-weight:bold}
+  nav button[aria-current="page"]{background:var(--boton);border-color:var(--boton);color:#fff;font-weight:bold}
   main{max-width:920px;margin:0 auto;padding:1rem 1rem 3rem}
   h1,h2,h3{line-height:1.2;font-weight:bold}
   h1{font-size:2rem;margin:.6rem 0 .8rem;color:var(--terracota-osc)}
@@ -43,50 +43,53 @@
   label{display:block;font-weight:bold;margin:.75rem 0 .2rem}
   .ayuda{font-weight:normal;color:var(--suave);font-size:.88rem;display:block}
   input,select,textarea{font:inherit;font-size:1.02rem;width:100%;max-width:24rem;min-height:48px;padding:.45rem .65rem;
-    border:2px solid #A89380;border-radius:10px;background:#fff;color:var(--tinta)}
+    border:2px solid #A89380;border-radius:10px;background:var(--campo);color:var(--tinta)}
   textarea{max-width:100%;min-height:80px;resize:vertical}
   input.ancho{max-width:100%}
   :focus-visible{outline:4px solid #E0A100;outline-offset:2px}
   .fila{display:flex;flex-wrap:wrap;gap:0 1.2rem}
   .fila > div{flex:1 1 13rem}
   .btn{font:inherit;font-size:1.02rem;min-height:52px;padding:.5rem 1.2rem;border-radius:12px;cursor:pointer;
-    background:var(--terracota);color:#fff;border:2px solid var(--terracota);font-weight:bold;margin:.8rem .5rem 0 0}
-  .btn:hover{background:var(--terracota-osc)}
-  .btn.sec{background:var(--papel);color:var(--terracota-osc)}
+    background:var(--boton);color:#fff;border:2px solid var(--boton);font-weight:bold;margin:.8rem .5rem 0 0}
+  .btn:hover{background:var(--boton-osc)}
+  .btn.sec{background:var(--papel);color:var(--terracota-osc);border-color:var(--terracota)}
   .btn.sec:hover{background:var(--terracota-claro)}
   .btn.chico{min-height:44px;font-size:.95rem;padding:.3rem .8rem;margin:.4rem .3rem 0 0}
-  .btn.peligro{background:var(--papel);color:#8B1E1E;border-color:#8B1E1E}
+  .btn.peligro{background:var(--papel);color:var(--pel);border-color:var(--pel)}
+  .btn:disabled{opacity:.45;cursor:default}
   .resultado{background:var(--terracota-claro);border-left:6px solid var(--terracota);padding:.8rem 1rem;margin-top:1rem;border-radius:10px}
   .resultado:empty{display:none}
   .grande{font-size:1.6rem;font-weight:bold;margin:.2rem 0}
   .aviso{background:var(--aviso);border:2px solid var(--aviso-borde);padding:.6rem .8rem;border-radius:10px;margin-top:.6rem}
   .control{background:var(--salvia-claro);border-left:5px solid var(--salvia);padding:.45rem .7rem;border-radius:8px;margin:.4rem 0 0;font-size:.95rem}
-  table{border-collapse:collapse;width:100%;margin-top:.5rem;background:#fff}
+  table{border-collapse:collapse;width:100%;margin-top:.5rem;background:var(--campo)}
   th,td{border:1px solid var(--borde);padding:.45rem .55rem;text-align:left;vertical-align:top}
   th{background:var(--ocre-claro)}
   .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
   .chips button{font:inherit;min-height:46px;padding:.35rem .85rem;border-radius:999px;border:2px solid var(--salvia);
     background:var(--papel);color:var(--tinta);cursor:pointer;font-size:.97rem}
-  .chips button[aria-pressed="true"]{background:var(--salvia);color:#fff;font-weight:bold}
-  details.tarjeta > summary{cursor:pointer;min-height:48px;padding:.2rem 0;list-style-position:outside}
+  .chips button[aria-pressed="true"]{background:var(--sel);color:#fff;font-weight:bold}
+  details.tarjeta > summary{cursor:pointer;min-height:48px;padding:.2rem 0;list-style-position:inside}
+  details.tarjeta{padding-top:.6rem;padding-bottom:.6rem}
   .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
   .ficha{background:var(--papel);border:1px solid var(--borde);border-radius:var(--radio);box-shadow:var(--sombra);
     padding:1rem;display:flex;flex-direction:column;gap:.3rem}
   .ficha .motivo{height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center}
   .ficha h3{margin:.3rem 0 0}
   .ficha p{margin:0;color:var(--suave);font-size:.93rem}
-  .etiqueta{display:inline-block;font-size:.8rem;padding:.05rem .5rem;border-radius:999px;background:var(--ocre-claro);color:#5C3F0E;margin-right:.3rem}
+  .etiqueta{display:inline-block;font-size:.8rem;padding:.05rem .5rem;border-radius:999px;background:var(--ocre-claro);color:var(--etq,#5C3F0E);margin-right:.3rem}
   .vuelta{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem 0;border-bottom:1px dashed var(--borde)}
   .vuelta input[type=checkbox]{width:32px;height:32px;min-height:32px;flex:none;margin-top:.1rem;accent-color:var(--salvia)}
-  .vuelta.hecha .texto{color:var(--suave);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
-  .vuelta .rec{font-weight:bold;color:var(--terracota-osc);white-space:nowrap}
+  .vuelta.hecha .texto{color:var(--suave);text-decoration:line-through;text-decoration-thickness:2px}
+  .vuelta .texto{margin:0;font-weight:normal;flex:1;cursor:pointer}
+  .rec{font-weight:bold;color:var(--terracota-osc);white-space:nowrap}
   .ancla{background:var(--ocre-claro);border:2px solid var(--ocre);border-radius:10px;padding:.6rem .9rem;font-weight:bold}
   .simbolos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem}
-  .simbolo{display:flex;gap:.6rem;align-items:center;background:#fff;border:1px solid var(--borde);border-radius:10px;padding:.5rem}
+  .simbolo{display:flex;gap:.6rem;align-items:center;background:var(--campo);border:1px solid var(--borde);border-radius:10px;padding:.5rem}
   .simbolo svg{width:44px;height:44px;flex:none;color:var(--terracota-osc)}
   .simbolo small{color:var(--suave);display:block}
   .paleta{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
-  .paleta button{font:inherit;min-height:48px;min-width:48px;border:2px solid var(--borde);background:#fff;border-radius:10px;cursor:pointer;
+  .paleta button{font:inherit;min-height:48px;min-width:48px;border:2px solid var(--borde);background:var(--campo);border-radius:10px;cursor:pointer;
     display:flex;align-items:center;gap:.25rem;padding:.2rem .5rem;color:var(--tinta)}
   .paleta svg{width:28px;height:28px;color:var(--terracota-osc)}
   .ref{padding:.55rem 0;border-bottom:1px dashed var(--borde)}
@@ -96,7 +99,7 @@
   .consulta{background:var(--salvia-claro);border:1px solid #B9C6AE;border-radius:12px;padding:.7rem 1rem;margin-top:1rem}
   .consulta h3{margin-top:0;color:var(--salvia)}
   .consulta ul{margin:.3rem 0;padding-left:1.2rem}
-  .filaeditor{border:1px solid var(--borde);border-radius:12px;padding:.6rem .8rem;margin:.6rem 0;background:#fff}
+  .filaeditor{border:1px solid var(--borde);border-radius:12px;padding:.6rem .8rem;margin:.6rem 0;background:var(--campo)}
   .filaeditor .info{font-size:.92rem;margin-top:.3rem}
   .hero{background:var(--papel);border-radius:22px;padding:1.4rem 1.4rem 1.2rem;border:1px solid var(--borde);box-shadow:var(--sombra);
     display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
@@ -108,24 +111,66 @@
   .contador span{font-weight:bold;color:var(--terracota-osc)}
   .contador output{font-size:2.2rem;font-weight:bold;min-width:3.5rem;text-align:center}
   .contador button{font:inherit;font-weight:bold;min-height:56px;min-width:64px;border-radius:12px;border:2px solid var(--terracota);background:var(--papel);color:var(--terracota-osc);cursor:pointer;font-size:1.2rem}
-  .contador button.mas{background:var(--terracota);color:#fff;min-width:110px;font-size:1.5rem}
+  .contador button.mas{background:var(--boton);color:#fff;min-width:110px;font-size:1.5rem}
   .contador button.cero{font-size:.9rem;min-width:auto;padding:0 .7rem}
   @media (max-width:700px){
     nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.3rem}
     nav button{flex:none}
     .marca{margin-bottom:.25rem}
   }
+  /* contador compacto */
+  .contador span{font-size:.9rem} .contador output{font-size:1.7rem;min-width:2.6rem} .contador button{min-height:48px;min-width:54px} .contador button.mas{min-width:84px;font-size:1.25rem}
+  /* leer y tejer */
+  .donde{margin:.2rem 0 0;color:var(--suave);font-weight:bold}
+  .instruccion{font-size:1.35rem;line-height:1.45;margin:.3rem 0;overflow-wrap:anywhere}
+  .quedan{margin:.2rem 0;font-size:1.05rem} .quedan strong{font-size:1.5rem;color:var(--terracota-osc)}
+  .avance{height:12px;border-radius:9px;background:var(--borde);overflow:hidden} .avance i{display:block;height:100%;background:var(--sel)}
+  .acciones{display:flex;gap:.6rem;flex-wrap:wrap} .acciones .btn{margin-right:0} .grandeBtn{flex:1 1 9rem;min-height:62px;font-size:1.25rem}
+  .repes p{margin:.5rem 0 .3rem} .repes div{display:flex;flex-wrap:wrap;gap:.35rem}
+  .repes button{font:inherit;font-weight:bold;width:48px;height:48px;border-radius:10px;border:2px solid var(--salvia);background:var(--papel);color:var(--tinta);cursor:pointer}
+  .repes button[aria-pressed="true"]{background:var(--sel);color:#fff}
+  .explica{margin-top:.7rem;border-top:1px dashed var(--borde);padding-top:.3rem} .explica summary{min-height:44px;cursor:pointer;font-weight:bold;padding:.5rem 0}
+  .calma{list-style:none;margin:0;padding:0} .calma .calma{padding-left:1rem;border-left:4px solid var(--salvia-claro);margin:.2rem 0 .2rem .3rem;flex-basis:100%}
+  .calma li{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .5rem;padding:.2rem 0} .calma li>span{flex:1 1 60%} .calma svg{width:30px;height:30px;flex:none;color:var(--terracota-osc)}
+  .original{color:var(--suave);font-size:.93rem;margin:.1rem 0;overflow-wrap:anywhere} .nota{display:block;color:var(--salvia);font-size:.93rem}
+  .chicoL{font-size:.93rem} .opcion{display:flex;gap:.6rem;align-items:center;font-weight:normal;min-height:46px;margin:.2rem 0;cursor:pointer}
+  .opcion input{width:28px;height:28px;min-height:28px;flex:none;accent-color:var(--sel)}
+  .oculto{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none} .oculto:focus-visible+*,label:has(+.oculto:focus-visible){outline:4px solid #E0A100;outline-offset:2px}
+  .enlinea{display:inline} .pieza>summary{font-size:1.1rem} .pieza.fuera{opacity:.7}
+  .tejer.solo .lineas>.pieza,.tejer.solo .lineas>.tarjeta:not(#verOriginal),.tejer.solo #reiniciar{display:none}
+  #originalImgs img{display:block;width:100%;height:auto;margin:.6rem 0;border:1px solid var(--borde);border-radius:8px}
+  .leida{border-bottom:1px dashed var(--borde);padding:.5rem 0} .leida p{margin:.1rem 0} .leida.revisa{border-left:6px solid var(--aviso-borde);padding-left:.7rem}
+  [class^="marca-"]{font-size:.85rem;white-space:nowrap;color:var(--suave)} .marca-cuadra{color:var(--salvia)} .marca-revisa{color:var(--pel);font-weight:bold}
+  .resumenLectura span{margin-right:.7rem;font-size:.95rem}
+  .barraGuardar{position:sticky;bottom:0;background:var(--papel);border:2px solid var(--boton);border-radius:16px;padding:.5rem .7rem;z-index:5} .barraGuardar .btn{width:100%;margin:0}
+  code{overflow-wrap:anywhere}
+  .marca{position:relative} #lecturaBtn{margin-left:auto;font:inherit;font-weight:bold;min-width:48px;min-height:44px;border-radius:10px;border:2px solid var(--borde);background:var(--papel);color:var(--tinta);cursor:pointer}
+  #lecturaCaja{border-top:1px solid var(--borde);margin-bottom:.4rem;padding:.4rem 0} #lecturaCaja .chips{margin:.2rem 0 .4rem;align-items:center}
+  html[data-tam="0"]{font-size:17px} html[data-tam="2"]{font-size:22px} html[data-tam="3"]{font-size:26px}
+  html[data-esp="si"] body{letter-spacing:.05em;word-spacing:.16em;line-height:1.8;font-family:Verdana,"DejaVu Sans",Arial,sans-serif}
+  html[data-tema="oscuro"]{color-scheme:dark;--fondo:#1E1713;--papel:#2B211B;--tinta:#F3E9DD;--suave:#CDB9A5;--terracota:#D98A6B;--terracota-osc:#F0B196;--terracota-claro:#4A2E22;
+    --salvia:#A9C09B;--salvia-claro:#36402F;--ocre:#D3A552;--ocre-claro:#453620;--rosa-claro:#4A332C;--borde:#5B4839;--aviso:#453717;--aviso-borde:#D3A552;--campo:#221A15;--sel:#54684A;--pel:#F2A09A;--etq:#F5E0B5}
+  @media (min-width:1000px){
+    main:has(#vista:not([hidden])){max-width:1240px}
+    .tejer{display:grid;grid-template-columns:minmax(380px,5fr) 6fr;gap:1.2rem;align-items:start}
+    #ahora{position:sticky;top:8.2rem;max-height:calc(100vh - 14rem);overflow:auto}
+  }
+  @media (max-width:480px){ main{padding:.8rem .7rem 2rem} .tarjeta{padding:.9rem .9rem} h1{font-size:1.6rem} .contador span,.contador .cero{display:none} .contador{padding:.3rem .5rem} .marca span{display:none} th,td{padding:.35rem .4rem;overflow-wrap:anywhere} }
+  @media (max-width:700px){ body:has(#vista:not([hidden])) header{position:static} .instruccion{font-size:1.25rem} }
+  @media (max-height:520px){ header{position:static} .contador{position:static} #ahora{position:static;max-height:none} }
   [hidden]{display:none!important}
   @media print{
     @page{margin:15mm}
     html{font-size:12pt}
     body{background:#fff}
     header,.no-print,.btn,.consulta{display:none!important}
+    .tejer{display:block} .tejer.solo .lineas>.pieza,.tejer.solo .lineas>.tarjeta:not(#verOriginal){display:block} .tejer .lineas>.pieza{break-inside:auto}
     main{padding:0;max-width:none}
     .tarjeta,.ficha{box-shadow:none;border:1px solid #bbb;break-inside:avoid}
     .vuelta{break-inside:avoid}
     .vuelta input[type=checkbox]{width:16px;height:16px;min-height:16px}
     .vuelta.hecha .texto{text-decoration:none;color:#000}
+    html[data-tema]{--fondo:#fff;--papel:#fff;--tinta:#000;--suave:#333;--campo:#fff;--terracota-osc:#82361C;--ocre-claro:#F5E6C8;--etq:#5C3F0E;--salvia-claro:#E4EADC;--borde:#bbb;color-scheme:light}
   }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -140,9 +185,16 @@
   <p class="marca">
     <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#A9492A"/><path d="M8 14c8 2 16 8 22 18M6 21c10 0 18 6 21 14M12 8c6 6 12 14 14 24M24 5c-2 8 0 18 4 26" stroke="#F7EFE4" stroke-width="1.8" fill="none"/><path d="M34 30c3 3 5 4 6 4" stroke="#A9492A" stroke-width="2" fill="none"/></svg>
     <b>Ovillo</b> <span>crochet desde cero</span>
+    <button id="lecturaBtn" aria-expanded="false" aria-controls="lecturaCaja" aria-label="Tamaño de letra y tema">Aa</button>
   </p>
+  <div id="lecturaCaja" hidden>
+    <div class="chips" role="group" aria-label="Tamaño de letra">Letra: <button data-tam-op="0">Chica</button><button data-tam-op="1">Media</button><button data-tam-op="2">Grande</button><button data-tam-op="3">Muy grande</button></div>
+    <div class="chips" role="group" aria-label="Tema">Tema: <button data-tema-op="claro">Claro</button><button data-tema-op="oscuro">Oscuro</button><button data-tema-op="sistema">Como el dispositivo</button></div>
+    <label class="opcion"><input type="checkbox" id="espOp"> Más espacio entre letras y líneas</label>
+  </div>
   <nav aria-label="Secciones">
     <button data-ir="inicio">Inicio</button>
+    <button data-ir="leer">Leer patrón</button>
     <button data-ir="calculadoras">Calculadoras</button>
     <button data-ir="patrones">Patrones</button>
     <button data-ir="freeform">Freeform</button>
@@ -154,6 +206,7 @@
 </header>
 
 <main>
+<div class="aviso no-print" id="nueva" hidden>Hay una versión nueva de Ovillo. Tus patrones y avances se conservan. <button class="btn chico" onclick="location.reload()">Actualizar</button></div>
 <!-- ============ INICIO ============ -->
 <section id="inicio" class="pagina">
   <div class="hero">
@@ -166,7 +219,8 @@
     <div style="flex:1 1 16rem">
       <h1>Teje sin perder la cuenta.</h1>
       <p>Lee un patrón, calcula la lana que necesitas y diseña los tuyos. Las cuentas se adaptan a tu tensión, tu lana y tu talla. Funciona sin internet; lo que guardas queda en este dispositivo.</p>
-      <button class="btn" data-ir="calculadoras">Empezar por las calculadoras</button>
+      <button class="btn" data-ir="leer">Leer un patrón mío</button>
+      <button class="btn sec" data-ir="calculadoras">Calculadoras</button>
       <button class="btn sec" data-ir="patrones">Ver patrones</button>
     </div>
   </div>
@@ -175,6 +229,30 @@
     <h2>Si estás empezando</h2>
     <p>Teje un cuadradito de muestra de 10 × 10 cm, cuenta puntos y vueltas, y anótalos en «Mi muestra» (en Calculadoras). Todas las calculadoras parten de ahí. Después guárdalo como tu primer patrón en «Mis patrones».</p>
   </div>
+</section>
+
+<!-- ============ LEER UN PATRÓN ============ -->
+<section id="leer" class="pagina" hidden>
+  <h1>Leer un patrón</h1>
+  <p>Sube un patrón en inglés (US o UK), japonés o español. Ovillo reconoce la nomenclatura, lo pasa a español y lo ordena línea por línea para que taches lo que vas tejiendo.</p>
+  <div class="tarjeta terra" id="leerZona"><h2>1 · Trae tu patrón</h2>
+    <label class="btn" for="leerArchivo" style="display:inline-flex;align-items:center">Subir archivo o fotos</label>
+    <input type="file" id="leerArchivo" class="oculto" multiple accept=".pdf,.docx,.txt,.md,image/*,application/pdf,text/plain">
+    <label class="btn sec" for="leerCamara" style="display:inline-flex;align-items:center">Tomar foto</label>
+    <input type="file" id="leerCamara" class="oculto" accept="image/*" capture="environment">
+    <span class="ayuda">PDF, Word, texto o foto. El archivo no sale de tu dispositivo.</span>
+    <label for="leerTexto">O pega el texto aquí</label>
+    <textarea id="leerTexto" style="min-height:7rem" placeholder="Rnd 1: 6 sc in magic ring (6)&#10;Rnd 2: inc x 6 (12)"></textarea>
+    <button class="btn" id="leerPegar">Leer este texto</button>
+    <details class="explica"><summary>Tengo solo el gráfico japonés</summary>
+      <p>Los patrones japoneses de amigurumi suelen traer un gráfico y el número de puntos por vuelta. Anota esos números, una pieza por línea. «18x3» significa tres vueltas de 18.</p>
+      <label for="leerPuntos">Puntos por vuelta</label><textarea id="leerPuntos" placeholder="cabeza: 6, 12, 18, 18x3, 12, 6&#10;oreja (2): 6, 12, 12"></textarea>
+      <button class="btn sec" id="leerGrafico">Escribir las instrucciones</button>
+      <span class="ayuda">Reparto los aumentos en forma pareja. El gráfico manda si los pone en otro lugar.</span></details>
+  </div>
+  <div id="leerMsg" role="status"></div>
+  <div id="leerFoto"></div>
+  <div id="leerRevision"></div>
 </section>
 
 <section id="calculadoras" class="pagina" hidden>
@@ -354,6 +432,7 @@
   <div class="tarjeta ocre">
     <h2>Diccionario de 16 símbolos</h2>
     <div class="aviso">En inglés, <strong>dc</strong> es punto alto en EE. UU. y punto bajo en el Reino Unido. Si el patrón usa <strong>sc</strong> o <strong>hdc</strong>, es US; si usa <strong>htr</strong> o <strong>dtr</strong> y no aparece sc, es UK.</div>
+    <p class="ayuda">En patrones japoneses: 段 = vuelta, 目 = punto, 回 = veces, 増減なし = sin aumentos ni disminuciones, 編み図 = gráfico.</p>
     <div class="simbolos" id="diccionario" style="margin-top:.8rem"></div>
   </div>
   <div id="consultaDiagramas"></div>
@@ -363,11 +442,12 @@
 <section id="mis" class="pagina" hidden>
   <h1>Mis patrones</h1>
   <div id="misLista">
-    <button class="btn" id="nuevoPatron">+ Nuevo patrón</button>
+    <button class="btn" data-ir="leer">Leer un patrón</button>
+    <button class="btn sec" id="nuevoPatron">+ Escribir uno nuevo</button>
     <div class="rejilla" id="misTarjetas" style="margin-top:1rem"></div>
     <div class="tarjeta rosa" style="margin-top:1.2rem">
       <h2>Copia de seguridad</h2>
-      <p>Tus patrones, lanas y bitácora están guardados en este navegador. Descarga una copia de vez en cuando y guárdala en tu computador o en la nube. También sirve para pasar los patrones a otro dispositivo.</p>
+      <p>Tus patrones, lanas y bitácora están guardados en este navegador. Descarga una copia de vez en cuando y guárdala en tu computador o en la nube. También sirve para pasar los patrones y el avance a otro dispositivo. Las fotos y páginas originales no van en la copia.</p>
       <button class="btn" id="exportar">Descargar todos mis patrones</button>
       <label class="btn sec" for="importar" style="display:inline-block">Cargar una copia</label>
       <input type="file" id="importar" accept=".json,application/json" hidden>
@@ -397,6 +477,7 @@
 </section>
 </main>
 
+<script src="lector.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -808,7 +889,8 @@ function ir(p, marca) {
   document.querySelectorAll(".pagina").forEach(s => s.hidden = s.id !== p);
   const m = marca || p;
   document.querySelectorAll("nav button").forEach(b => b.dataset.ir === m ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  if (p !== "vista") LS.set("ovillo.pagina", p);
+  const activo = document.querySelector('nav [aria-current="page"]'); if (activo) activo.parentNode.scrollLeft = activo.offsetLeft - 60;
+  if (p !== "vista") { LS.set("ovillo.pagina", p); if (typeof soltarPantalla === "function") soltarPantalla(); }
   if (p === "inicio") pintarRetomar();
   if (p === "mis") { $("editor").hidden = true; $("misLista").hidden = false; pintarMis(); }
   if (p === "patrones") pintarBiblioteca();
@@ -896,97 +978,11 @@ function pintarRetomar() {
   if (!enCurso.length) { $("retomar").innerHTML = ""; return; }
   $("retomar").innerHTML = `<div class="tarjeta terra"><h2>Retomar</h2>${enCurso.map(p => {
     const h = new Set(progreso(p.id)), i = p.vueltas.findIndex((v, k) => !h.has(k));
-    return `<p class="ancla">${esc(p.nombre)}: quedaste en ${esc(p.vueltas[i].titulo)}. <button class="btn chico" data-abrir="${p.id}">Seguir</button></p>`;
+    return `<p class="ancla">${esc(p.nombre)}: quedaste en ${esc(nombreLinea(p.vueltas[i]))}. <button class="btn chico" data-abrir="${p.id}">Seguir</button></p>`;
   }).join("")}</div>`;
 }
 
-/* ---------- vista de un patrón ---------- */
-let vistaId = null;
-function abrir(id) { vistaId = id; if (!pintarVista()) return; pintarContador(id); ir("vista", id.startsWith("lib-") ? "patrones" : "mis"); }
-function textoAncla(p) {
-  const h = new Set(progreso(p.id)), n = p.vueltas.length, i = p.vueltas.findIndex((v, k) => !h.has(k));
-  if (!n) return "Este patrón aún no tiene vueltas.";
-  if (!h.size) return `Aún no empiezas. Primer paso: ${p.inicio ? "inicio y " : ""}${p.vueltas[0].titulo}.`;
-  if (i === -1) return "Terminaste todas las vueltas. Sigue con los acabados.";
-  return `Quedaste en: ${p.vueltas[i].titulo} (${h.size} de ${n} hechas).`;
-}
-function pintarVista() {
-  const p = buscarPatron(vistaId);
-  if (!p) { ir("patrones"); return false; }
-  const h = new Set(progreso(p.id)), m = p.muestra || {};
-  const filaT = (t, v) => v ? `<tr><th scope="row">${t}</th><td>${esc(v)}</td></tr>` : "";
-  const textoMuestra = m.pts ? `${fmt(num(m.pts))} puntos × ${fmt(num(m.vtas))} vueltas = 10 cm${m.punto ? ", en " + NOMBRE_PUNTO[m.punto] : ""}. ${m.texto || ""}` : (m.texto || "Sin muestra anotada.");
-  $("vistaCuerpo").innerHTML = `
-    <p><span class="etiqueta">${esc(p.tipo || "Otro")}</span>${p.nivel ? `<span class="etiqueta">${esc(p.nivel)}</span>` : ""}${p.lib ? "" : '<span class="etiqueta">Mío</span>'}</p>
-    <h1>${esc(p.nombre)}</h1>
-    <p class="ancla no-print" id="anclaTxt">${esc(textoAncla(p))}</p>
-    <div class="tarjeta"><h2>1 · Resumen y materiales</h2><table>
-      ${filaT("Nivel", p.nivel)}${filaT("Técnica", p.tecnica)}${filaT("Medidas", p.medidas)}${filaT("Hilo", p.hilo)}${filaT("Gancho", p.gancho)}${filaT("Extras", p.extras)}
-    </table></div>
-    <div class="tarjeta"><h2>2 · Abreviaturas</h2><p>${ABREV_BASE}</p></div>
-    <div class="tarjeta"><h2>3 · Muestra de tensión</h2><p>${esc(textoMuestra)}</p>
-      ${m.pts ? '<button class="btn chico sec no-print" id="compararMuestra">Comparar con mi muestra</button>' : ""}</div>
-    <div class="tarjeta"><h2>4 · Paso a paso</h2>
-      ${p.inicio ? `<p><strong>Inicio:</strong> ${esc(p.inicio)}</p>` : ""}
-      ${p.vueltas.map((v, i) => `<div class="vuelta${h.has(i) ? " hecha" : ""}" id="fv_${i}">
-        <input type="checkbox" id="v_${i}" data-v="${i}"${h.has(i) ? " checked" : ""}>
-        <label for="v_${i}" class="texto" style="margin:0;font-weight:normal;flex:1"><strong>${esc(v.titulo)}:</strong> ${esc(v.texto)}
-          ${v.recuento != null && v.recuento !== "" ? ` <span class="rec">[${esc(v.recuento)}]</span>` : ""}
-          ${v.control ? `<span class="control" style="display:block">Punto de control: ${esc(v.control)}</span>` : ""}</label></div>`).join("")}
-      <button class="btn no-print" id="marcarSig">Marcar la siguiente</button>
-      <button class="btn sec no-print" id="reiniciar">Reiniciar progreso</button>
-    </div>
-    ${p.acabados ? `<div class="tarjeta"><h2>5 · Acabados y montaje</h2><p>${esc(p.acabados)}</p></div>` : ""}
-    ${p.variacion ? `<div class="tarjeta salvia"><h2>Variación para explorar</h2><p>${esc(p.variacion)}</p></div>` : ""}
-    ${p.notas ? `<div class="tarjeta"><h2>Notas</h2><p style="white-space:pre-wrap">${esc(p.notas)}</p></div>` : ""}
-    <div class="no-print">
-      <button class="btn" id="imprimir">Imprimir o guardar en PDF</button>
-      ${p.lib ? '<button class="btn sec" id="copiarMio">Copiar a Mis patrones para editarlo</button>' : '<button class="btn sec" id="editarEste">Editar</button>'}
-    </div>
-    ${cajaConsulta(p.refs)}`;
-  return true;
-}
-$("vistaCuerpo").addEventListener("change", e => {
-  const c = e.target.closest("[data-v]"); if (!c) return;
-  const p = buscarPatron(vistaId), i = +c.dataset.v, h = new Set(progreso(p.id));
-  c.checked ? h.add(i) : h.delete(i);
-  guardarProgreso(p.id, [...h].sort((a, b) => a - b));
-  $("fv_" + i).classList.toggle("hecha", c.checked);
-  $("anclaTxt").textContent = textoAncla(p);
-});
-$("vistaCuerpo").addEventListener("click", e => {
-  const id = e.target.id, p = buscarPatron(vistaId);
-  if (id === "marcarSig") {
-    const h = new Set(progreso(p.id)), i = p.vueltas.findIndex((v, k) => !h.has(k));
-    if (i < 0) return;
-    h.add(i); guardarProgreso(p.id, [...h].sort((a, b) => a - b));
-    $("v_" + i).checked = true; $("fv_" + i).classList.add("hecha"); $("anclaTxt").textContent = textoAncla(p);
-    const sig = $("fv_" + (i + 1)); if (sig) sig.scrollIntoView({block: "center"});
-  }
-  if (id === "reiniciar" && confirm("¿Desmarcar todas las vueltas de este patrón?")) { guardarProgreso(p.id, []); pintarVista(); }
-  if (id === "imprimir") imprimir(p);
-  if (id === "copiarMio") {
-    const copia = JSON.parse(JSON.stringify(p));
-    Object.assign(copia, {id: nuevoId(), lib: false, nombre: p.nombre + " (mi versión)", creado: new Date().toISOString(), modificado: new Date().toISOString()});
-    const a = misPatrones(); a.push(copia); guardarMis(a);
-    ir("mis"); editar(copia.id);
-  }
-  if (id === "editarEste") { ir("mis"); editar(p.id); }
-  if (id === "compararMuestra") {
-    const m = p.muestra;
-    $("g_pts").value = m.pts; $("g_vtas").value = m.vtas || "";
-    $("g_lpts").value = [...new Set(p.vueltas.map(v => num(v.recuento)).filter(Number.isFinite))].join(", ");
-    ir("calculadoras");
-    document.querySelector('[data-calc="c_tension"]').click();
-    $("c_tension").scrollIntoView({block: "start"});
-  }
-});
-function imprimir(p) {
-  const t = document.title;
-  document.title = "Ovillo - " + p.nombre;
-  window.print();
-  document.title = t;
-}
+/* La vista de un patrón está en tejer.js y el lector en lector.js y leer.js */
 
 /* ---------- lector de diagramas ---------- */
 const AMBIG = new Set(["dc", "tr", "htr", "dtr", "dcdostog", "trdostog", "dcinc", "revdc"]);
@@ -1105,8 +1101,9 @@ $("lec_traducir").addEventListener("click", () => {
   if (filas) html += `<table><thead><tr><th>Símbolo</th><th>Cantidad</th><th>Punto</th><th>Abreviaturas</th></tr></thead><tbody>${filas}</tbody></table>`;
   $("lec_res").innerHTML = html;
 });
+const SIMB_JA = {cad: "鎖編み (くさり)", pd: "引き抜き編み", pb: "細編み", mpa: "中長編み", pa: "長編み", pad: "長々編み", aum: "細編み2目編み入れる · 増し目", dism: "細編み2目一度 · 減らし目", dismpa: "長編み2目一度", am: "わの作り目", ht: "すじ編み", rpa: "長編み表引き上げ編み", puff: "中長編み玉編み", pop: "パプコーン編み", cangrejo: "バック細編み"};
 function pintarDiccionario() {
-  $("diccionario").innerHTML = SIMB.map(s => `<div class="simbolo">${svg(s.svg)}<div><b>${esc(s.es)}</b><small>${esc(s.ab)} · US ${esc(s.us)} · UK ${esc(s.uk)}</small></div></div>`).join("");
+  $("diccionario").innerHTML = SIMB.map(s => `<div class="simbolo">${svg(s.svg)}<div><b>${esc(s.es)}</b><small>${esc(s.ab)} · US ${esc(s.us)} · UK ${esc(s.uk)}</small>${SIMB_JA[s.id] ? `<small lang="ja">${SIMB_JA[s.id]}</small>` : ""}</div></div>`).join("");
   $("consultaDiagramas").innerHTML = cajaConsulta(["leer"]);
 }
 
@@ -1134,7 +1131,7 @@ $("misTarjetas").addEventListener("click", e => {
   if (b.dataset.borrar) {
     const p = a.find(x => x.id === b.dataset.borrar);
     if (confirm(`¿Borrar «${p.nombre}»? No se puede deshacer, salvo que tengas una copia descargada.`)) {
-      guardarMis(a.filter(x => x.id !== p.id)); try { localStorage.removeItem("ovillo.progreso." + p.id); } catch (err) {}
+      guardarMis(a.filter(x => x.id !== p.id)); ["progreso", "notas", "repes", "ultima", "contador"].forEach(k => { try { localStorage.removeItem(`ovillo.${k}.${p.id}`); } catch (err) {} }); Leer.borrarOriginales(p.id);
       pintarMis();
     }
   }
@@ -1169,6 +1166,7 @@ function editar(id, base) {
     acabados: "", variacion: "", notas: ""
   }, base || {})));
   ed.muestra = ed.muestra || {};
+  if (id) ed.vueltas.forEach((v, i) => v._o = i);
   $("misLista").hidden = true; $("editor").hidden = false;
   pintarEditor(); window.scrollTo(0, 0);
 }
@@ -1222,6 +1220,7 @@ function pintarVueltasEditor() {
       <div style="flex:2 1 12rem"><label for="ev_t_${i}">Título</label><input id="ev_t_${i}" data-i="${i}" data-k="titulo" value="${esc(v.titulo)}"></div>
       <div style="flex:1 1 8rem"><label for="ev_r_${i}">Recuento</label><input id="ev_r_${i}" data-i="${i}" data-k="recuento" inputmode="numeric" value="${esc(v.recuento == null ? "" : v.recuento)}"></div>
     </div>
+    ${v.seccion != null ? `<label for="ev_s_${i}">Pieza</label><input id="ev_s_${i}" data-i="${i}" data-k="seccion" value="${esc(v.seccion)}">` : ""}
     <label for="ev_x_${i}">Instrucción</label><textarea id="ev_x_${i}" data-i="${i}" data-k="texto">${esc(v.texto)}</textarea>
     <label for="ev_c_${i}">Punto de control <span class="ayuda">opcional: qué revisar al terminar</span></label><input id="ev_c_${i}" data-i="${i}" data-k="control" class="ancho" value="${esc(v.control || "")}">
     <div class="info" id="ev_info_${i}">${infoVuelta(i)}</div>
@@ -1275,7 +1274,7 @@ $("editor").addEventListener("click", e => {
   if (b.dataset.accion === "quitar" && confirm("¿Quitar esta vuelta?")) { ed.vueltas.splice(i, 1); pintarVueltasEditor(); }
   if (b.id === "e_agregar") {
     const ult = ed.vueltas[ed.vueltas.length - 1];
-    ed.vueltas.push({titulo: `Vuelta ${ed.vueltas.length + 1}`, texto: "", recuento: ult ? ult.recuento : ""});
+    ed.vueltas.push({titulo: `Vuelta ${ed.vueltas.length + 1}`, texto: "", recuento: ult ? ult.recuento : "", ...(ult && ult.seccion ? {seccion: ult.seccion} : {})});
     pintarVueltasEditor(); $("ev_x_" + (ed.vueltas.length - 1)).focus();
   }
   if (b.id === "usarMuestra") {
@@ -1291,6 +1290,12 @@ $("editor").addEventListener("click", e => {
     ed.vueltas = ed.vueltas.filter(v => String(v.texto).trim() || String(v.titulo).trim());
     ed.vueltas.forEach(v => { const r = num(v.recuento); v.recuento = Number.isFinite(r) ? r : null; });
     const a = misPatrones(), ahora = new Date().toISOString();
+    if (ed.id) { // el avance y las notas siguen a cada vuelta aunque cambie de lugar
+      const h = new Set(progreso(ed.id)), n0 = LS.get("ovillo.notas." + ed.id, {}), n1 = {};
+      guardarProgreso(ed.id, ed.vueltas.map((v, i) => h.has(v._o) ? i : -1).filter(i => i >= 0));
+      ed.vueltas.forEach((v, i) => { if (n0[v._o]) n1[i] = n0[v._o]; }); LS.set("ovillo.notas." + ed.id, n1); LS.set("ovillo.repes." + ed.id, {}); LS.set("ovillo.ultima." + ed.id, null);
+    }
+    ed.vueltas.forEach(v => { delete v._o; });
     if (!ed.id) { ed.id = nuevoId(); ed.creado = ahora; }
     ed.modificado = ahora; ed.lib = false;
     const k = a.findIndex(x => x.id === ed.id);
@@ -1305,6 +1310,7 @@ $("exportar").addEventListener("click", () => {
   const pats = misPatrones();
   const datos = {app: "Ovillo", version: 2, exportado: new Date().toISOString(), muestra: LS.get(ALM, null), patrones: pats,
     progreso: Object.fromEntries([...pats, ...BIBLIOTECA].map(p => [p.id, progreso(p.id)]).filter(([k, v]) => v.length)),
+    notasLinea: Object.fromEntries([...pats, ...BIBLIOTECA].map(p => [p.id, LS.get("ovillo.notas." + p.id, {})]).filter(([k, v]) => Object.keys(v).length)),
     lanas: lanas(), bitacora: bitacora(), rutaFreeform: LS.get("ovillo.ffruta", [])};
   const blob = new Blob([JSON.stringify(datos, null, 2)], {type: "application/json"});
   const a = document.createElement("a");
@@ -1327,7 +1333,13 @@ $("importar").addEventListener("change", e => {
       const k = a.findIndex(x => x.id === p.id);
       if (k < 0) { a.push(p); nuevos++; }
       else if ((p.modificado || "") > (a[k].modificado || "")) { a[k] = p; act++; }
-      else { igual++; return; }
+      else {
+        // mismo patrón: se queda con el avance más largo
+        igual++; const otro = d.progreso && d.progreso[p.id];
+        if ((p.modificado || "") === (a[k].modificado || "") && Array.isArray(otro) && otro.length > progreso(p.id).length) guardarProgreso(p.id, otro);
+        return;
+      }
+      if (d.notasLinea && d.notasLinea[p.id]) LS.set("ovillo.notas." + p.id, d.notasLinea[p.id]);
       if (d.progreso && Array.isArray(d.progreso[p.id])) guardarProgreso(p.id, d.progreso[p.id]);
     });
     guardarMis(a);
@@ -1575,7 +1587,8 @@ $("l_calc").addEventListener("click", () => {
   $("l_res").insertAdjacentHTML("beforeend", avisoInventario(g, leerMuestra().grosor));
 });
 
-/* ---------- arranque ---------- */
+/* ---------- arranque (después de cargar tejer.js y leer.js) ---------- */
+document.addEventListener("DOMContentLoaded", () => {
 pintarCamposForma();
 cargarMuestra();
 CAMPOS.forEach(k => $("m_" + k).addEventListener("change", resumenMuestra));
@@ -1585,8 +1598,15 @@ $("volver").addEventListener("click", () => ir(vistaId && vistaId.startsWith("li
   const ini = LS.get("ovillo.pagina", "inicio");
   ir(document.getElementById(ini) && ini !== "vista" ? ini : "inicio");
 }
+});
 
 </script>
-<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+<script src="tejer.js"></script>
+<script src="leer.js"></script>
+<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  const habia = navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (habia) document.getElementById("nueva").hidden = false; });
+}</script>
 </body>
 </html>
