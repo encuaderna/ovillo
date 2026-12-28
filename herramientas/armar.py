@@ -3,7 +3,7 @@
 2. Si se indica una ruta, arma ahí la copia de un solo archivo, sin lector de PDF ni de fotos."""
 import hashlib, pathlib, re, sys
 base = pathlib.Path(__file__).resolve().parent.parent
-NUCLEO = ["index.html", "lector.js", "tapiz.js", "tejer.js", "tapices.js", "leer.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"]
+NUCLEO = ["index.html", "lector.js", "tapiz.js", "tejer.js", "tapices.js", "leer.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "fuentes/opendyslexic-latin-400-normal.woff2", "fuentes/opendyslexic-latin-700-normal.woff2"]
 ver = hashlib.sha1(b"".join((base / f).read_bytes() for f in NUCLEO)).hexdigest()[:8]
 lib = hashlib.sha1(b"".join(f.read_bytes() for f in sorted((base / "lib").rglob("*")) if f.is_file())).hexdigest()[:8]
 lista = ", ".join(['"./"'] + [f'"./{f}"' for f in NUCLEO])

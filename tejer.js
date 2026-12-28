@@ -190,18 +190,21 @@ function imprimir(p) {
 }
 
 /* ---------- lectura: tamaño, espaciado y tema ---------- */
-const lectura = () => LS.get("ovillo.lectura", {tam: 1, esp: false, tema: "claro"});
+const lectura = () => LS.get("ovillo.lectura", {tam: 1, esp: false, tema: "sistema", dis: false, alto: false});
 function aplicarLectura() {
   const l = lectura(), r = document.documentElement;
-  r.dataset.tam = l.tam; r.dataset.esp = l.esp ? "si" : "no";
+  r.dataset.tam = l.tam; r.dataset.esp = l.esp ? "si" : "no"; r.dataset.dis = l.dis ? "si" : "no"; r.dataset.alto = l.alto ? "si" : "no";
   r.dataset.tema = l.tema === "sistema" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro") : l.tema;
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = r.dataset.tema === "oscuro" ? "#2B211B" : "#A9492A";
   document.querySelectorAll("[data-tam-op]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.tamOp === l.tam));
   document.querySelectorAll("[data-tema-op]").forEach(b => b.setAttribute("aria-pressed", b.dataset.temaOp === l.tema));
   if ($("espOp")) $("espOp").checked = !!l.esp;
+  if ($("disOp")) $("disOp").checked = !!l.dis;
+  if ($("altoOp")) $("altoOp").checked = !!l.alto;
 }
 $("lecturaBtn").addEventListener("click", () => { const c = $("lecturaCaja"); c.hidden = !c.hidden; $("lecturaBtn").setAttribute("aria-expanded", !c.hidden); });
 $("lecturaCaja").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const l = lectura(); if (b.dataset.tamOp) l.tam = +b.dataset.tamOp; if (b.dataset.temaOp) l.tema = b.dataset.temaOp; LS.set("ovillo.lectura", l); aplicarLectura(); });
 $("espOp").addEventListener("change", e => { const l = lectura(); l.esp = e.target.checked; LS.set("ovillo.lectura", l); aplicarLectura(); });
+[["disOp", "dis"], ["altoOp", "alto"]].forEach(([id, k]) => $(id).addEventListener("change", e => { const l = lectura(); l[k] = e.target.checked; LS.set("ovillo.lectura", l); aplicarLectura(); }));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", aplicarLectura);
 aplicarLectura();

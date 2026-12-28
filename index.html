@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-419">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -160,6 +160,12 @@
   html[data-esp="si"] body{letter-spacing:.05em;word-spacing:.16em;line-height:1.8;font-family:Verdana,"DejaVu Sans",Arial,sans-serif}
   html[data-tema="oscuro"]{color-scheme:dark;--fondo:#1E1713;--papel:#2B211B;--tinta:#F3E9DD;--suave:#CDB9A5;--terracota:#D98A6B;--terracota-osc:#F0B196;--terracota-claro:#4A2E22;
     --salvia:#A9C09B;--salvia-claro:#36402F;--ocre:#D3A552;--ocre-claro:#453620;--rosa-claro:#4A332C;--borde:#5B4839;--aviso:#453717;--aviso-borde:#D3A552;--campo:#221A15;--sel:#54684A;--pel:#F2A09A;--etq:#F5E0B5}
+  @font-face{font-family:"OpenDyslexic";src:url("fuentes/opendyslexic-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"OpenDyslexic";src:url("fuentes/opendyslexic-latin-700-normal.woff2") format("woff2");font-weight:600 800;font-display:swap}
+  html[data-dis="si"] body{font-family:"OpenDyslexic",Verdana,sans-serif}
+  html[data-alto="si"]{--fondo:#fff;--papel:#fff;--tinta:#000;--suave:#222;--terracota-osc:#5E2410;--borde:#444;--boton:#7A2F16;--terracota:#7A2F16;--salvia:#33452A;--sel:#33452A}
+  html[data-alto="si"][data-tema="oscuro"]{--fondo:#000;--papel:#0A0A0A;--tinta:#fff;--suave:#E6E6E6;--terracota-osc:#FFD0BC;--borde:#BBB;--boton:#8E3A1E;--terracota:#FFB497;--salvia:#CFE3C3;--sel:#3F5434;--campo:#000}
+  .pie{max-width:920px;margin:0 auto;padding:0 1rem 2rem;color:var(--suave);font-size:.9rem}
   @media (min-width:1000px){
     main:has(#vista:not([hidden])){max-width:1240px}
     .tejer{display:grid;grid-template-columns:minmax(380px,5fr) 6fr;gap:1.2rem;align-items:start}
@@ -202,6 +208,8 @@
     <div class="chips" role="group" aria-label="Tamaño de letra">Letra: <button data-tam-op="0">Chica</button><button data-tam-op="1">Media</button><button data-tam-op="2">Grande</button><button data-tam-op="3">Muy grande</button></div>
     <div class="chips" role="group" aria-label="Tema">Tema: <button data-tema-op="claro">Claro</button><button data-tema-op="oscuro">Oscuro</button><button data-tema-op="sistema">Como el dispositivo</button></div>
     <label class="opcion"><input type="checkbox" id="espOp"> Más espacio entre letras y líneas</label>
+    <label class="opcion"><input type="checkbox" id="disOp"> Letra para dislexia (OpenDyslexic)</label>
+    <label class="opcion"><input type="checkbox" id="altoOp"> Alto contraste</label>
   </div>
   <nav aria-label="Secciones">
     <button data-ir="inicio">Inicio</button>
@@ -535,6 +543,7 @@
   <p class="ayuda">Los capítulos vienen de los índices publicados por editoriales y librerías (16-dic-2026). Donde no hay índice, el tema se asignó según la descripción del libro. Los enlaces a Domestika y Pinterest requieren internet.</p>
 </section>
 </main>
+<footer class="pie no-print"><p>Ovillo, de Artesana dominguera. Contenido con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">Creative Commons Atribución 4.0</a>. Tus patrones y avances quedan solo en este dispositivo. <a href="https://encuaderna.github.io/taller-apps/">Más apps del taller</a></p></footer>
 
 <script src="lector.js"></script>
 <script src="tapiz.js"></script>
