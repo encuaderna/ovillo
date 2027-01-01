@@ -1,5 +1,5 @@
 /* Generado por herramientas/armar.py */
-const CACHE = "ovillo-e237c94f", CACHE_LIB = "ovillo-lib-2551a460";
+const CACHE = "ovillo-b5824edf", CACHE_LIB = "ovillo-lib-2551a460";
 const ARCHIVOS = ["./", "./index.html", "./lector.js", "./tapiz.js", "./tejer.js", "./tapices.js", "./leer.js", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "./fuentes/opendyslexic-latin-400-normal.woff2", "./fuentes/opendyslexic-latin-700-normal.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS.map(a => new Request(a, {cache: "reload"})))).then(() => self.skipWaiting())); });
 // Solo borra versiones viejas de Ovillo: el dominio se comparte con otras apps.
